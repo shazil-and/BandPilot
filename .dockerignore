@@ -1,0 +1,12 @@
+.git
+.agents
+.codex
+.env*
+*.sqlite*
+node_modules
+dist
+bank/generated
+**/__pycache__
+**/*.py
+*.log
+*.zip

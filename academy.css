@@ -1,0 +1,908 @@
+.academy {
+  --paper: #ffe5d6;
+}
+.academyGrid,
+.courseGrid {
+  display: grid;
+  align-items: start;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1fr) minmax(274px, 31%);
+}
+.courseGrid {
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+}
+.academy .heading {
+  margin-top: 20px;
+}
+.learnTop {
+  margin-bottom: 26px;
+}
+.learningPage,
+.lessonRail {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.learningPage > * {
+  min-width: 0;
+}
+.lessonRail {
+  position: sticky;
+  top: 94px;
+}
+@media (max-height: 880px) {
+  .lessonRail {
+    position: static;
+  }
+}
+.chapter,
+.courseTile,
+.freePractice,
+.resumeBar,
+.finishLine,
+.listenStudy {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  text-align: left;
+}
+.chapter {
+  padding: 28px 30px;
+  background: var(--paper);
+  color: #1b211f;
+  border-radius: 19px 19px 0 0;
+}
+.chapter small,
+.courseSpot strong,
+.ruleStudy small,
+.takeaway small {
+  font-size: 12px;
+  display: block;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.chapter small {
+  color: #444943;
+}
+.chapter h1 {
+  font-size: clamp(25px, 2.2vw, 36px);
+  margin: 0;
+  line-height: 1.13;
+}
+.chapter .studyMark,
+.courseSpot .studyMark,
+.courseTile .studyMark {
+  height: 64px;
+  width: 64px;
+  flex: none;
+}
+.teach {
+  padding: 28px 32px 32px;
+}
+.teach p,
+.lessonFinish p,
+.courseSpot p,
+.worked .reading,
+.knowledge .reading {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink);
+  margin: 12px 0 20px;
+}
+.teach blockquote {
+  margin: 18px 0 26px;
+  padding: 20px 23px;
+  background: var(--bg);
+  border-radius: 12px;
+  font:
+    21px/1.6 Georgia,
+    serif;
+  color: var(--ink);
+}
+.teach mark {
+  background: #ffe09a;
+  border-radius: 4px;
+  color: #202119;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.syllabus {
+  padding: 22px 13px 14px;
+}
+.syllabus > .row,
+.lessonTicks {
+  margin: 0 9px;
+}
+.lessonTicks {
+  display: flex;
+  gap: 4px;
+  margin-block: 16px 18px;
+}
+.lessonTicks i {
+  height: 5px;
+  flex: 1;
+  background: var(--edge);
+  border-radius: 4px;
+}
+.lessonTicks .learned {
+  background: #18936f;
+}
+.lessonTicks .here {
+  background: var(--signal);
+}
+.syllabus button {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 10px;
+  padding: 10px;
+  gap: 10px;
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 14px;
+}
+.syllabus button b {
+  font-weight: 600;
+}
+.syllabus button span {
+  background: var(--bg);
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  width: 23px;
+  line-height: 21px;
+  text-align: center;
+  flex: none;
+  font-size: 12px;
+}
+.syllabus button svg:first-child,
+.lessonFinish > svg {
+  color: #11956c;
+}
+.syllabus button svg:last-child {
+  margin-left: auto;
+  width: 15px;
+}
+.syllabus button:hover,
+.courseTile:hover,
+.freePractice:hover {
+  background: var(--hover);
+}
+.syllabus button[aria-current] {
+  background: var(--lilac);
+  color: var(--accent);
+}
+.syllabus button[aria-current] span {
+  color: white;
+  background: #bb4118;
+  border: 0;
+}
+.personalNotes h3,
+.reviewTick {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.personalNotes textarea,
+.wordSentence textarea {
+  min-height: 82px;
+  padding: 12px;
+  margin: 14px 0 6px;
+  resize: vertical;
+}
+.learningPage textarea,
+.personalNotes textarea,
+.wordSentence textarea {
+  width: 100%;
+  line-height: 1.55;
+}
+.reviewTick {
+  padding: 12px 0 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.reviewTick input {
+  width: 18px;
+  height: 18px;
+  accent-color: #147b5e;
+}
+.compareRow {
+  margin: 12px 0 0;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.knowledge .hint {
+  margin-top: 15px;
+}
+.knowledge .choice.pass {
+  background: #d4f8e6;
+  border-color: #4c997c;
+  color: #154b38;
+}
+.finishLine {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 22px;
+}
+.finishLine small,
+.freePractice small {
+  display: block;
+  margin-top: 6px;
+}
+.finishLine > div {
+  flex: 1 1 175px;
+}
+.lessonFinish > svg {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 22px;
+}
+.lessonFinish h1 {
+  margin-bottom: 24px;
+}
+.takeaway,
+.ruleStudy {
+  background: var(--bg);
+  padding: 22px;
+  border-radius: 14px;
+  margin: 20px 0;
+}
+.ruleStudy p {
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 7px 0;
+  color: var(--ink);
+}
+.ruleStudy details {
+  font-size: 14px;
+  margin-top: 12px;
+}
+.ruleStudy summary {
+  font-weight: 650;
+  color: var(--accent);
+}
+.courseSpot {
+  padding: 32px;
+  color: #18201f;
+}
+.courseSpot .studyMark {
+  display: block;
+  margin-bottom: 24px;
+}
+.courseSpot h2 {
+  font-size: clamp(26px, 2vw, 34px);
+  margin-top: 12px;
+}
+.courseSpot p {
+  color: #303830;
+}
+.courseSpot .primary {
+  background: #191d1b;
+  color: #fff;
+}
+.courseTile,
+.resumeBar,
+.freePractice,
+.listenStudy {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 24px;
+}
+.resumeBar {
+  margin-bottom: 24px;
+}
+.resumeBar > svg {
+  color: var(--accent);
+}
+.resumeBar button,
+.freePractice > svg:last-child,
+.courseTile > svg,
+.listenStudy > svg:last-child {
+  margin-left: auto;
+}
+.courseTile > span {
+  padding: 12px;
+  border-radius: 16px;
+}
+.courseTile p {
+  font-weight: 400;
+  margin: 8px 0 12px;
+}
+.freePractice {
+  margin-top: 18px;
+}
+.freePractice .studyMark {
+  height: 38px;
+  width: 38px;
+}
+.listenStudy {
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  gap: 12px;
+  background: var(--lilac);
+  color: var(--accent);
+}
+.wordSentence {
+  font-size: 14px;
+  font-weight: 600;
+  display: block;
+  margin: 20px auto 0;
+  max-width: 420px;
+  text-align: left;
+}
+.wordSentence textarea {
+  margin-top: 8px;
+}
+@media (max-width: 1180px) {
+  .academyGrid,
+  .courseGrid {
+    gap: 16px;
+  }
+  .courseTile {
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+  }
+  .courseTile > svg {
+    position: absolute;
+    right: 18px;
+    top: 24px;
+  }
+  .teach,
+  .chapter {
+    padding: 23px;
+  }
+}
+@media (max-width: 820px) {
+  .academyGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lessonRail {
+    position: static;
+  }
+  .courseGrid {
+    grid-template-columns: 1fr;
+  }
+  .resumeBar {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .resumeBar button {
+    margin-left: 0;
+  }
+  .listenStudy small {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .chapter .studyMark {
+    width: 43px;
+    height: 43px;
+  }
+  .chapter {
+    gap: 13px;
+  }
+  .teach,
+  .chapter,
+  .courseSpot,
+  .courseTile,
+  .freePractice,
+  .resumeBar {
+    padding: 19px;
+  }
+  .teach blockquote {
+    font-size: 19px;
+    padding: 16px;
+  }
+  .teach p,
+  .knowledge .reading,
+  .worked .reading {
+    font-size: 16px;
+  }
+  .learnTop button {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .teach h2 {
+    font-size: 21px;
+  }
+  .finishLine .primary {
+    width: 100%;
+  }
+  .compareRow button {
+    font-size: 14px;
+  }
+  .academyGrid audio {
+    max-width: 100%;
+  }
+  .academyGrid .wrap {
+    flex-wrap: wrap;
+  }
+  .courseGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lessonFinish,
+  .knowledge .note,
+  .worked .note {
+    animation: learnIn 0.2s ease-out both;
+  }
+  @keyframes learnIn {
+    from {
+      transform: translateY(5px);
+      opacity: 0.25;
+    }
+  }
+}
+.academy .teach > .row {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+.teach > .row button {
+  flex-shrink: 0;
+  min-width: 32px;
+  min-height: 32px;
+  justify-content: center;
+}
+.academy .worked,
+.academy .knowledge {
+  scroll-margin-top: 100px;
+}
+.notebook {
+  margin-bottom: 20px;
+}
+.notebook details p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.notebook details summary {
+  margin-bottom: 14px;
+}
+.academy audio {
+  max-width: 100%;
+}
+.recall {
+  margin-bottom: 24px;
+  overflow-wrap: anywhere;
+}
+.recall .link {
+  display: flex;
+  margin-top: 18px;
+}
+.recall blockquote {
+  margin: 16px 0;
+  background: var(--bg);
+  padding: 18px;
+  border-radius: 14px;
+  font:
+    20px/1.55 Georgia,
+    serif;
+}
+
+.homeLinks,
+.courseSwitch,
+.pathLayout {
+  display: grid;
+  gap: 18px;
+}
+.homeLinks {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 24px 0;
+}
+.homeLinks button,
+.courseSwitch .courseTile {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 14px;
+  padding: 20px;
+  min-width: 0;
+}
+.homeLinks button span {
+  display: grid;
+  place-items: center;
+  color: #21231f;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  flex: none;
+}
+.homeLinks button > svg {
+  margin-left: auto;
+  width: 16px;
+}
+.homeLinks b,
+.courseSwitch b {
+  font-size: 17px;
+  letter-spacing: -0.35px;
+}
+.homeLinks small,
+.courseSwitch small,
+.stageToggle b small {
+  display: block;
+  margin-top: 4px;
+}
+.homeLinks button:hover,
+.courseSwitch .courseTile:hover {
+  border-color: var(--muted);
+}
+.timeTotal {
+  font-size: 17px;
+  color: var(--muted);
+  margin: 20px 0 6px;
+}
+.timeTotal strong {
+  color: var(--ink);
+  font-size: 31px;
+}
+.todaySummary progress {
+  accent-color: #008b69;
+  width: 100%;
+  display: block;
+  height: 10px;
+  border: 0;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--edge);
+}
+.todaySummary progress::-webkit-progress-bar {
+  background: var(--edge);
+}
+.todaySummary progress::-webkit-progress-value {
+  background: #008b69;
+}
+.todayRows {
+  margin-top: 14px;
+}
+.todayRows .item {
+  min-height: 47px;
+  padding: 11px 0;
+}
+.todayRows .item strong {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.todayRows .item > svg:last-child {
+  margin-left: 0;
+}
+.courseSwitch {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.courseSwitch .courseTile {
+  border-radius: 18px;
+  border: 1px solid var(--edge);
+  background: var(--card);
+  padding: 18px;
+  gap: 12px;
+}
+.courseSwitch .courseTile[aria-pressed="true"] {
+  background: var(--tint);
+  color: #191d19;
+  box-shadow: inset 0 0 0 2px #202320;
+  border-color: transparent;
+}
+.courseSwitch .courseTile[aria-pressed="true"] small {
+  color: #41433f;
+}
+.courseSwitch .courseTile > .studyMark {
+  height: 44px;
+  width: 44px;
+  position: static;
+  margin: 0;
+}
+.pathLayout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: start;
+  gap: 24px;
+}
+.pathGoal {
+  margin-top: 20px;
+}
+.pathGoal h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.syllabus .stageToggle {
+  padding: 12px 10px;
+  gap: 10px;
+}
+.syllabus .stageToggle > b {
+  flex: 1;
+}
+.stageToggle[aria-expanded="true"] svg:last-child {
+  transform: rotate(90deg);
+}
+.syllabus .stageToggle > small,
+.syllabus .pathLesson > small {
+  white-space: nowrap;
+}
+.syllabus .stageToggle b {
+  font-size: 15px;
+  font-weight: 700;
+}
+.syllabus .stageToggle span {
+  display: grid;
+  place-items: center;
+}
+.syllabus .stageToggle[aria-expanded="true"] span {
+  background: var(--ink);
+  color: var(--card);
+}
+.syllabus .stageToggle span svg {
+  margin: 0;
+}
+.pathSection + .pathSection {
+  border-top: 1px solid var(--edge);
+}
+.stageBody {
+  padding: 0 0 12px;
+}
+.stageBody p {
+  font-size: 14px;
+  margin: 2px 10px 10px;
+  line-height: 1.5;
+}
+.syllabus .stageBody b {
+  flex: 1;
+}
+.syllabus .stageBody .pathLesson {
+  min-height: 41px;
+}
+.longPath {
+  padding: 24px 18px 14px;
+}
+.longPath .stageToggle {
+  padding: 16px 10px;
+}
+.longPath .stageToggle span {
+  width: 32px;
+  height: 32px;
+}
+.longPath .stageToggle b {
+  font-size: 17px;
+}
+.longPath .stageToggle b small {
+  font-size: 14px;
+  font-weight: 500;
+}
+.syllabus .stageToggle:hover {
+  background: var(--hover);
+}
+.lessonRail {
+  position: static;
+}
+.arrange,
+.clipScript {
+  margin: 18px 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--edge);
+}
+.arrange summary,
+.clipScript summary {
+  font-weight: 700;
+}
+.teach .arrange p,
+.clipScript p {
+  font-size: 15px;
+  margin: 12px 0;
+  white-space: pre-line;
+}
+.wordPieces,
+.planBudget,
+.planBudget > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wordPieces {
+  margin: 14px 0;
+}
+.wordPieces button,
+.planBudget button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--edge);
+  background: var(--card);
+  text-align: left;
+}
+.built {
+  min-height: 60px;
+  background: var(--card);
+  line-height: 1.6;
+  border: 1px dashed var(--muted);
+  padding: 12px;
+  border-radius: 10px;
+}
+.planBudget {
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 14px;
+}
+.planBudget button[aria-pressed="true"] {
+  color: var(--card);
+  background: var(--ink);
+}
+@media (max-width: 1240px) {
+  .courseSwitch .courseTile,
+  .homeLinks button {
+    padding: 14px;
+    gap: 10px;
+  }
+  .courseSwitch .courseTile > .studyMark {
+    height: 35px;
+    width: 35px;
+  }
+  .homeLinks button > svg {
+    display: none;
+  }
+}
+@media (max-width: 870px) {
+  .pathLayout {
+    grid-template-columns: 1fr;
+  }
+  .homeLinks {
+    gap: 10px;
+  }
+  .homeLinks button {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .courseSwitch {
+    grid-template-columns: 1fr 1fr;
+  }
+  .pathGoal {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .homeLinks {
+    margin: 16px 0;
+    gap: 7px;
+  }
+  .homeLinks button {
+    padding: 12px 4px;
+    align-items: center;
+    text-align: center;
+    gap: 9px;
+  }
+  .homeLinks button small {
+    display: none;
+  }
+  .homeLinks button span {
+    height: 36px;
+    width: 36px;
+    border-radius: 11px;
+  }
+  .homeLinks b {
+    font-size: 14px;
+  }
+  .courseSwitch {
+    gap: 8px;
+    margin-bottom: 15px;
+  }
+  .courseSwitch .courseTile {
+    padding: 12px 9px;
+    border-radius: 13px;
+    gap: 8px;
+  }
+  .courseSwitch b {
+    font-size: 15px;
+  }
+  .courseSwitch small {
+    font-size: 12px;
+  }
+  .longPath {
+    padding: 18px 10px;
+  }
+  .pathLayout {
+    gap: 16px;
+  }
+  .planBudget button {
+    padding: 9px 10px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 370px) {
+  .courseSwitch .courseTile > .studyMark,
+  .longPath .pathLesson small {
+    display: none;
+  }
+  .homeLinks b {
+    font-size: 13px;
+  }
+}
+.stageWin {
+  border-left: 4px solid #13906f;
+  background: var(--bg);
+  padding: 16px 18px;
+  border-radius: 10px;
+  margin: 14px 0 22px;
+}
+.stageWin p {
+  margin: 6px 0 0;
+  font-size: 15px;
+}
+.pathSection .stageToggle span svg {
+  width: 16px;
+  height: 16px;
+}
+@media (max-width: 520px) {
+  .week small {
+    font-size: 11px;
+  }
+  .courseSwitch .courseTile {
+    min-height: 68px;
+  }
+}
+.homeLinks button .deskObject {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.homeLinks button span {
+  width: 50px;
+  height: 50px;
+}
+.homeLinks button:active .deskObject {
+  transform: scale(0.95);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .homeLinks button:hover:not(:active) .deskObject {
+    transform: translateY(-2px) rotate(4deg);
+  }
+}
+@media (max-width: 1240px) {
+  .homeLinks button span {
+    width: 43px;
+    height: 43px;
+  }
+}
+@media (max-width: 600px) {
+  .homeLinks button span {
+    width: 38px;
+    height: 38px;
+  }
+}
+.waiting {
+  min-height: 230px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  font-size: 15px;
+  font-weight: 600;
+  gap: 8px;
+  animation: waitShow 140ms 140ms both;
+}
+.motion-takeoff {
+  width: 90px;
+  height: 60px;
+}
+@keyframes waitShow {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .waiting {
+    animation: none;
+  }
+  .homeLinks button .deskObject {
+    transition: none;
+  }
+}

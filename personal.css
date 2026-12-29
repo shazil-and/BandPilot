@@ -1,0 +1,394 @@
+.setup {
+  display: grid;
+  grid-template-columns: 0.96fr 1.14fr;
+  max-width: 980px;
+  margin: clamp(0px, 4vh, 54px) auto;
+  overflow: hidden;
+}
+.setup .intro,
+.setup form {
+  padding: clamp(25px, 3.5vw, 55px);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.setup .intro {
+  background:
+    radial-gradient(circle at 110% 105%, #ffae6e, transparent 49%), #ffe3cd;
+  color: #291d17;
+  gap: 20px;
+}
+.setup h1 {
+  font-size: clamp(36px, 3.8vw, 57px);
+  line-height: 1.07;
+  text-wrap: balance;
+  letter-spacing: -0.055em;
+}
+.setup .intro p,
+.setup .intro small {
+  color: #513629;
+  margin: 0;
+}
+.kicker,
+.setup small,
+.routeList div,
+.format,
+.shelf a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.kicker,
+.format {
+  font-weight: 750;
+  font-size: 13px;
+}
+.routeList,
+.goalPair,
+.levels,
+.shelfGrid,
+.shelfFilters {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.routeList {
+  margin: auto 0;
+  gap: 18px 8px;
+  font-weight: 650;
+  font-size: 14px;
+}
+.setup form {
+  gap: 20px;
+  justify-content: center;
+}
+.setup label,
+.assessment label {
+  display: grid;
+  gap: 8px;
+  font-weight: 650;
+  font-size: 14px;
+  min-width: 0;
+}
+.setup :is(input, select),
+.assessment :is(input, select, textarea),
+.shelfFilters :is(input, select) {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 12px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.setup .row,
+.assessment .row,
+.planProfile .row,
+.app .academy .heading {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.assessment {
+  max-width: 810px;
+  margin: auto;
+}
+.assessment progress {
+  width: 100%;
+  height: 7px;
+  accent-color: var(--signal);
+  margin: 20px 0;
+}
+.assessment article,
+.assessment details {
+  padding: 18px;
+  background: var(--bg);
+  border-radius: 14px;
+  margin: 16px 0;
+}
+.assessment summary {
+  font-weight: 700;
+}
+.assessment label {
+  margin: 18px 0;
+}
+.assessment label.criterion {
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  cursor: pointer;
+}
+.assessment .criterion input {
+  height: 19px;
+  width: 19px;
+  flex: none;
+  accent-color: var(--accent);
+}
+.assessment audio {
+  max-width: 100%;
+}
+.planProfile {
+  margin-bottom: 20px;
+}
+.planProfile p {
+  margin: 10px 0;
+}
+.planProfile .link,
+.setup .link,
+.assessment .link {
+  font-size: 14px;
+}
+.levels {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.levels button {
+  background: var(--bg);
+  padding: 14px;
+  border-radius: 12px;
+  display: grid;
+  text-align: left;
+  justify-content: start;
+  gap: 5px;
+  border: 1px solid transparent;
+}
+.levels button:hover {
+  border-color: var(--signal);
+}
+.levels svg {
+  color: var(--accent);
+}
+.shelfFilters {
+  grid-template-columns: minmax(0, 1fr) 160px 160px;
+  margin: 24px 0;
+}
+.shelfGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+}
+.shelf article {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.shelf article p {
+  margin: 0 0 12px;
+}
+.shelf .wrap {
+  margin-top: auto;
+  gap: 15px;
+}
+.shelf a {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.shelf a svg {
+  width: 16px;
+}
+.shelf a:hover,
+.shelf button[aria-pressed="true"] {
+  color: var(--accent);
+}
+.shelf button {
+  width: 40px;
+  height: 40px;
+}
+.format {
+  background: #e5edff;
+  color: #244790;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.format.Book {
+  background: #d4f5ea;
+  color: #146044;
+}
+.format.PDF {
+  background: #ffe6d6;
+  color: #9d390b;
+}
+.app aside nav button,
+.app .brand,
+.app header :is(.search, .miniGuide, .profile, .streak) {
+  white-space: nowrap;
+}
+.app header .search {
+  min-width: 0;
+}
+.app header .search > span {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.app header :is(.profile, .toolsMenu, .miniGuide) {
+  flex-shrink: 0;
+}
+.app .workspace,
+.app main,
+.app .split > * {
+  min-width: 0;
+}
+.app .sunny h1 {
+  overflow-wrap: normal;
+  hyphens: auto;
+}
+@media (max-width: 1220px) {
+  .app header .streak span,
+  .app header kbd {
+    display: none;
+  }
+  .app header .profile span:not(.initial) {
+    max-width: 95px;
+  }
+}
+@media (max-width: 920px), (min-width: 1051px) and (max-width: 1160px) {
+  .app header .profile span:not(.initial),
+  .app header .profile svg {
+    display: none;
+  }
+  .app .homeLinks button {
+    padding: 13px;
+    gap: 10px;
+  }
+  .app .homeLinks button > svg {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  .setup {
+    grid-template-columns: 1fr;
+    margin: 0 auto;
+  }
+  .setup .intro {
+    gap: 12px;
+  }
+  .setup .intro h1 {
+    font-size: 32px;
+  }
+  .setup .routeList {
+    display: none;
+  }
+  .setup form {
+    gap: 15px;
+  }
+  .levels,
+  .shelfFilters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .shelfFilters input {
+    grid-column: 1/-1;
+  }
+  .shelfFilters,
+  .goalPair {
+    gap: 10px;
+  }
+}
+@media (max-width: 575px) {
+  .app .sunny h1 {
+    font-size: clamp(18px, 5vw, 25px);
+    max-width: 65%;
+  }
+  .app .motion-flight {
+    width: 51%;
+  }
+  .setup .intro,
+  .setup form {
+    padding: 20px;
+  }
+  .assessment .primary {
+    padding: 12px;
+  }
+  .setup select,
+  .shelfFilters select {
+    font-size: 14px;
+    padding: 10px 6px;
+  }
+  .levels button {
+    padding: 10px;
+  }
+}
+@media (max-width: 365px) {
+  .goalPair {
+    grid-template-columns: 1fr;
+  }
+}
+.setup label {
+  margin: 0;
+}
+.setup form {
+  gap: 24px;
+}
+@media (max-width: 800px) {
+  .setup form {
+    gap: 16px;
+  }
+}
+@media (max-width: 575px) {
+  .app .heading h1 {
+    white-space: normal;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+    min-width: 0;
+  }
+}
+.app .week .active small {
+  color: inherit;
+}
+.syncAlert {
+  flex-wrap: wrap;
+}
+.skipContent {
+  position: fixed;
+  left: 1rem;
+  top: -12rem;
+  z-index: 1000;
+  padding: 12px 16px;
+  color: white;
+  background: #191a18;
+  border-radius: 12px;
+}
+.skipContent:focus {
+  top: 1rem;
+}
+main#content:focus {
+  outline: none;
+}
+header .toolsMenu .streak {
+  min-width: max-content;
+  min-height: 40px;
+}
+.app .shelf a,
+.app .planProfile .link {
+  min-height: 32px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app *,
+  .app *:before,
+  .app *:after {
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+.screenLabel {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+@media (max-width: 730px) {
+  .app header .search .searchName {
+    display: block;
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}

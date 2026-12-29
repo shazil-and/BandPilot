@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="preload" href="/api/me" as="fetch" crossorigin="anonymous" />
+    <style>
+      .bootWait {
+        display: grid;
+        min-height: 100dvh;
+        place-items: center;
+        font: 600 16px system-ui;
+        color: #292821;
+      }
+      .bootWait img {
+        margin: auto;
+        display: block;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .bootWait img {
+          animation: lift 1.2s ease-in-out infinite alternate;
+        }
+        @keyframes lift {
+          from {
+            transform: translate(-4px, 3px) rotate(8deg);
+          }
+          to {
+            transform: translate(4px, -4px);
+          }
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="/type/fonts.css"/>
+    <title>BandPilot · IELTS preparation</title>
+    <meta
+      name="description"
+      content="Practice Academic and General Training IELTS with timed mock tests, audio lessons, writing feedback and personal study plans."
+    />
+    <meta name="theme-color" content="#ff592b" />
+    <link rel="icon" href="/mark.svg" />
+  </head>
+  <body style="margin: 0">
+    <div id="root">
+      <div class="bootWait" role="status">
+        <div>
+          <img src="/mark.svg" width="42" height="42" alt="" />Opening
+          BandPilot…<noscript
+            ><a href="/ielts">Read the courses without JavaScript</a></noscript
+          >
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/main.jsx"></script>
+  </body>
+</html>

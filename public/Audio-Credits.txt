@@ -1,0 +1,133 @@
+BandPilot • Listening studio
+
+The 80 numbered tracks and 24 lesson clips use synthetic speech generated with Piper. We combined speakers, varied timing, adjusted levels and tempo and encoded the tracks in MP3. The recordings are offered under CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ . The source works retain their original licences. No speaker, institution or examination body endorses these exercises.
+
+Piper voices • https://huggingface.co/rhasspy/piper-voices
+Alba • University of Edinburgh, CC BY 4.0 https://datashare.ed.ac.uk/handle/10283/3270
+Cori Samuel • NVIDIA Hi-Fi Multi-Speaker English TTS Dataset, Bakhturina, Lavrukhin, Ginsburg and Zhang, CC BY 4.0 https://www.openslr.org/109/
+Northern English male and Southern English female • OpenSLR 83, CC BY-SA 4.0 https://www.openslr.org/83/
+Joe • OHF Voice, CC0 https://github.com/OHF-Voice/voice-datasets
+LJ Speech • public domain https://keithito.com/LJ-Speech-Dataset/
+Dataset and training notes accompany the project in public/credits.
+
+Lectures adapt excerpts from OpenStax, Rice University, Astronomy 2e and Psychology 2e under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ . Extracts are abridged and adapted for speech. Original chapter links and public information sources follow. Public guidance is for practice and may be dated. Consult the original agency for current advice.
+
+Paper 1
+The missing instrument · alba, northern_english_male 
+Turning scraps into soil · alba https://www.epa.gov/recycle/composting-home
+The colour of a cup · northern_english_male, lj 
+The sleeping brain · cori https://github.com/openstax/osbooks-psychology/blob/febbf062dc10089a5dc282f06615afa7e9f2e333/modules/m82182/index.cnxml
+
+Paper 2
+A room above the bakery · lj, joe 
+Music without the ringing · cori https://www.nidcd.nih.gov/health/noise-induced-hearing-loss
+A bridge made of paper · joe, southern_english_female 
+Why the Moon changes shape · joe https://github.com/openstax/osbooks-astronomy/blob/fa3d4454d9808c2f83c55771db8df26dc766800c/modules/m59788/index.cnxml
+
+Paper 3
+Repair or replace · southern_english_female, northern_english_male 
+Crossing the channel · joe https://www.nps.gov/chis/planyourvisit/boating.htm
+The disappearing accent · northern_english_male, cori 
+How sound travels through the ear · alba https://github.com/openstax/osbooks-psychology/blob/febbf062dc10089a5dc282f06615afa7e9f2e333/modules/m82195/index.cnxml
+
+Paper 4
+Fostering Pip · joe, alba 
+Buying wisely online · northern_english_male https://consumer.ftc.gov/articles/online-shopping
+Excavating the orchard · joe, alba 
+A clock made of craters · northern_english_male https://github.com/openstax/osbooks-astronomy/blob/fa3d4454d9808c2f83c55771db8df26dc766800c/modules/m59820/index.cnxml
+
+Paper 5
+The broken freezer · cori, northern_english_male 
+Getting active together · lj https://www.nia.nih.gov/health/exercise-and-physical-activity/four-types-exercise-can-improve-your-health-and-physical
+A room for prints · northern_english_male, lj 
+The psychology of motivation · lj https://github.com/openstax/osbooks-psychology/blob/febbf062dc10089a5dc282f06615afa7e9f2e333/modules/m82225/index.cnxml
+
+Paper 6
+A gift from the garden · alba, joe 
+When luggage goes missing · alba https://www.transportation.gov/lost-delayed-or-damaged-baggage
+Counting birds after dark · joe, southern_english_female 
+When shadows cross the sky · cori https://github.com/openstax/osbooks-astronomy/blob/fa3d4454d9808c2f83c55771db8df26dc766800c/modules/m59790/index.cnxml
+
+Paper 7
+The early ferry · lj, northern_english_male 
+Riding on city streets · cori https://www.nhtsa.gov/road-safety/bicycle-safety
+A week on the ward · northern_english_male, cori 
+The visual system · joe https://github.com/openstax/osbooks-psychology/blob/febbf062dc10089a5dc282f06615afa7e9f2e333/modules/m82194/index.cnxml
+
+Paper 8
+Learning to swim again · southern_english_female, joe 
+Water at home · joe https://www.epa.gov/watersense/start-saving
+The door with three prizes · joe, alba 
+Inside our nearest neighbour · alba https://github.com/openstax/osbooks-astronomy/blob/fa3d4454d9808c2f83c55771db8df26dc766800c/modules/m59831/index.cnxml
+
+Paper 9
+An unexpected inheritance · joe, alba 
+Living with a dog · northern_english_male https://www.cdc.gov/healthy-pets/about/dogs.html
+Sound without pictures · northern_english_male, lj 
+Learning by association · northern_english_male https://github.com/openstax/osbooks-psychology/blob/febbf062dc10089a5dc282f06615afa7e9f2e333/modules/m82200/index.cnxml
+
+Paper 10
+Last-minute changes on air · cori, joe 
+From market to kitchen · lj https://www.fda.gov/food/buy-store-serve-safe-food/selecting-and-serving-produce-safely
+Lunch on the move · joe, southern_english_female 
+Testing scientific ideas · lj https://github.com/openstax/osbooks-astronomy/blob/fa3d4454d9808c2f83c55771db8df26dc766800c/modules/m59755/index.cnxml
+
+Paper 11
+A leaking roof · alba, northern_english_male 
+Around the hot springs · alba https://www.nps.gov/yell/planyourvisit/safety.htm
+The impossible rhyme · northern_english_male, cori 
+Errors in eyewitness testimony · cori https://github.com/openstax/osbooks-psychology/blob/febbf062dc10089a5dc282f06615afa7e9f2e333/modules/m82215/index.cnxml
+
+Paper 12
+Choosing a shift · lj, joe 
+A night in the forest · cori https://www.nps.gov/cong/planyourvisit/camping.htm
+Keeping the old library cool · joe, alba 
+Venus beneath the clouds · joe https://github.com/openstax/osbooks-astronomy/blob/fa3d4454d9808c2f83c55771db8df26dc766800c/modules/m59838/index.cnxml
+
+Paper 13
+Family photographs · southern_english_female, northern_english_male 
+Exploring the redwoods · joe https://www.nps.gov/redw/planyourvisit/hiking.htm
+Who owns an interview? · northern_english_male, lj 
+How we experience emotion · alba https://github.com/openstax/osbooks-psychology/blob/febbf062dc10089a5dc282f06615afa7e9f2e333/modules/m82229/index.cnxml
+
+Paper 14
+Night at the observatory · joe, alba 
+Understanding food labels · northern_english_male https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label
+A harvest of uneven results · joe, southern_english_female 
+Satellites of the outer planets · northern_english_male https://github.com/openstax/osbooks-astronomy/blob/fa3d4454d9808c2f83c55771db8df26dc766800c/modules/m59863/index.cnxml
+
+Paper 15
+A damaged parcel · cori, northern_english_male 
+Alaska on foot · lj https://www.nps.gov/dena/planyourvisit/safety.htm
+A poster nobody stopped for · northern_english_male, cori 
+Consequences and behaviour · lj https://github.com/openstax/osbooks-psychology/blob/febbf062dc10089a5dc282f06615afa7e9f2e333/modules/m82201/index.cnxml
+
+Paper 16
+Making space for music · alba, joe 
+Behind the curtain · joe 
+Rehearsing in the round · joe, alba 
+A distant pair of worlds · cori https://github.com/openstax/osbooks-astronomy/blob/fa3d4454d9808c2f83c55771db8df26dc766800c/modules/m59864/index.cnxml
+
+Paper 17
+Soup for the neighbourhood · lj, northern_english_male 
+First day at the repair café · cori 
+A river that moved uphill · northern_english_male, lj 
+Inheritance and variation · joe https://github.com/openstax/osbooks-psychology/blob/febbf062dc10089a5dc282f06615afa7e9f2e333/modules/m82172/index.cnxml
+
+Paper 18
+Moving a piano · southern_english_female, joe 
+A new way to borrow · northern_english_male 
+Learning to listen in a quartet · joe, southern_english_female 
+Building a modern observatory · alba https://github.com/openstax/osbooks-astronomy/blob/fa3d4454d9808c2f83c55771db8df26dc766800c/modules/m59805/index.cnxml
+
+Paper 19
+Sharing an allotment · joe, alba 
+Working beside the river · lj 
+A collection of smells · northern_english_male, cori 
+Appetite and the body · northern_english_male https://github.com/openstax/osbooks-psychology/blob/febbf062dc10089a5dc282f06615afa7e9f2e333/modules/m82226/index.cnxml
+
+Paper 20
+A change of address · cori, joe 
+The old print works · southern_english_female 
+Where the runners went · joe, alba 
+Jupiter’s largest moons · lj https://github.com/openstax/osbooks-astronomy/blob/fa3d4454d9808c2f83c55771db8df26dc766800c/modules/m59862/index.cnxml

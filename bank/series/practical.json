@@ -1,0 +1,1907 @@
+[
+ [
+  {
+   "title": "Fairford · Short courses",
+   "text": "A. Pottery at Cedar Centre\nWould you enjoy forming a bowl on a wheel? Keep your sleeves above the elbows while you work. Glazing takes place a week later, after the pieces have dried. We have everything you need here, including the clay. First-time participants should report for a briefing at the hall on Monday morning. The tutor will take you from there to the teaching space. Any learner younger than 18 must bring a letter of consent from a parent or guardian. The usual fee of £22 falls by £6 for bookings received by noon on Saturday. Members can claim only one of the two available reductions. After that point please phone to make sure we still have places.\n\nB. Photography at Brook Centre\nCurious about taking pictures after dark? A phone camera is perfectly adequate. We will begin indoors with a demonstration of exposure before going outside at dusk. The usual fee of £33 falls by £3 for bookings received by noon on Sunday. The lower price replaces any reduction for centre membership. Before making a late payment contact the centre to confirm a vacancy. Each person under 15 will need a signed note from a parent or guardian. Beginners should make their way first to the theatre on Tuesday morning. From there, follow your instructor to the area reserved for the class. A full kit is included in the course price, even the tripod.\n\nC. Calligraphy at Elm Centre\nFancy creating decorative lettering? You will experiment with three widths of pen before making a personalised invitation. Left-handed pens can be reserved. Every participant under 16 requires the written agreement of a parent or guardian. Your fee covers the loan or supply of equipment such as the ink. The usual fee of £21 falls by £3 for bookings received by noon on Monday. Club members must choose between this saving and their usual discount. For late bookings call the office to check for vacancies before paying. We will meet all new students at the school on Wednesday morning. We will walk to the main venue as a group after the introduction.\n\nD. Cookery at Maple Centre\nHave you considered preparing a meat-free lunch? The kitchen handles nuts, so please discuss allergies in advance. Each participant prepares two dishes to take home. The first stop for anyone joining us for the first time is the hotel on Thursday morning. After a brief welcome the group will continue to the teaching venue. You can leave your own equipment at home as we provide the apron. A learner younger than 15 must obtain permission in writing from a parent or guardian. The usual fee of £38 falls by £3 for bookings received by noon on Tuesday. It is not possible to claim both the early rate and a member discount. If you miss this deadline ask about remaining places by phone before paying.\n\nE. Enrolment\nFairford residents who receive a course as a present should ask the purchaser to forward the confirmation message to them. This includes the booking number, which the tutor will need if there is a change to the course. Payments can be returned only to the person who made them. If you received a gift certificate and cannot attend on the advertised date, we can extend the certificate by one term, provided you have not already used it to reserve a place on another course. Unused certificates cannot be exchanged for cash.\n\nF. Community exhibition\nEveryone who has attended a Fairford course this spring is invited to contribute to an exhibition in the old courthouse. You may submit an object you made during a session or a piece completed at home afterwards. If you worked with a partner, agree who will complete the entry form. Only one form is required for a joint exhibit, but we would like to acknowledge everyone involved.\n\nBring your entry to the courthouse on the afternoon before the opening. Use the side entrance in Church Street. Staff at the main door will be busy receiving a school party and cannot leave the desk. Write your telephone number on a removable tag and include a short account of how you made the piece. A volunteer will type this up in large print so that all the labels are easy to read.\n\nFood cannot be displayed in the gallery. Instead, people attending cookery classes may contribute a photograph and a copy of their recipe for a booklet that will be sold in aid of the town garden. There is no charge to enter the exhibition itself.\n\nCollect your work on Sunday before the building closes. Anyone collecting on your behalf should bring the numbered ticket you received when you handed in the exhibit. Please tell us in advance if a large or particularly heavy item will need to be moved.\n\nThe exhibition committee also needs two volunteers to help return items. A short training session on wrapping fragile objects will take place on Saturday evening. Volunteers should wear comfortable shoes as much of the work involves standing at the collection desk.",
+   "qs": [
+    {
+     "q": "Calligraphy · Where do beginners meet initially?",
+     "a": "school",
+     "why": "Notice C locates the introduction at the school. The main teaching area is the second destination.",
+     "options": null
+    },
+    {
+     "q": "Which class covers creating decorative lettering?",
+     "a": "C",
+     "why": "Notice C describes creating decorative lettering. You will experiment with three widths of pen before making a personalised invitation. Left-handed pens can be reserved.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Which class covers preparing a meat-free lunch?",
+     "a": "D",
+     "why": "Notice D describes preparing a meat-free lunch. The kitchen handles nuts, so please discuss allergies in advance. Each participant prepares two dishes to take home.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Calligraphy · From what age can participants attend without parental consent?",
+     "a": "16",
+     "why": "Only participants under 16 need permission in notice C, so the threshold itself qualifies.",
+     "options": null
+    },
+    {
+     "q": "Which class covers forming a bowl on a wheel?",
+     "a": "A",
+     "why": "Notice A describes forming a bowl on a wheel. Keep your sleeves above the elbows while you work. Glazing takes place a week later, after the pieces have dried.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Photography · What is the early booking fee in pounds?",
+     "a": "30",
+     "why": "Notice B gives a standard charge of £33 and a reduction of £3. Subtract the reduction to get £30.",
+     "options": null
+    },
+    {
+     "q": "Which class covers taking pictures after dark?",
+     "a": "B",
+     "why": "Notice B describes taking pictures after dark. A phone camera is perfectly adequate. We will begin indoors with a demonstration of exposure before going outside at dusk.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Pottery · What item is specifically mentioned as supplied?",
+     "a": "clay",
+     "why": "The equipment clause in notice A explicitly includes the clay.",
+     "options": null
+    },
+    {
+     "q": "Pottery · Where do beginners meet initially?",
+     "a": "hall",
+     "why": "Notice A locates the introduction at the hall. The main teaching area is the second destination.",
+     "options": null
+    },
+    {
+     "q": "Photography · From what age can participants attend without parental consent?",
+     "a": "15",
+     "why": "Only participants under 15 need permission in notice B, so the threshold itself qualifies.",
+     "options": null
+    },
+    {
+     "q": "Cookery · What is the early booking fee in pounds?",
+     "a": "35",
+     "why": "Notice D gives a standard charge of £38 and a reduction of £3. Subtract the reduction to get £35.",
+     "options": null
+    },
+    {
+     "q": "Cookery · Which day is the deadline for the cheaper rate?",
+     "a": "Tuesday",
+     "why": "Notice D sets the cut-off at midday on Tuesday. Thursday is the teaching day.",
+     "options": null
+    },
+    {
+     "q": "Which building will receive the exhibits?",
+     "a": "courthouse",
+     "why": "Section F. “Bring your entry to the courthouse on the afternoon before the opening.” The word that answers this point is courthouse."
+    },
+    {
+     "q": "Visitors will receive the recipe booklet free on entry.",
+     "a": "False",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section F. Selling the booklet raises money for the garden."
+    }
+   ]
+  },
+  {
+   "title": "Fairford Bakery · Staff handbook",
+   "text": "A. Overnight preparation\nBefore you weigh anything, read the revised production sheet on the door of the cold room. The figures sent to your phone the night before are provisional. One of our largest customers is a ferry company and its order depends on the expected number of passengers. If the two lists disagree, follow the one on the door and let the supervisor know. The first delivery leaves at five, but bread for the hospital goes into the oven ahead of the ferry order because it needs longer to cool.\n\nB. Ingredients\nOnly open a fresh sack of flour when there is insufficient stock in the bin to complete the next batch. Never tip new flour on top of old. Transfer what remains to a clean bucket and label it with the batch number from the original sack. Save the empty sack until the end of the day. If the supplier issues a warning about a batch, the stamp near its base is often the only legible record of where it came from. For the same reason, do not write over the printed information.\n\nC. Special diets\nThe bench beside the window is reserved for products made without dairy ingredients. Use the utensils with purple handles and leave them on that bench for washing. These items used to be stored with the ordinary equipment after cleaning, but a recent inspection showed that the handles were hard to distinguish in poor light. The switch for the additional lamp is under the work surface. If you are uncertain whether an ingredient contains milk, check the specification held in the office. A familiar brand name is no guarantee that the recipe has stayed the same.\n\nD. Dispatch records\nOur crates are numbered, and drivers must sign for each one they take. Count returned crates before the driver leaves and enter any difference on the invoice, even when the driver has promised to bring the others back the following morning. Do not accept returns containing waste from a customer's premises. Empty crates that are cracked should be placed behind the gate for collection by the supplier.\n\nE. Breaks\nThere is no fixed break for the overnight team. Arrange cover with a colleague and move your name to the other side of the magnetic board before leaving the production floor. Anyone working alone must wait for the relief baker, who is due at four. A hot drink is provided in the canteen.",
+   "qs": [
+    {
+     "q": "Person to inform when the order lists differ",
+     "a": "supervisor",
+     "why": "Section A. “If the two lists disagree, follow the one on the door and let the supervisor know.” The word that answers this point is supervisor."
+    },
+    {
+     "q": "Customer whose bread is baked before the ferry order",
+     "a": "hospital",
+     "why": "Section A. “The first delivery leaves at five, but bread for the hospital goes into the oven ahead of the ferry order because it needs longer to cool.” The word that answers this point is hospital."
+    },
+    {
+     "q": "Temporary container for flour left in the bin",
+     "a": "bucket",
+     "why": "Section B. “Transfer what remains to a clean bucket and label it with the batch number from the original sack.” The word that answers this point is bucket."
+    },
+    {
+     "q": "Mark that allows staff to confirm the origin of a batch",
+     "a": "stamp",
+     "why": "Section B. “If the supplier issues a warning about a batch, the stamp near its base is often the only legible record of where it came from.” The word that answers this point is stamp."
+    },
+    {
+     "q": "Handle colour for dairy-free preparation",
+     "a": "purple",
+     "why": "Section C. “Use the utensils with purple handles and leave them on that bench for washing.” The word that answers this point is purple."
+    },
+    {
+     "q": "Equipment installed to improve visibility",
+     "a": "lamp",
+     "why": "Section C. “The switch for the additional lamp is under the work surface.” The word that answers this point is lamp."
+    },
+    {
+     "q": "What a manufacturer may change without changing a brand name",
+     "a": "recipe",
+     "why": "Section C. “A familiar brand name is no guarantee that the recipe has stayed the same.” The word that answers this point is recipe."
+    },
+    {
+     "q": "Document used to record missing crates",
+     "a": "invoice",
+     "why": "Section D. “Count returned crates before the driver leaves and enter any difference on the invoice, even when the driver has promised to bring the others back the following morning.” The word that answers this point is invoice."
+    },
+    {
+     "q": "Location landmark for damaged empty crates",
+     "a": "gate",
+     "why": "Section D. “Empty crates that are cracked should be placed behind the gate for collection by the supplier.” The word that answers this point is gate."
+    },
+    {
+     "q": "A lone worker has to wait for another baker before leaving the production area.",
+     "a": "True",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section E. A relief baker must arrive before someone working alone can leave."
+    },
+    {
+     "q": "The canteen opens to delivery drivers at weekends.",
+     "a": "Not Given",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section E. The text mentions drinks for staff but gives no weekend access arrangements for drivers."
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Sandport · Short courses",
+   "text": "A. Cycling at Brook Centre\nFancy repairing a puncture? Bring the bike you normally ride. There is no road test, and you do not need to be confident riding in traffic. The usual fee of £30 falls by £7 for bookings received by noon on Sunday. You cannot also use your membership discount on this price. Before making a late payment contact the centre to confirm a vacancy. Any learner younger than 12 requires the written agreement of a parent or guardian. Beginners should make their way first to the library on Tuesday morning. After a brief welcome the group will continue to the teaching venue. Our tutor will bring all the equipment, including the pump.\n\nB. Gardening at Elm Centre\nHave you considered growing vegetables in small spaces? Our demonstration beds are the size of a typical balcony. Seedlings can be taken home in recycled containers. Each person under 17 must obtain permission in writing from a parent or guardian. We have everything you need here, including the compost. The usual fee of £47 falls by £7 for bookings received by noon on Monday. Members can claim only one of the two available reductions. For late bookings call the office to check for vacancies before paying. We will meet all new students at the college on Wednesday morning. An assistant will accompany everyone to the classroom after registration.\n\nC. Music at Maple Centre\nThinking of trying a stringed instrument? Reading music is unnecessary. We begin with listening games before learning a short tune together. The first stop for anyone joining us for the first time is the museum on Thursday morning. The tutor will take you from there to the teaching space. A full kit is included in the course price, even the violin. Every participant under 15 must ask a parent or guardian to sign the consent form. The usual fee of £36 falls by £7 for bookings received by noon on Tuesday. The lower price replaces any reduction for centre membership. If you miss this deadline ask about remaining places by phone before paying.\n\nD. Printing at Willow Centre\nWould you enjoy making a pattern on fabric? Wear clothes you do not mind staining. Your design will be transferred onto a cotton bag at the end. Your fee covers the loan or supply of equipment such as the roller. If you are new to this activity, join our welcome session at the hall on Friday morning. From there, follow your instructor to the area reserved for the class. A learner younger than 15 must bring a letter of consent from a parent or guardian. The usual fee of £45 falls by £6 for bookings received by noon on Wednesday. Club members must choose between this saving and their usual discount. Anyone applying after the deadline should ring first to check for space.\n\nE. Enrolment\nSandport runs a waiting list for each class. Once the last available place has been paid for, you can add your details online without entering payment information. If a place becomes available, we telephone the first person on the list and hold it until the office closes that day. If there is no reply, we will leave a message where possible. We move to the next person the following morning. People living outside the district have exactly the same opportunity to join a waiting list as those with a local address.\n\nF. The Sandport equipment exchange\nDo you have a musical instrument in the loft or a set of tools taking up space in the shed? The new exchange at the community college helps beginners who would like to continue with a hobby but would prefer to try the equipment at home before buying it. You are welcome to borrow even if you have nothing to give in return.\n\nBring proof of address and your course receipt on your first visit. We will issue a membership number that you can use straight away. Members can have two items on loan at once and keep them for a fortnight. Instruments come with a case and a stand. Please bring these back with the instrument even if you did not use them.\n\nWe inspect all donations and reserve the right to refuse anything we cannot maintain. Our volunteers can replace a bicycle tyre or fit new strings to a guitar. We have no facilities for testing electrical equipment and cannot accept it, even if the donor has a recent safety certificate.\n\nAll returns must be made during opening hours. A member of staff will check the contents with you. If you have lost a small part, tell us before the next borrower arrives. A charge may be made for replacements. A list of items available to borrow is updated every evening.\n\nWe are particularly short of small gardening tools this month. Donations of hand forks and trowels would be appreciated. Please wash off any soil and let the tools dry before bringing them in so we can check the condition of the metal.",
+   "qs": [
+    {
+     "q": "Which class covers growing vegetables in small spaces?",
+     "a": "B",
+     "why": "Notice B describes growing vegetables in small spaces. Our demonstration beds are the size of a typical balcony. Seedlings can be taken home in recycled containers.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Which class covers trying a stringed instrument?",
+     "a": "C",
+     "why": "Notice C describes trying a stringed instrument. Reading music is unnecessary. We begin with listening games before learning a short tune together.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Cycling · Which day is the deadline for the cheaper rate?",
+     "a": "Sunday",
+     "why": "Notice A sets the cut-off at midday on Sunday. Tuesday is the teaching day.",
+     "options": null
+    },
+    {
+     "q": "Which class covers repairing a puncture?",
+     "a": "A",
+     "why": "Notice A describes repairing a puncture. Bring the bike you normally ride. There is no road test, and you do not need to be confident riding in traffic.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Printing · Where do beginners meet initially?",
+     "a": "hall",
+     "why": "Notice D locates the introduction at the hall. The main teaching area is the second destination.",
+     "options": null
+    },
+    {
+     "q": "Music · From what age can participants attend without parental consent?",
+     "a": "15",
+     "why": "Only participants under 15 need permission in notice C, so the threshold itself qualifies.",
+     "options": null
+    },
+    {
+     "q": "Which class covers making a pattern on fabric?",
+     "a": "D",
+     "why": "Notice D describes making a pattern on fabric. Wear clothes you do not mind staining. Your design will be transferred onto a cotton bag at the end.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Cycling · What is the early booking fee in pounds?",
+     "a": "23",
+     "why": "Notice A gives a standard charge of £30 and a reduction of £7. Subtract the reduction to get £23.",
+     "options": null
+    },
+    {
+     "q": "Gardening · What item is specifically mentioned as supplied?",
+     "a": "compost",
+     "why": "The equipment clause in notice B explicitly includes the compost.",
+     "options": null
+    },
+    {
+     "q": "Printing · From what age can participants attend without parental consent?",
+     "a": "15",
+     "why": "Only participants under 15 need permission in notice D, so the threshold itself qualifies.",
+     "options": null
+    },
+    {
+     "q": "Music · What is the early booking fee in pounds?",
+     "a": "29",
+     "why": "Notice C gives a standard charge of £36 and a reduction of £7. Subtract the reduction to get £29.",
+     "options": null
+    },
+    {
+     "q": "Gardening · Where do beginners meet initially?",
+     "a": "college",
+     "why": "Notice B locates the introduction at the college. The main teaching area is the second destination.",
+     "options": null
+    },
+    {
+     "q": "Accessory provided with an instrument in addition to a case",
+     "a": "stand",
+     "why": "Section F. “Instruments come with a case and a stand.” The word that answers this point is stand."
+    },
+    {
+     "q": "The replacement charge depends on how long the borrower has been a member.",
+     "a": "Not Given",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section F. The notice allows a charge but gives no method for calculating it."
+    }
+   ]
+  },
+  {
+   "title": "Sandport Hotel · Staff handbook",
+   "text": "A. Preparing occupied rooms\nA green sign on a door means that the guest would welcome a visit from housekeeping. A blank door tells you nothing about whether anyone is inside. Knock twice and announce yourself. If there is no reply, wait a further ten seconds before using your key. Where a guest asks you to return later, agree a time and put it in the diary. Leaving a note on the trolley is unreliable since teams exchange trolleys at lunchtime.\n\nB. Bed linen\nWe change sheets after every departure and on the fourth morning of a longer stay. Guests can request an earlier change by leaving a blue card on the pillow. A towel on the floor has a different meaning and applies to that towel only. When removing bedding, watch for personal belongings, particularly hearing aids and glasses. Shake each sheet separately over the bed so that anything caught in a fold lands on a soft surface.\n\nC. Reporting repairs\nUse the maintenance application for routine problems, selecting the room number before taking a photograph. This order matters because the system attaches the picture to the last room you selected. Avoid including guest possessions in the image. If the application is unavailable, telephone reception and ask for a reference. Water coming through a ceiling requires a different response. Leave the room, prevent entry and call the engineer immediately. A wet patch on the floor below an electrical fitting must never be investigated by housekeeping staff.\n\nD. Guests travelling with animals\nRooms on the garden floor are available to visitors with dogs. The extra cleaning charge covers a deep clean after departure. It does not include the cost of replacing damaged furniture. A blanket is folded on the chair and a bowl is stored in the bathroom cupboard. The owner must be present if the animal is in the room when you arrive. If nobody is there, arrange a return visit.\n\nE. Evening duties\nOn request we offer an evening service that includes closing curtains and replacing used cups. Collect the list of participating guests from the concierge before six. Requests received after this time can still be accepted if a member of the team is available. The manager keeps a record of how often this service is used.",
+   "qs": [
+    {
+     "q": "Additional waiting time after announcing yourself in seconds",
+     "a": "ten",
+     "why": "Section A. “If there is no reply, wait a further ten seconds before using your key.” The word that answers this point is ten."
+    },
+    {
+     "q": "Where to record a later visit agreed with a guest",
+     "a": "diary",
+     "why": "Section A. “Where a guest asks you to return later, agree a time and put it in the diary.” The word that answers this point is diary."
+    },
+    {
+     "q": "Object indicating a request for fresh sheets",
+     "a": "card",
+     "why": "Section B. “Guests can request an earlier change by leaving a blue card on the pillow.” The word that answers this point is card."
+    },
+    {
+     "q": "Item frequently caught in bedding alongside hearing aids",
+     "a": "glasses",
+     "why": "Section B. “When removing bedding, watch for personal belongings, particularly hearing aids and glasses.” The word that answers this point is glasses."
+    },
+    {
+     "q": "Fallback contact for a routine maintenance request",
+     "a": "reception",
+     "why": "Section C. “If the application is unavailable, telephone reception and ask for a reference.” The word that answers this point is reception."
+    },
+    {
+     "q": "Direct contact for a serious leak",
+     "a": "engineer",
+     "why": "Section C. “Leave the room, prevent entry and call the engineer immediately.” The word that answers this point is engineer."
+    },
+    {
+     "q": "Item supplied to protect furniture in a dog-friendly room",
+     "a": "blanket",
+     "why": "Section D. “A blanket is folded on the chair and a bowl is stored in the bathroom cupboard.” The word that answers this point is blanket."
+    },
+    {
+     "q": "Housekeepers can enter with a dog present as long as it is quiet.",
+     "a": "False",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section D. The owner must be there, regardless of how the dog behaves."
+    },
+    {
+     "q": "Person holding the evening service list",
+     "a": "concierge",
+     "why": "Section E. “Collect the list of participating guests from the concierge before six.” The word that answers this point is concierge."
+    },
+    {
+     "q": "Staff availability determines whether late requests can be met.",
+     "a": "True",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section E. The deadline is flexible where a team member is free."
+    },
+    {
+     "q": "The manager intends to extend the service to every room.",
+     "a": "Not Given",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section E. Recording demand does not establish an intention to expand."
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Lakeside · Short courses",
+   "text": "A. Birdwatching at Elm Centre\nThinking of recognising species by sound? An early start gives us the best chance of hearing calls before traffic builds up. The route includes uneven ground. Any learner younger than 14 must ask a parent or guardian to sign the consent form. You can leave your own equipment at home as we provide the binoculars. The usual fee of £22 falls by £6 for bookings received by noon on Monday. It is not possible to claim both the early rate and a member discount. For late bookings call the office to check for vacancies before paying. We will meet all new students at the studio on Wednesday morning. From there, follow your instructor to the area reserved for the class.\n\nB. Drama at Maple Centre\nWould you enjoy performing without a prepared script? You will work in pairs before presenting a short scene. There is no obligation to perform in front of visitors. The first stop for anyone joining us for the first time is the station on Thursday morning. We will walk to the main venue as a group after the introduction. Our tutor will bring all the equipment, including the costume. Each person under 16 must bring a letter of consent from a parent or guardian. The usual fee of £27 falls by £5 for bookings received by noon on Tuesday. You cannot also use your membership discount on this price. If you miss this deadline ask about remaining places by phone before paying.\n\nC. Carpentry at Willow Centre\nCurious about building a small wooden shelf? Closed shoes are essential. Our tutor demonstrates each cut, then checks the joints before you assemble the unit. We have everything you need here, including the saw. If you are new to this activity, join our welcome session at the gallery on Friday morning. After a brief welcome the group will continue to the teaching venue. Every participant under 16 will need a signed note from a parent or guardian. The usual fee of £45 falls by £5 for bookings received by noon on Wednesday. Members can claim only one of the two available reductions. Anyone applying after the deadline should ring first to check for space.\n\nD. Sewing at Ash Centre\nFancy altering a garment to fit? Bring a shirt that needs shortening. You will learn to measure the hem before using a machine. The usual fee of £33 falls by £3 for bookings received by noon on Thursday. The lower price replaces any reduction for centre membership. After that point please phone to make sure we still have places. A learner younger than 14 requires the written agreement of a parent or guardian. First-time participants should report for a briefing at the library on Saturday morning. An assistant will accompany everyone to the classroom after registration. A full kit is included in the course price, even the thread.\n\nE. Enrolment\nLakeside can accept payment in two parts for courses costing more than thirty pounds. Pay the first half at the centre and the balance online using the reference on your receipt. The second payment must arrive before the date printed on the receipt. Missing the deadline releases your place to another student. If you think you will have difficulty paying the balance, speak privately to the accounts team as soon as possible. They can sometimes arrange a different date for payment without affecting the original booking.\n\nF. An invitation to Lakeside volunteers\nThe festival will take place over two weekends in September. We need people who can help visitors choose a class, direct traffic in the school grounds and prepare the rooms for instructors. A booking for one of the courses does not prevent you from helping at another time. You do need to be available for one complete morning or afternoon.\n\nAn information evening will be held in the library on the last Wednesday in August. If you have helped in previous years, you may recognise the short film at the beginning. Stay for the second half as we will be explaining a new route for vehicles bringing in heavy equipment. Anyone unable to come should arrange a separate briefing with the caretaker before the festival opens.\n\nWe provide lunch to volunteers who cover a morning and an afternoon on the same day. The meals arrive from a local restaurant at midday. Ask at the school office for a voucher when you sign in, and mention any dietary requirements on your application. Volunteers doing a single session can buy lunch from the same restaurant at a reduced price.\n\nThere is a limited number of spaces for cars behind the sports hall. Priority will go to volunteers bringing equipment and people who need to park close to the entrance. Everyone else should use the bus from the station, which stops immediately outside the school gate.\n\nDuring the festival a first aid team will be based in the old dining room. Volunteers are asked to direct anyone who needs their help to the nearest member of the team wearing a green jacket. Maps showing the room will be issued at the briefing.",
+   "qs": [
+    {
+     "q": "Drama · What is the early booking fee in pounds?",
+     "a": "22",
+     "why": "Notice B gives a standard charge of £27 and a reduction of £5. Subtract the reduction to get £22.",
+     "options": null
+    },
+    {
+     "q": "Birdwatching · Where do beginners meet initially?",
+     "a": "studio",
+     "why": "Notice A locates the introduction at the studio. The main teaching area is the second destination.",
+     "options": null
+    },
+    {
+     "q": "Birdwatching · From what age can participants attend without parental consent?",
+     "a": "14",
+     "why": "Only participants under 14 need permission in notice A, so the threshold itself qualifies.",
+     "options": null
+    },
+    {
+     "q": "Which class covers building a small wooden shelf?",
+     "a": "C",
+     "why": "Notice C describes building a small wooden shelf. Closed shoes are essential. Our tutor demonstrates each cut, then checks the joints before you assemble the unit.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Sewing · What is the early booking fee in pounds?",
+     "a": "30",
+     "why": "Notice D gives a standard charge of £33 and a reduction of £3. Subtract the reduction to get £30.",
+     "options": null
+    },
+    {
+     "q": "Which class covers recognising species by sound?",
+     "a": "A",
+     "why": "Notice A describes recognising species by sound. An early start gives us the best chance of hearing calls before traffic builds up. The route includes uneven ground.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Sewing · From what age can participants attend without parental consent?",
+     "a": "14",
+     "why": "Only participants under 14 need permission in notice D, so the threshold itself qualifies.",
+     "options": null
+    },
+    {
+     "q": "Carpentry · What item is specifically mentioned as supplied?",
+     "a": "saw",
+     "why": "The equipment clause in notice C explicitly includes the saw.",
+     "options": null
+    },
+    {
+     "q": "Which class covers performing without a prepared script?",
+     "a": "B",
+     "why": "Notice B describes performing without a prepared script. You will work in pairs before presenting a short scene. There is no obligation to perform in front of visitors.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Carpentry · Where do beginners meet initially?",
+     "a": "gallery",
+     "why": "Notice C locates the introduction at the gallery. The main teaching area is the second destination.",
+     "options": null
+    },
+    {
+     "q": "Drama · Which day is the deadline for the cheaper rate?",
+     "a": "Tuesday",
+     "why": "Notice B sets the cut-off at midday on Tuesday. Thursday is the teaching day.",
+     "options": null
+    },
+    {
+     "q": "Which class covers altering a garment to fit?",
+     "a": "D",
+     "why": "Notice D describes altering a garment to fit. Bring a shirt that needs shortening. You will learn to measure the hem before using a machine.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Who can provide a briefing outside the scheduled evening?",
+     "a": "caretaker",
+     "why": "Section F. “Anyone unable to come should arrange a separate briefing with the caretaker before the festival opens.” The word that answers this point is caretaker."
+    },
+    {
+     "q": "Some helpers have a better chance of obtaining a parking space than others.",
+     "a": "True",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section F. The festival gives priority to two specific groups."
+    }
+   ]
+  },
+  {
+   "title": "Lakeside Warehouse · Staff handbook",
+   "text": "A. A change to goods inwards\nFrom Monday the north gate will be reserved for vehicles bringing goods back from customers. All other drivers should continue to use the entrance opposite the canal. We have painted arrows on the road to help drivers find the correct bay. In poor visibility, the employee in charge of the yard may suspend all movement until the fog clears. Drivers who miss an appointment for this reason will be offered another slot without a fee.\n\nB. Returned products\nScan the number printed below the address on the original carton. Where the carton has been thrown away, search the database using the customer's postcode and confirm the order date before selecting a record. A tick beside an order indicates that a refund has already been approved. This is a financial decision only. Every returned item still needs to be inspected before it can be offered for sale again.\n\nC. Keeping records\nThe hand scanner stores information even when the wireless connection fails. A small triangle appears in the top corner of the display if there are records waiting to be sent. Leave the device in its charging station until the symbol disappears. If it is still showing at the end of your shift, write the device number on the whiteboard behind the desk. Do not try to enter the details again on another device, as the system cannot always recognise a duplicate.\n\nD. Packing fragile items\nChoose a carton large enough to allow at least five centimetres between the item and each side. Wrap handles separately and fill empty spaces with folded paper. Avoid using old newspapers, as the ink may rub off on pale surfaces. Before sealing the parcel, tilt it gently. If you can feel the contents move, add more paper. The words fragile and this way up must be visible on two sides.\n\nE. Travel after late shifts\nA minibus leaves the loading area at midnight for the railway station. It calls at the hospital on request. Reserve a seat when you clock in, as the driver receives a passenger list before setting out. If work continues beyond midnight, a taxi may be authorised by the shift leader.",
+   "qs": [
+    {
+     "q": "Landmark opposite the entrance for new stock",
+     "a": "canal",
+     "why": "Section A. “All other drivers should continue to use the entrance opposite the canal.” The word that answers this point is canal."
+    },
+    {
+     "q": "Weather condition that may halt deliveries",
+     "a": "fog",
+     "why": "Section A. “In poor visibility, the employee in charge of the yard may suspend all movement until the fog clears.” The word that answers this point is fog."
+    },
+    {
+     "q": "Search field used when the original packaging is unavailable",
+     "a": "postcode",
+     "why": "Section B. “Where the carton has been thrown away, search the database using the customer's postcode and confirm the order date before selecting a record.” The word that answers this point is postcode."
+    },
+    {
+     "q": "A tick confirms the returned goods are suitable for resale.",
+     "a": "False",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section B. Approval of payment and inspection of the goods are separate decisions."
+    },
+    {
+     "q": "Shape warning that records have yet to be uploaded",
+     "a": "triangle",
+     "why": "Section C. “A small triangle appears in the top corner of the display if there are records waiting to be sent.” The word that answers this point is triangle."
+    },
+    {
+     "q": "Where to flag a scanner problem for the next team",
+     "a": "whiteboard",
+     "why": "Section C. “If it is still showing at the end of your shift, write the device number on the whiteboard behind the desk.” The word that answers this point is whiteboard."
+    },
+    {
+     "q": "Minimum clearance on every side in centimetres",
+     "a": "five",
+     "why": "Section D. “Choose a carton large enough to allow at least five centimetres between the item and each side.” The word that answers this point is five."
+    },
+    {
+     "q": "Substance that could mark delicate surfaces",
+     "a": "ink",
+     "why": "Section D. “Avoid using old newspapers, as the ink may rub off on pale surfaces.” The word that answers this point is ink."
+    },
+    {
+     "q": "Intermediate stop on the staff minibus route",
+     "a": "hospital",
+     "why": "Section E. “It calls at the hospital on request.” The word that answers this point is hospital."
+    },
+    {
+     "q": "The minibus driver is employed directly by the warehouse.",
+     "a": "Not Given",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section E. No employer is identified for the driver."
+    },
+    {
+     "q": "A supervisor can approve alternative transport for staff delayed at work.",
+     "a": "True",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section E. A late finish permits the shift leader to authorise a taxi."
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Meadowbrook · Short courses",
+   "text": "A. Navigation at Maple Centre\nCurious about finding a route without a phone? The walk includes a practical exercise in estimating distance. A waterproof jacket is advisable even in summer. The first stop for anyone joining us for the first time is the theatre on Thursday morning. An assistant will accompany everyone to the classroom after registration. Your fee covers the loan or supply of equipment such as the compass. Any learner younger than 17 will need a signed note from a parent or guardian. The usual fee of £43 falls by £6 for bookings received by noon on Tuesday. Club members must choose between this saving and their usual discount. If you miss this deadline ask about remaining places by phone before paying.\n\nB. Animation at Willow Centre\nFancy creating a film one frame at a time? Small models are moved between shots. At the end you can download the finished film using a private link. You can leave your own equipment at home as we provide the camera. If you are new to this activity, join our welcome session at the school on Friday morning. The tutor will take you from there to the teaching space. Each person under 12 requires the written agreement of a parent or guardian. The usual fee of £34 falls by £7 for bookings received by noon on Wednesday. It is not possible to claim both the early rate and a member discount. Anyone applying after the deadline should ring first to check for space.\n\nC. Weaving at Ash Centre\nHave you considered making a patterned scarf? Choose your colours at registration. A short video demonstrates how to finish the edges at home. The usual fee of £47 falls by £3 for bookings received by noon on Thursday. You cannot also use your membership discount on this price. After that point please phone to make sure we still have places. Every participant under 12 must obtain permission in writing from a parent or guardian. First-time participants should report for a briefing at the hotel on Saturday morning. From there, follow your instructor to the area reserved for the class. Our tutor will bring all the equipment, including the loom.\n\nD. Baking at Pine Centre\nThinking of making bread without commercial yeast? Allow time for the dough to rise. Bring a jar so you can continue feeding your starter at home. A learner younger than 12 must ask a parent or guardian to sign the consent form. We have everything you need here, including the flour. The usual fee of £38 falls by £2 for bookings received by noon on Friday. Members can claim only one of the two available reductions. Before making a late payment contact the centre to confirm a vacancy. Beginners should make their way first to the studio on Sunday morning. We will walk to the main venue as a group after the introduction.\n\nE. Enrolment\nMeadowbrook learners travelling together can ask the centre to link their reservations. Make each booking separately and use the group reference supplied by the first person to register. If a class is moved to a smaller venue, the organiser will then contact everyone in the group before offering an alternative date. Linking bookings does not guarantee that there will be room for every member of a party. In particular, a group reference cannot be used to secure places for friends who have yet to complete their own registration.\n\nF. Getting to Meadowbrook\nDuring the reconstruction of the railway bridge there will be changes to the way you reach several of our teaching venues. The signs at the station still show the shortest route to the town centre. This route now involves a temporary staircase of more than forty steps on either side of the tracks. Allow an extra fifteen minutes if you have luggage or are walking with small children.\n\nA replacement bus runs from the station forecourt to the market. The bus is free to rail passengers who can show a ticket for the day of travel. You may also use your course confirmation instead of a ticket on the outward journey. For the return journey you will need a voucher from your tutor. Collect it before you leave the room as the building may be locked immediately after class.\n\nIf you are bringing a bicycle, there are covered racks near the market entrance. The bus cannot take bicycles unless they fold small enough to fit under a seat. A repair station next to the racks provides basic tools on a chain. Bring a pump of your own if your tyres require a special fitting.\n\nDrivers arriving from the west should follow the green signs towards the hospital until they reach the roundabout beside the river. The underground car park there is open until midnight. The open car park at street level closes considerably earlier. There is a public lift from the underground car park to the square, with enough room for a wheelchair and one companion.\n\nAn information point has opened in the former ticket office on the east side of the station. Staff there can print a map of the diversion and check the latest changes to bus departures. The desk is staffed during the morning rush and again between four and seven.",
+   "qs": [
+    {
+     "q": "Animation · Where do beginners meet initially?",
+     "a": "school",
+     "why": "Notice B locates the introduction at the school. The main teaching area is the second destination.",
+     "options": null
+    },
+    {
+     "q": "Baking · What item is specifically mentioned as supplied?",
+     "a": "flour",
+     "why": "The equipment clause in notice D explicitly includes the flour.",
+     "options": null
+    },
+    {
+     "q": "Weaving · What is the early booking fee in pounds?",
+     "a": "44",
+     "why": "Notice C gives a standard charge of £47 and a reduction of £3. Subtract the reduction to get £44.",
+     "options": null
+    },
+    {
+     "q": "Navigation · What is the early booking fee in pounds?",
+     "a": "37",
+     "why": "Notice A gives a standard charge of £43 and a reduction of £6. Subtract the reduction to get £37.",
+     "options": null
+    },
+    {
+     "q": "Which class covers making a patterned scarf?",
+     "a": "C",
+     "why": "Notice C describes making a patterned scarf. Choose your colours at registration. A short video demonstrates how to finish the edges at home.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Which class covers creating a film one frame at a time?",
+     "a": "B",
+     "why": "Notice B describes creating a film one frame at a time. Small models are moved between shots. At the end you can download the finished film using a private link.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Animation · From what age can participants attend without parental consent?",
+     "a": "12",
+     "why": "Only participants under 12 need permission in notice B, so the threshold itself qualifies.",
+     "options": null
+    },
+    {
+     "q": "Weaving · Which day is the deadline for the cheaper rate?",
+     "a": "Thursday",
+     "why": "Notice C sets the cut-off at midday on Thursday. Saturday is the teaching day.",
+     "options": null
+    },
+    {
+     "q": "Which class covers making bread without commercial yeast?",
+     "a": "D",
+     "why": "Notice D describes making bread without commercial yeast. Allow time for the dough to rise. Bring a jar so you can continue feeding your starter at home.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Navigation · From what age can participants attend without parental consent?",
+     "a": "17",
+     "why": "Only participants under 17 need permission in notice A, so the threshold itself qualifies.",
+     "options": null
+    },
+    {
+     "q": "Baking · Where do beginners meet initially?",
+     "a": "studio",
+     "why": "Notice D locates the introduction at the studio. The main teaching area is the second destination.",
+     "options": null
+    },
+    {
+     "q": "Which class covers finding a route without a phone?",
+     "a": "A",
+     "why": "Notice A describes finding a route without a phone. The walk includes a practical exercise in estimating distance. A waterproof jacket is advisable even in summer.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "What should a student without a rail ticket obtain for the trip back?",
+     "a": "voucher",
+     "why": "Section F. “For the return journey you will need a voucher from your tutor.” The word that answers this point is voucher."
+    },
+    {
+     "q": "Both riverside parking areas are available until midnight.",
+     "a": "False",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section F. The street-level facility closes earlier than the underground one."
+    }
+   ]
+  },
+  {
+   "title": "Meadowbrook Theatre · Staff handbook",
+   "text": "A. Your first rehearsal\nBefore joining a production, check which version of the script is in use. The number inside the cover identifies the edition, while the date at the foot of each page tells you when that particular section was last revised. Replacement sheets are printed on coloured paper. Keep earlier sheets in a separate folder until opening night. The director sometimes restores a scene after seeing how the audience reacts at a preview.\n\nB. Props table\nA taped outline marks the position of every object required on stage. Work clockwise from the door and compare the objects with the list before the actors arrive. Leave an empty space for anything that an actor brings on personally, placing a card there with the actor's name. Never borrow an object from this table for publicity photographs without clearing it with the designer. Where several copies exist, a photograph of the wrong version may give away an important development in the plot.\n\nC. Working in darkness\nFor the current show the stage must be cleared in less than a minute. Practise the route in full light until the team leader is satisfied that the move is safe. Small pieces of luminous tape indicate the edge of the stage, but are difficult to see immediately after the lights go out. Anyone who drops an object should stop and call out. Wait for the work lights before picking it up.\n\nD. Costume care\nPlace items requiring attention on the rail nearest the mirror. A safety pin attached to a sleeve indicates a loose seam. A mark made with white chalk shows where a stain needs treatment. Please check pockets before sending clothes to the laundry.\n\nE. Company calls\nReport illness by phone. The production office must know by noon on the day of an evening show, or as soon as you become ill if this happens later. Text messages cannot be relied on while the office phone is diverted.",
+   "qs": [
+    {
+     "q": "Where to check for a recent change within an edition",
+     "a": "page",
+     "why": "Section A. “The number inside the cover identifies the edition, while the date at the foot of each page tells you when that particular section was last revised.” The word that answers this point is page."
+    },
+    {
+     "q": "Performance that may lead to an earlier scene being restored",
+     "a": "preview",
+     "why": "Section A. “The director sometimes restores a scene after seeing how the audience reacts at a preview.” The word that answers this point is preview."
+    },
+    {
+     "q": "Temporary marker for an object held by an actor",
+     "a": "card",
+     "why": "Section B. “Leave an empty space for anything that an actor brings on personally, placing a card there with the actor's name.” The word that answers this point is card."
+    },
+    {
+     "q": "Whose approval is needed to borrow a prop for publicity?",
+     "a": "designer",
+     "why": "Section B. “Never borrow an object from this table for publicity photographs without clearing it with the designer.” The word that answers this point is designer."
+    },
+    {
+     "q": "Material used to mark the edge of the stage",
+     "a": "tape",
+     "why": "Section C. “Small pieces of luminous tape indicate the edge of the stage, but are difficult to see immediately after the lights go out.” The word that answers this point is tape."
+    },
+    {
+     "q": "A dropped object must be retrieved before the rest of the team is warned.",
+     "a": "False",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section C. Calling out comes before attempting recovery."
+    },
+    {
+     "q": "Landmark for locating the repair rail",
+     "a": "mirror",
+     "why": "Section D. “Place items requiring attention on the rail nearest the mirror.” The word that answers this point is mirror."
+    },
+    {
+     "q": "What identifies a stain for the cleaning team?",
+     "a": "chalk",
+     "why": "Section D. “A mark made with white chalk shows where a stain needs treatment.” The word that answers this point is chalk."
+    },
+    {
+     "q": "The laundry is in a neighbouring building.",
+     "a": "Not Given",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section D. No location is supplied for the laundry service."
+    },
+    {
+     "q": "Latest time for reporting illness on a normal evening show day",
+     "a": "noon",
+     "why": "Section E. “The production office must know by noon on the day of an evening show, or as soon as you become ill if this happens later.” The word that answers this point is noon."
+    },
+    {
+     "q": "An employee becoming ill after the reporting deadline should call immediately.",
+     "a": "True",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section E. The instructions expressly cover illness arising later in the day."
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Millford · Short courses",
+   "text": "A. Jewellery at Willow Centre\nHave you considered shaping metal into a ring? We work with copper first. Silver is available at an extra charge based on the weight you use. A full kit is included in the course price, even the hammer. If you are new to this activity, join our welcome session at the college on Friday morning. We will walk to the main venue as a group after the introduction. Any learner younger than 18 must obtain permission in writing from a parent or guardian. The usual fee of £48 falls by £6 for bookings received by noon on Wednesday. The lower price replaces any reduction for centre membership. Anyone applying after the deadline should ring first to check for space.\n\nB. Writing at Ash Centre\nThinking of turning memories into short stories? Bring an object associated with a childhood event. The final discussion focuses on revising your opening paragraph. The usual fee of £39 falls by £2 for bookings received by noon on Thursday. Club members must choose between this saving and their usual discount. After that point please phone to make sure we still have places. Each person under 12 must ask a parent or guardian to sign the consent form. First-time participants should report for a briefing at the museum on Saturday morning. After a brief welcome the group will continue to the teaching venue. Your fee covers the loan or supply of equipment such as the notebook.\n\nC. Ceramics at Pine Centre\nWould you enjoy decorating an existing tile? We use ready-made surfaces so that you can concentrate on colour. Fired pieces must be collected within a fortnight. Every participant under 14 must bring a letter of consent from a parent or guardian. You can leave your own equipment at home as we provide the brush. The usual fee of £39 falls by £3 for bookings received by noon on Friday. It is not possible to claim both the early rate and a member discount. Before making a late payment contact the centre to confirm a vacancy. Beginners should make their way first to the hall on Sunday morning. An assistant will accompany everyone to the classroom after registration.\n\nD. Dance at Beech Centre\nCurious about learning a sequence of steps with a partner? You may attend alone as partners rotate throughout the session. Soft shoes protect the studio floor. We will meet all new students at the theatre on Monday morning. The tutor will take you from there to the teaching space. Our tutor will bring all the equipment, including the music. A learner younger than 14 will need a signed note from a parent or guardian. The usual fee of £42 falls by £2 for bookings received by noon on Saturday. You cannot also use your membership discount on this price. For late bookings call the office to check for vacancies before paying.\n\nE. Enrolment\nIf you have taken a Millford course during the last twelve months, you can use your existing account. Check the email address on your profile before making another booking. The centre recently changed its online payment provider and all card details held by the previous provider have been removed. This means returning students will have to enter their payment details again. The public computers in the library may be used for enrolment, but please remember to sign out of your account and close the browser before leaving the building.\n\nF. Millford bursary scheme\nA local trust has provided funds to help adults returning to education after a long break. Awards pay for materials and travel in addition to the class fee, up to an overall limit agreed with the successful applicant. The trust cannot pay for childcare directly but may be able to refer parents to another organisation.\n\nYou are eligible to apply if you live within the district and have been out of formal education for at least three years. Evening activities run by a sports club do not count as formal education for this purpose. If you are unsure about a course taken at work, give its full name and duration in the space provided. We will check it before asking you to supply further evidence.\n\nA short statement should explain why you chose the course and what you hope to do with your new skills. You can submit this as a voice recording if you find writing difficult. A recording should last no longer than two minutes. Neither spelling nor pronunciation will affect the decision.\n\nThe panel considers applications once a month in the order in which complete files arrive. A missing document will delay consideration until the next meeting. Successful applicants receive a letter containing a reference that they must quote when booking. Keep the original letter and take a copy to the cashier when you enrol. If your circumstances change before the course starts, contact the trust so that an unused award can be offered to another learner.\n\nAt the end of term the trust invites everyone who received support to a meeting with next year's applicants. Attendance is voluntary and there is no expectation that anyone will discuss personal finances. The purpose is to share advice about getting back into the habit of studying.",
+   "qs": [
+    {
+     "q": "Ceramics · Where do beginners meet initially?",
+     "a": "hall",
+     "why": "Notice C locates the introduction at the hall. The main teaching area is the second destination.",
+     "options": null
+    },
+    {
+     "q": "Which class covers decorating an existing tile?",
+     "a": "C",
+     "why": "Notice C describes decorating an existing tile. We use ready-made surfaces so that you can concentrate on colour. Fired pieces must be collected within a fortnight.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Dance · What is the early booking fee in pounds?",
+     "a": "40",
+     "why": "Notice D gives a standard charge of £42 and a reduction of £2. Subtract the reduction to get £40.",
+     "options": null
+    },
+    {
+     "q": "Which class covers turning memories into short stories?",
+     "a": "B",
+     "why": "Notice B describes turning memories into short stories. Bring an object associated with a childhood event. The final discussion focuses on revising your opening paragraph.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Jewellery · What item is specifically mentioned as supplied?",
+     "a": "hammer",
+     "why": "The equipment clause in notice A explicitly includes the hammer.",
+     "options": null
+    },
+    {
+     "q": "Writing · What is the early booking fee in pounds?",
+     "a": "37",
+     "why": "Notice B gives a standard charge of £39 and a reduction of £2. Subtract the reduction to get £37.",
+     "options": null
+    },
+    {
+     "q": "Writing · From what age can participants attend without parental consent?",
+     "a": "12",
+     "why": "Only participants under 12 need permission in notice B, so the threshold itself qualifies.",
+     "options": null
+    },
+    {
+     "q": "Jewellery · Where do beginners meet initially?",
+     "a": "college",
+     "why": "Notice A locates the introduction at the college. The main teaching area is the second destination.",
+     "options": null
+    },
+    {
+     "q": "Ceramics · From what age can participants attend without parental consent?",
+     "a": "14",
+     "why": "Only participants under 14 need permission in notice C, so the threshold itself qualifies.",
+     "options": null
+    },
+    {
+     "q": "Dance · Which day is the deadline for the cheaper rate?",
+     "a": "Saturday",
+     "why": "Notice D sets the cut-off at midday on Saturday. Monday is the teaching day.",
+     "options": null
+    },
+    {
+     "q": "Which class covers shaping metal into a ring?",
+     "a": "A",
+     "why": "Notice A describes shaping metal into a ring. We work with copper first. Silver is available at an extra charge based on the weight you use.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Which class covers learning a sequence of steps with a partner?",
+     "a": "D",
+     "why": "Notice D describes learning a sequence of steps with a partner. You may attend alone as partners rotate throughout the session. Soft shoes protect the studio floor.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Applicants can explain their goals without providing a written statement.",
+     "a": "True",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section F. The trust accepts an audio recording as an alternative."
+    },
+    {
+     "q": "Who needs a copy of the award letter at enrolment?",
+     "a": "cashier",
+     "why": "Section F. “Keep the original letter and take a copy to the cashier when you enrol.” The word that answers this point is cashier."
+    }
+   ]
+  },
+  {
+   "title": "Millford Library · Staff handbook",
+   "text": "A. Membership enquiries\nPeople staying in the district for less than a month may join as temporary members. Enter the address where they are staying and ask for proof of their usual home address as well. A digital statement from a bank is acceptable if it displays the complete address. A visitor unable to provide proof may use the reading rooms and public computers but cannot take material home.\n\nB. Items returned overnight\nThe street box is emptied before the public doors open. Scan each book using the previous working day's date to avoid charging borrowers for time when the library was closed. A bell will sound for an item reserved by another reader. Put a slip showing the final four digits of the membership number inside the front cover. To protect privacy, never write a reader's name on the outside. The system automatically sends a collection message once the book is placed on the reserved shelf.\n\nC. Working with newspapers\nCurrent issues are kept on poles in the lounge. Older copies are bound in monthly volumes and must be read at the large table under the clock. Supply a foam support and ask the reader to keep the volume on it throughout the visit. Only staff may turn the pages of the oldest volumes, identified by a star on the spine. Photography is permitted without flash.\n\nD. Noise complaints\nThe ground floor is intended for conversation and group work. Explain this to anyone requesting silence and offer them a place upstairs. Where someone upstairs needs to make an urgent call, direct them to the booth beside the lift. It can be used for up to fifteen minutes at a time. No booking is required.\n\nE. Closing checks\nBegin on the upper floor and work downwards. Make sure the accessible toilet is unoccupied before locking the side door. Any cash remaining in the copier must be placed in a sealed bag. Two employees must sign across the seal.",
+   "qs": [
+    {
+     "q": "Financial document accepted on a phone",
+     "a": "statement",
+     "why": "Section A. “A digital statement from a bank is acceptable if it displays the complete address.” The word that answers this point is statement."
+    },
+    {
+     "q": "Only registered borrowers can use a public computer.",
+     "a": "False",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section A. Visitors without the documents required for borrowing still have computer access."
+    },
+    {
+     "q": "Sound indicating a reservation during check-in",
+     "a": "bell",
+     "why": "Section B. “A bell will sound for an item reserved by another reader.” The word that answers this point is bell."
+    },
+    {
+     "q": "Personal identifier that must stay off the reservation slip",
+     "a": "name",
+     "why": "Section B. “To protect privacy, never write a reader's name on the outside.” The word that answers this point is name."
+    },
+    {
+     "q": "Landmark above the table for bound newspapers",
+     "a": "clock",
+     "why": "Section C. “Older copies are bound in monthly volumes and must be read at the large table under the clock.” The word that answers this point is clock."
+    },
+    {
+     "q": "Mark indicating that a staff member must turn the pages",
+     "a": "star",
+     "why": "Section C. “Only staff may turn the pages of the oldest volumes, identified by a star on the spine.” The word that answers this point is star."
+    },
+    {
+     "q": "Researchers must pay for each photograph they take.",
+     "a": "Not Given",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section C. Permission to photograph does not establish a price."
+    },
+    {
+     "q": "Facility provided for private calls",
+     "a": "booth",
+     "why": "Section D. “Where someone upstairs needs to make an urgent call, direct them to the booth beside the lift.” The word that answers this point is booth."
+    },
+    {
+     "q": "Maximum length of a single call in minutes",
+     "a": "fifteen",
+     "why": "Section D. “It can be used for up to fifteen minutes at a time.” The word that answers this point is fifteen."
+    },
+    {
+     "q": "Container for money removed from the copier",
+     "a": "bag",
+     "why": "Section E. “Any cash remaining in the copier must be placed in a sealed bag.” The word that answers this point is bag."
+    },
+    {
+     "q": "One signature is insufficient when securing copier takings.",
+     "a": "True",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section E. Both employees have to sign the seal."
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Brentwood · Short courses",
+   "text": "A. Sketching at Ash Centre\nWould you enjoy drawing buildings in perspective? The first demonstration takes place under cover. We then move outside to compare the angles of nearby roofs. The usual fee of £28 falls by £2 for bookings received by noon on Thursday. Members can claim only one of the two available reductions. After that point please phone to make sure we still have places. Any learner younger than 15 must bring a letter of consent from a parent or guardian. First-time participants should report for a briefing at the station on Saturday morning. The tutor will take you from there to the teaching space. We have everything you need here, including the pencil.\n\nB. Astronomy at Pine Centre\nCurious about locating constellations? Cloudy evenings are spent indoors using projections. Tickets remain valid for a second visit if visibility is poor. Each person under 12 will need a signed note from a parent or guardian. A full kit is included in the course price, even the telescope. The usual fee of £36 falls by £5 for bookings received by noon on Friday. The lower price replaces any reduction for centre membership. Before making a late payment contact the centre to confirm a vacancy. Beginners should make their way first to the gallery on Sunday morning. From there, follow your instructor to the area reserved for the class.\n\nC. Sound at Beech Centre\nFancy recording a short interview? Work in pairs to plan questions. You will learn how to remove unwanted background noise before sharing a recording. We will meet all new students at the library on Monday morning. We will walk to the main venue as a group after the introduction. Your fee covers the loan or supply of equipment such as the microphone. Every participant under 15 requires the written agreement of a parent or guardian. The usual fee of £48 falls by £4 for bookings received by noon on Saturday. Club members must choose between this saving and their usual discount. For late bookings call the office to check for vacancies before paying.\n\nD. First aid at Oak Centre\nHave you considered supporting an injured arm? This introductory session does not provide a professional qualification. All demonstrations use volunteers from the group. You can leave your own equipment at home as we provide the bandage. The first stop for anyone joining us for the first time is the college on Tuesday morning. After a brief welcome the group will continue to the teaching venue. A learner younger than 15 must obtain permission in writing from a parent or guardian. The usual fee of £44 falls by £6 for bookings received by noon on Sunday. It is not possible to claim both the early rate and a member discount. If you miss this deadline ask about remaining places by phone before paying.\n\nE. Enrolment\nBrentwood accepts applications in person and by post as well as through its website. The office in the main square has a letter box for envelopes containing completed forms. Never put cash or card details in this box. Staff collect the applications at the beginning of each working day and will telephone you to take payment. If you post a form close to an early booking deadline, bear in mind that it is the date the centre receives your payment that determines the price, regardless of the date stamped on the envelope.\n\nF. Booking a place at the planetarium\nEvery participant in the Brentwood learning programme is entitled to one visit to the planetarium this term. It is a small building behind the observatory, with a separate entrance reached by following the path beside the tennis courts. Do not wait at the observatory door as staff inside cannot see the queue for the planetarium.\n\nChoose a performance when you collect your course materials. Your pass admits one person to the chosen session. A companion who provides essential assistance can enter without a pass, provided you mention this when making the reservation. Other friends and relatives may buy any remaining seats on the day. Please arrive early enough to put bags and coats in the lockers downstairs. You will need a coin for the locker, which is returned when you retrieve your belongings.\n\nAfter the doors close there is a short period of complete darkness while the audience adjusts to the low light. Anyone who finds this uncomfortable may request a seat near the exit and a member of staff will be available to accompany them outside. It is impossible to come back in during the same performance because light from the corridor would spoil the projection.\n\nThe final performance on Saturday includes live commentary from a visiting researcher. Questions will be taken in the adjoining lecture room afterwards. You can join this discussion even if you attended an earlier performance. There is a small model of the solar system in the lecture room that children are welcome to handle under adult supervision.\n\nA small gift shop is accessible from the garden without going through the auditorium. It closes when the final performance starts, so anyone attending the late show should make purchases beforehand. Staff will keep paid items behind the counter for collection at the end of the evening.",
+   "qs": [
+    {
+     "q": "Astronomy · What item is specifically mentioned as supplied?",
+     "a": "telescope",
+     "why": "The equipment clause in notice B explicitly includes the telescope.",
+     "options": null
+    },
+    {
+     "q": "First aid · From what age can participants attend without parental consent?",
+     "a": "15",
+     "why": "Only participants under 15 need permission in notice D, so the threshold itself qualifies.",
+     "options": null
+    },
+    {
+     "q": "Astronomy · Where do beginners meet initially?",
+     "a": "gallery",
+     "why": "Notice B locates the introduction at the gallery. The main teaching area is the second destination.",
+     "options": null
+    },
+    {
+     "q": "Sketching · What is the early booking fee in pounds?",
+     "a": "26",
+     "why": "Notice A gives a standard charge of £28 and a reduction of £2. Subtract the reduction to get £26.",
+     "options": null
+    },
+    {
+     "q": "Sound · What is the early booking fee in pounds?",
+     "a": "44",
+     "why": "Notice C gives a standard charge of £48 and a reduction of £4. Subtract the reduction to get £44.",
+     "options": null
+    },
+    {
+     "q": "Which class covers locating constellations?",
+     "a": "B",
+     "why": "Notice B describes locating constellations. Cloudy evenings are spent indoors using projections. Tickets remain valid for a second visit if visibility is poor.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Sketching · Which day is the deadline for the cheaper rate?",
+     "a": "Thursday",
+     "why": "Notice A sets the cut-off at midday on Thursday. Saturday is the teaching day.",
+     "options": null
+    },
+    {
+     "q": "Which class covers supporting an injured arm?",
+     "a": "D",
+     "why": "Notice D describes supporting an injured arm. This introductory session does not provide a professional qualification. All demonstrations use volunteers from the group.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "First aid · Where do beginners meet initially?",
+     "a": "college",
+     "why": "Notice D locates the introduction at the college. The main teaching area is the second destination.",
+     "options": null
+    },
+    {
+     "q": "Which class covers recording a short interview?",
+     "a": "C",
+     "why": "Notice C describes recording a short interview. Work in pairs to plan questions. You will learn how to remove unwanted background noise before sharing a recording.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Which class covers drawing buildings in perspective?",
+     "a": "A",
+     "why": "Notice A describes drawing buildings in perspective. The first demonstration takes place under cover. We then move outside to compare the angles of nearby roofs.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Sound · From what age can participants attend without parental consent?",
+     "a": "15",
+     "why": "Only participants under 15 need permission in notice C, so the threshold itself qualifies.",
+     "options": null
+    },
+    {
+     "q": "Where can a visitor worried about darkness ask to sit?",
+     "a": "exit",
+     "why": "Section F. “Anyone who finds this uncomfortable may request a seat near the exit and a member of staff will be available to accompany them outside.” The word that answers this point is exit."
+    },
+    {
+     "q": "The researcher has previously worked at the observatory.",
+     "a": "Not Given",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section F. The notice announces a guest but gives no employment history."
+    }
+   ]
+  },
+  {
+   "title": "Brentwood Cafe · Staff handbook",
+   "text": "A. Opening the counter\nOur first customers are often commuters with just a few minutes before their train. One person should serve the simple breakfast menu while another sets up for the rest of the day. Only the person wearing the yellow wristband may handle payments. Change wristbands when exchanging roles and wash your hands before touching food again. The morning float arrives in a locked pouch. Count it before signing the ledger, since your signature confirms the amount inside.\n\nB. Checking deliveries\nMilk arrives twice daily. Use the probe supplied to check the temperature of a sample from each batch, then clean it according to the instructions on the wall. Record the result even if it falls within the permitted range. If a carton is leaking, refuse the affected crate and photograph its label. The photograph must show the batch reference clearly enough for the dairy to trace it.\n\nC. Requests about ingredients\nNever rely on memory when answering a question about an allergy. Look up the item in the folder kept beneath the till. Daily specials are listed on separate sheets inside the front cover. If the relevant sheet is missing, ask the chef to speak directly to the customer. Do not describe an item as safe simply because an ingredient can be removed from the plate.\n\nD. Table numbers\nGarden tables have letters instead of numbers. When entering a garden order, select the tree icon before choosing a letter. If customers move indoors due to rain, transfer the bill to their new table and inform the person delivering the drinks. Orders already sent to the kitchen will still show the original location on paper.\n\nE. Training sessions\nThe coffee supplier runs a free tasting session every second Tuesday. Bring a spoon and a notebook. You can attend on a day off, but places must be reserved by the previous Friday. The supplier issues certificates after the final session.",
+   "qs": [
+    {
+     "q": "Colour identifying the person authorised to take payment",
+     "a": "yellow",
+     "why": "Section A. “Only the person wearing the yellow wristband may handle payments.” The word that answers this point is yellow."
+    },
+    {
+     "q": "Record signed after the starting cash has been checked",
+     "a": "ledger",
+     "why": "Section A. “Count it before signing the ledger, since your signature confirms the amount inside.” The word that answers this point is ledger."
+    },
+    {
+     "q": "A normal temperature reading still needs to be documented.",
+     "a": "True",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section B. Recording is compulsory even for a sample within the acceptable range."
+    },
+    {
+     "q": "Part of a rejected crate that must be photographed",
+     "a": "label",
+     "why": "Section B. “If a carton is leaking, refuse the affected crate and photograph its label.” The word that answers this point is label."
+    },
+    {
+     "q": "Where to find the ingredient folder",
+     "a": "till",
+     "why": "Section C. “Look up the item in the folder kept beneath the till.” The word that answers this point is till."
+    },
+    {
+     "q": "A server who knows the recipe well may answer without checking records.",
+     "a": "False",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section C. The rule against relying on memory has no experience exception."
+    },
+    {
+     "q": "Icon used to open the garden seating plan",
+     "a": "tree",
+     "why": "Section D. “When entering a garden order, select the tree icon before choosing a letter.” The word that answers this point is tree."
+    },
+    {
+     "q": "Department whose printed orders do not update automatically",
+     "a": "kitchen",
+     "why": "Section D. “Orders already sent to the kitchen will still show the original location on paper.” The word that answers this point is kitchen."
+    },
+    {
+     "q": "Personal utensil required for tasting",
+     "a": "spoon",
+     "why": "Section E. “Bring a spoon and a notebook.” The word that answers this point is spoon."
+    },
+    {
+     "q": "Last day to reserve a place for the following Tuesday",
+     "a": "Friday",
+     "why": "Section E. “You can attend on a day off, but places must be reserved by the previous Friday.” The word that answers this point is Friday."
+    },
+    {
+     "q": "Certificates are recognised by other coffee suppliers.",
+     "a": "Not Given",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section E. The issuing organisation is named but external recognition is not discussed."
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Newfield · Short courses",
+   "text": "A. Running at Pine Centre\nFancy planning a first five-kilometre race? The coach will help you plan rest days. We alternate walking and jogging rather than attempting the full distance. Any learner younger than 12 requires the written agreement of a parent or guardian. Our tutor will bring all the equipment, including the stopwatch. The usual fee of £25 falls by £5 for bookings received by noon on Friday. You cannot also use your membership discount on this price. Before making a late payment contact the centre to confirm a vacancy. Beginners should make their way first to the school on Sunday morning. After a brief welcome the group will continue to the teaching venue.\n\nB. Bookbinding at Beech Centre\nHave you considered joining pages into a hard cover? Bring twelve sheets of paper of the same size. There is a choice of plain or patterned covers. We will meet all new students at the hotel on Monday morning. An assistant will accompany everyone to the classroom after registration. We have everything you need here, including the glue. Each person under 17 must obtain permission in writing from a parent or guardian. The usual fee of £25 falls by £2 for bookings received by noon on Saturday. Members can claim only one of the two available reductions. For late bookings call the office to check for vacancies before paying.\n\nC. Mosaics at Oak Centre\nThinking of assembling pictures from small pieces? The tutor cuts the glass in advance. Allow your finished panel to dry flat overnight before moving it. A full kit is included in the course price, even the grout. The first stop for anyone joining us for the first time is the studio on Tuesday morning. The tutor will take you from there to the teaching space. Every participant under 15 must ask a parent or guardian to sign the consent form. The usual fee of £22 falls by £7 for bookings received by noon on Sunday. The lower price replaces any reduction for centre membership. If you miss this deadline ask about remaining places by phone before paying.\n\nD. Coding at Birch Centre\nWould you enjoy building a first web page? You should be comfortable typing but need no programming experience. Save a copy of your work before leaving. The usual fee of £29 falls by £2 for bookings received by noon on Monday. Club members must choose between this saving and their usual discount. Anyone applying after the deadline should ring first to check for space. A learner younger than 17 must bring a letter of consent from a parent or guardian. If you are new to this activity, join our welcome session at the station on Wednesday morning. From there, follow your instructor to the area reserved for the class. Your fee covers the loan or supply of equipment such as the laptop.\n\nE. Enrolment\nNewfield students who use a screen reader can request a plain text version of the booking form from the office. Please indicate whether you would like other materials in the same format when you return the form. Teaching staff can also arrange large print copies of worksheets if they know how many are needed a week in advance. These services are included in the standard price of a class. A student who prefers to discuss an adjustment in private may book a short appointment with the centre coordinator.\n\nF. Newfield family sessions\nWe are trying out a new service for people who would like to attend classes while their children take part in an activity nearby. The children's programme runs in the primary school opposite the main centre. Children can attend from the September after their fifth birthday until the end of the school year in which they turn eleven.\n\nPlaces must be requested separately from adult course bookings. Use the family application form, entering each child's details on a separate page. The school will contact you when a place becomes available. A message confirming your own class has been booked does not cover a child. If you would find it difficult to attend without this service, telephone the school to check the waiting list before paying for your own course.\n\nEach day includes time outside unless the weather makes this unsafe. Children should bring a coat, a drink and a change of footwear in a bag marked with their name. A piece of fruit is offered at the morning break. On the final day families are invited to a short presentation showing what the children have made. You may photograph your own child's work after the presentation when the other children have left the room.\n\nSign children out at the school office within twenty minutes of the end of your class. If your tutor expects the lesson to run late, ask them to contact the secretary at the school as soon as possible. A parent may leave a class before the end without penalty if a child becomes ill. Missed materials can be collected from the centre the following week.\n\nNext term the programme may be extended to include a Saturday session. Families who would use this service are encouraged to complete the short survey on the school website. Responses will help determine how many members of staff we need to recruit.",
+   "qs": [
+    {
+     "q": "Mosaics · Where do beginners meet initially?",
+     "a": "studio",
+     "why": "Notice C locates the introduction at the studio. The main teaching area is the second destination.",
+     "options": null
+    },
+    {
+     "q": "Bookbinding · What is the early booking fee in pounds?",
+     "a": "23",
+     "why": "Notice B gives a standard charge of £25 and a reduction of £2. Subtract the reduction to get £23.",
+     "options": null
+    },
+    {
+     "q": "Which class covers planning a first five-kilometre race?",
+     "a": "A",
+     "why": "Notice A describes planning a first five-kilometre race. The coach will help you plan rest days. We alternate walking and jogging rather than attempting the full distance.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Bookbinding · Which day is the deadline for the cheaper rate?",
+     "a": "Saturday",
+     "why": "Notice B sets the cut-off at midday on Saturday. Monday is the teaching day.",
+     "options": null
+    },
+    {
+     "q": "Coding · What is the early booking fee in pounds?",
+     "a": "27",
+     "why": "Notice D gives a standard charge of £29 and a reduction of £2. Subtract the reduction to get £27.",
+     "options": null
+    },
+    {
+     "q": "Which class covers assembling pictures from small pieces?",
+     "a": "C",
+     "why": "Notice C describes assembling pictures from small pieces. The tutor cuts the glass in advance. Allow your finished panel to dry flat overnight before moving it.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Running · From what age can participants attend without parental consent?",
+     "a": "12",
+     "why": "Only participants under 12 need permission in notice A, so the threshold itself qualifies.",
+     "options": null
+    },
+    {
+     "q": "Running · Where do beginners meet initially?",
+     "a": "school",
+     "why": "Notice A locates the introduction at the school. The main teaching area is the second destination.",
+     "options": null
+    },
+    {
+     "q": "Which class covers joining pages into a hard cover?",
+     "a": "B",
+     "why": "Notice B describes joining pages into a hard cover. Bring twelve sheets of paper of the same size. There is a choice of plain or patterned covers.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Which class covers building a first web page?",
+     "a": "D",
+     "why": "Notice D describes building a first web page. You should be comfortable typing but need no programming experience. Save a copy of your work before leaving.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Mosaics · What item is specifically mentioned as supplied?",
+     "a": "grout",
+     "why": "The equipment clause in notice C explicitly includes the grout.",
+     "options": null
+    },
+    {
+     "q": "Coding · From what age can participants attend without parental consent?",
+     "a": "17",
+     "why": "Only participants under 17 need permission in notice D, so the threshold itself qualifies.",
+     "options": null
+    },
+    {
+     "q": "Reserving an adult class automatically secures childcare.",
+     "a": "False",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section F. The school runs a separate application process."
+    },
+    {
+     "q": "Which school employee should a tutor warn about a delayed finish?",
+     "a": "secretary",
+     "why": "Section F. “If your tutor expects the lesson to run late, ask them to contact the secretary at the school as soon as possible.” The word that answers this point is secretary."
+    }
+   ]
+  },
+  {
+   "title": "Newfield Nursery · Staff handbook",
+   "text": "A. Settling in\nNew children may bring one familiar object to help them settle during the first week. Ask the family to attach a label bearing the child's first name and the initial of their surname. Keep a photograph of the object in the child's file so that another member of staff can recognise it at collection time. If several children bring similar objects, store them in separate baskets beneath the individual coat hooks.\n\nB. Food from home\nLunch boxes go directly into the refrigerator on arrival. Please ask families to remove any wrapped sweets before leaving. Whole grapes should be returned to the family rather than cut up by staff. A child who has forgotten lunch can have a meal from the kitchen once a member of the team has checked the dietary register. The kitchen needs the final number of meals by ten.\n\nC. Communicating with families\nEach room has a tablet for recording observations. A photograph can accompany a note only when consent has been recorded for every child visible in the picture, including children in the background. Families can read updates from their own account after the room leader has approved them. A serious incident must be reported by telephone before it is added to the daily record.\n\nD. Rest time\nUse the small room for children who need a longer sleep. The door must remain open and an adult must stay inside. Record the time each child falls asleep on the chart beside the door. Move quiet activities to the library corner and ask children to choose materials from the lower shelf. The materials above it are for use with an adult.\n\nE. Collection\nA family may nominate another adult to collect a child by contacting the office. Ask the adult for the agreed password and check their photograph against the identification they bring. If either check fails, contact the director and keep the child with the usual group until the matter is resolved.",
+   "qs": [
+    {
+     "q": "What should families attach to a comfort object?",
+     "a": "label",
+     "why": "Section A. “Ask the family to attach a label bearing the child's first name and the initial of their surname.” The word that answers this point is label."
+    },
+    {
+     "q": "Where similar belongings are kept apart",
+     "a": "baskets",
+     "why": "Section A. “If several children bring similar objects, store them in separate baskets beneath the individual coat hooks.” The word that answers this point is baskets."
+    },
+    {
+     "q": "Staff should prepare whole grapes brought in by parents.",
+     "a": "False",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section B. The nursery returns whole grapes to the family."
+    },
+    {
+     "q": "Record to consult before offering a replacement lunch",
+     "a": "register",
+     "why": "Section B. “A child who has forgotten lunch can have a meal from the kitchen once a member of the team has checked the dietary register.” The word that answers this point is register."
+    },
+    {
+     "q": "Part of a photograph easily overlooked when checking consent",
+     "a": "background",
+     "why": "Section C. “A photograph can accompany a note only when consent has been recorded for every child visible in the picture, including children in the background.” The word that answers this point is background."
+    },
+    {
+     "q": "Most families check updates during their lunch break.",
+     "a": "Not Given",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section C. The approval process gives no information about parents’ reading habits."
+    },
+    {
+     "q": "Where the start of a nap is noted",
+     "a": "chart",
+     "why": "Section D. “Record the time each child falls asleep on the chart beside the door.” The word that answers this point is chart."
+    },
+    {
+     "q": "Position of the shelf for independent choices",
+     "a": "lower",
+     "why": "Section D. “Move quiet activities to the library corner and ask children to choose materials from the lower shelf.” The word that answers this point is lower."
+    },
+    {
+     "q": "Verbal check required at collection",
+     "a": "password",
+     "why": "Section E. “Ask the adult for the agreed password and check their photograph against the identification they bring.” The word that answers this point is password."
+    },
+    {
+     "q": "A verbal check by itself is insufficient for a new collector.",
+     "a": "True",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section E. The password must be supported by a photo identification check."
+    },
+    {
+     "q": "Who handles a failed identity check?",
+     "a": "director",
+     "why": "Section E. “If either check fails, contact the director and keep the child with the usual group until the matter is resolved.” The word that answers this point is director."
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Oakham · Short courses",
+   "text": "A. Orienteering at Beech Centre\nThinking of competing to reach outdoor checkpoints? Start times are staggered to prevent teams following each other. Return to the desk even if you miss a checkpoint. We will meet all new students at the museum on Monday morning. From there, follow your instructor to the area reserved for the class. You can leave your own equipment at home as we provide the map. Any learner younger than 18 must ask a parent or guardian to sign the consent form. The usual fee of £40 falls by £4 for bookings received by noon on Saturday. It is not possible to claim both the early rate and a member discount. For late bookings call the office to check for vacancies before paying.\n\nB. Languages at Oak Centre\nWould you enjoy ordering food in another language? The class is conducted as a series of short conversations. Participants take turns playing customers and restaurant staff. Our tutor will bring all the equipment, including the dictionary. The first stop for anyone joining us for the first time is the hall on Tuesday morning. We will walk to the main venue as a group after the introduction. Each person under 12 must bring a letter of consent from a parent or guardian. The usual fee of £42 falls by £3 for bookings received by noon on Sunday. You cannot also use your membership discount on this price. If you miss this deadline ask about remaining places by phone before paying.\n\nC. Floristry at Birch Centre\nCurious about arranging cut flowers? Everyone works with locally grown stems. Please bring a strong box to protect your arrangement on the journey home. The usual fee of £38 falls by £2 for bookings received by noon on Monday. Members can claim only one of the two available reductions. Anyone applying after the deadline should ring first to check for space. Every participant under 18 will need a signed note from a parent or guardian. If you are new to this activity, join our welcome session at the theatre on Wednesday morning. After a brief welcome the group will continue to the teaching venue. We have everything you need here, including the vase.\n\nD. Restoration at Cedar Centre\nFancy repairing scratches on furniture? Bring a photograph of the damaged surface. We practise on sample panels before discussing your own project. A learner younger than 16 requires the written agreement of a parent or guardian. A full kit is included in the course price, even the wax. The usual fee of £18 falls by £3 for bookings received by noon on Tuesday. The lower price replaces any reduction for centre membership. After that point please phone to make sure we still have places. First-time participants should report for a briefing at the school on Thursday morning. An assistant will accompany everyone to the classroom after registration.\n\nE. Enrolment\nOakham has introduced a new arrangement for people reserving places on behalf of an employer. The person who will attend should complete the personal details on the form and give the employer's full address in the billing section. Attach a purchase order signed by the person responsible for training expenditure. The accounts office will issue an invoice to the employer and send joining instructions directly to the student. Do not pay with a personal card while waiting for the invoice as we have no means of combining two payment records.\n\nF. Oakham’s trail challenge\nThe annual trail begins at the visitor centre in the country park. Each team receives a sealed envelope containing a map and a series of clues. The numbers beside the clues indicate their value in points. They have nothing to do with the order in which you should visit the locations. It is unlikely that any team will reach every location within the time available, so decide which ones to leave out before starting.\n\nAt each location you will find a small wooden post bearing a picture of a local plant. Copy the picture into the appropriate box on your answer sheet. Writing down the name of the plant is insufficient, even if you are confident about its identity. A pencil and a spare answer sheet are included with the map.\n\nThe stream crossing near the old mill has been removed from this year's trail. On some older maps a bridge is still shown there. Use the wider bridge opposite the orchard instead. Allow extra time for this diversion, especially if members of your team are walking at different speeds.\n\nTeams must return together. Your finishing time is the moment the last member crosses the line. Every minute beyond the limit costs two points, up to a maximum of twenty. In the event of a tie, the shorter time wins. Results will be displayed outside the visitor centre after the organisers have checked all the answer sheets. Anyone who needs to leave before then can request a copy by email.\n\nIn the event of heavy rain, check the park's recorded telephone message before travelling. If conditions are unsuitable the event will be moved to the following weekend and all existing entries will remain valid. The visitor centre will still open at the usual time.",
+   "qs": [
+    {
+     "q": "Which class covers ordering food in another language?",
+     "a": "B",
+     "why": "Notice B describes ordering food in another language. The class is conducted as a series of short conversations. Participants take turns playing customers and restaurant staff.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Floristry · Which day is the deadline for the cheaper rate?",
+     "a": "Monday",
+     "why": "Notice C sets the cut-off at midday on Monday. Wednesday is the teaching day.",
+     "options": null
+    },
+    {
+     "q": "Floristry · What is the early booking fee in pounds?",
+     "a": "36",
+     "why": "Notice C gives a standard charge of £38 and a reduction of £2. Subtract the reduction to get £36.",
+     "options": null
+    },
+    {
+     "q": "Which class covers competing to reach outdoor checkpoints?",
+     "a": "A",
+     "why": "Notice A describes competing to reach outdoor checkpoints. Start times are staggered to prevent teams following each other. Return to the desk even if you miss a checkpoint.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Which class covers repairing scratches on furniture?",
+     "a": "D",
+     "why": "Notice D describes repairing scratches on furniture. Bring a photograph of the damaged surface. We practise on sample panels before discussing your own project.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Which class covers arranging cut flowers?",
+     "a": "C",
+     "why": "Notice C describes arranging cut flowers. Everyone works with locally grown stems. Please bring a strong box to protect your arrangement on the journey home.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Orienteering · From what age can participants attend without parental consent?",
+     "a": "18",
+     "why": "Only participants under 18 need permission in notice A, so the threshold itself qualifies.",
+     "options": null
+    },
+    {
+     "q": "Restoration · What item is specifically mentioned as supplied?",
+     "a": "wax",
+     "why": "The equipment clause in notice D explicitly includes the wax.",
+     "options": null
+    },
+    {
+     "q": "Languages · Where do beginners meet initially?",
+     "a": "hall",
+     "why": "Notice B locates the introduction at the hall. The main teaching area is the second destination.",
+     "options": null
+    },
+    {
+     "q": "Orienteering · What is the early booking fee in pounds?",
+     "a": "36",
+     "why": "Notice A gives a standard charge of £40 and a reduction of £4. Subtract the reduction to get £36.",
+     "options": null
+    },
+    {
+     "q": "Languages · From what age can participants attend without parental consent?",
+     "a": "12",
+     "why": "Only participants under 12 need permission in notice B, so the threshold itself qualifies.",
+     "options": null
+    },
+    {
+     "q": "Restoration · Where do beginners meet initially?",
+     "a": "school",
+     "why": "Notice D locates the introduction at the school. The main teaching area is the second destination.",
+     "options": null
+    },
+    {
+     "q": "Competitors have to produce a drawing at each location they visit.",
+     "a": "True",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section F. Teams must copy the picture and cannot simply name the plant."
+    },
+    {
+     "q": "Which landmark identifies the recommended stream crossing?",
+     "a": "orchard",
+     "why": "Section F. “Use the wider bridge opposite the orchard instead.” The word that answers this point is orchard."
+    }
+   ]
+  },
+  {
+   "title": "Oakham Workshop · Staff handbook",
+   "text": "A. Assessing furniture\nStart by photographing the whole piece from the front and back. Place a ruler beside any damage before taking closer shots. A photograph without a scale can make a minor scratch look serious. Ask the customer which marks they want removed. A faint line on a door may record a child's height and be the very reason the family wants to keep the piece.\n\nB. Written estimates\nBreak the cost down into materials and labour. Where the price depends on what lies underneath existing fabric, give a range and explain what could take it to the upper limit. The customer must give written approval before we order any leather cut to size. The supplier accepts returns of unopened tins of polish but cannot take back part of a hide. A deposit secures a date in the workshop calendar. This payment goes towards the final bill.\n\nC. During dismantling\nRemove drawers in order, starting at the top. Put a pencil number on the underside of each one and the same number on the corresponding runner. Old furniture is rarely square and drawers are seldom interchangeable. Put screws from each handle in a separate envelope marked with the job reference. Never attach a sticky label directly to polished wood. Even a few hours can leave a permanent mark.\n\nD. Customer visits\nVisitors can inspect work in progress on Friday afternoons. Give them eye protection and lead them along the painted route beside the windows. The route avoids the cutting area but passes close to the finishing benches. Ask anyone with concerns about the smell of varnish to wait in reception while you bring a sample out.\n\nE. Arranging transport\nTake measurements of the narrowest doorway on the delivery route before confirming a booking. The driver can remove furniture legs if this has been agreed in advance. For properties without a lift, add a second porter to the booking. The customer cannot take the place of this employee. Leave a copy of the care instructions in the top drawer of a chest or attach it loosely to the handle of a cupboard.",
+   "qs": [
+    {
+     "q": "What should appear beside damage in a close-up photograph?",
+     "a": "ruler",
+     "why": "Section A. “Place a ruler beside any damage before taking closer shots.” The word that answers this point is ruler."
+    },
+    {
+     "q": "All visible marks must be removed during restoration.",
+     "a": "False",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section A. The owner decides which marks should remain."
+    },
+    {
+     "q": "Material that requires written approval before ordering",
+     "a": "leather",
+     "why": "Section B. “The customer must give written approval before we order any leather cut to size.” The word that answers this point is leather."
+    },
+    {
+     "q": "Payment that reserves a place in the work schedule",
+     "a": "deposit",
+     "why": "Section B. “A deposit secures a date in the workshop calendar.” The word that answers this point is deposit."
+    },
+    {
+     "q": "Part of the frame numbered to match a drawer",
+     "a": "runner",
+     "why": "Section C. “Put a pencil number on the underside of each one and the same number on the corresponding runner.” The word that answers this point is runner."
+    },
+    {
+     "q": "Container used to keep small fittings together",
+     "a": "envelope",
+     "why": "Section C. “Put screws from each handle in a separate envelope marked with the job reference.” The word that answers this point is envelope."
+    },
+    {
+     "q": "Where does the marked visitor route run?",
+     "a": "windows",
+     "why": "Section D. “Give them eye protection and lead them along the painted route beside the windows.” The word that answers this point is windows."
+    },
+    {
+     "q": "More visits take place in summer than in winter.",
+     "a": "Not Given",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section D. The day of the week is specified but seasonal attendance is not compared."
+    },
+    {
+     "q": "Taking the legs off on delivery requires a prior arrangement.",
+     "a": "True",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section E. The driver may do this only by advance agreement."
+    },
+    {
+     "q": "Extra employee needed in buildings without a lift",
+     "a": "porter",
+     "why": "Section E. “For properties without a lift, add a second porter to the booking.” The word that answers this point is porter."
+    },
+    {
+     "q": "Where to leave care advice in a chest of drawers",
+     "a": "drawer",
+     "why": "Section E. “Leave a copy of the care instructions in the top drawer of a chest or attach it loosely to the handle of a cupboard.” The word that answers this point is drawer."
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Ridgeway · Short courses",
+   "text": "A. Puppetry at Oak Centre\nCurious about bringing a hand-made character to life? The morning is devoted to construction. In the afternoon we explore how small movements can convey emotions. Your fee covers the loan or supply of equipment such as the felt. The first stop for anyone joining us for the first time is the gallery on Tuesday morning. An assistant will accompany everyone to the classroom after registration. Any learner younger than 15 will need a signed note from a parent or guardian. The usual fee of £29 falls by £5 for bookings received by noon on Sunday. Club members must choose between this saving and their usual discount. If you miss this deadline ask about remaining places by phone before paying.\n\nB. Podcasting at Birch Centre\nFancy editing a spoken programme? You can use a recording of your own or choose from our archive. We cover pacing as well as technical skills. The usual fee of £20 falls by £6 for bookings received by noon on Monday. It is not possible to claim both the early rate and a member discount. Anyone applying after the deadline should ring first to check for space. Each person under 12 requires the written agreement of a parent or guardian. If you are new to this activity, join our welcome session at the library on Wednesday morning. The tutor will take you from there to the teaching space. You can leave your own equipment at home as we provide the headphones.\n\nC. Kayaking at Cedar Centre\nHave you considered steering a small boat? You must be able to swim fifty metres. Practice takes place in a sheltered basin away from other traffic. Every participant under 18 must obtain permission in writing from a parent or guardian. Our tutor will bring all the equipment, including the paddle. The usual fee of £19 falls by £2 for bookings received by noon on Tuesday. You cannot also use your membership discount on this price. After that point please phone to make sure we still have places. First-time participants should report for a briefing at the college on Thursday morning. From there, follow your instructor to the area reserved for the class.\n\nD. Sculpture at Brook Centre\nThinking of carving a three-dimensional form? The soft stone is easy to shape but creates dust. Protective glasses must be worn throughout the practical session. Beginners should make their way first to the museum on Friday morning. We will walk to the main venue as a group after the introduction. We have everything you need here, including the chisel. A learner younger than 12 must ask a parent or guardian to sign the consent form. The usual fee of £34 falls by £4 for bookings received by noon on Wednesday. Members can claim only one of the two available reductions. Before making a late payment contact the centre to confirm a vacancy.\n\nE. Enrolment\nRidgeway participants may borrow a locker key from the main office when they collect their course pack. The largest lockers will take a musical instrument in a small case. We cannot guarantee space for boats or other large pieces of equipment. Keys must be handed in before the building is locked and cannot be taken home overnight. A staff member checks the lockers each evening and moves any remaining items to the lost property desk in the foyer, where they will be kept for a month.\n\nF. Ridgeway community radio\nThe local station is inviting people who study at the centre to contribute short pieces about the area. You could interview someone whose work normally goes unnoticed, describe a place that has changed in your lifetime or record the sounds of an ordinary morning in your street. We welcome contributions in any language spoken locally. Where necessary, the station can arrange for a summary to be read in English before the piece begins.\n\nSend a proposal of no more than a hundred words to the producer. There is no need to make a recording at this stage. Please include a telephone number and the times when you can answer a call. We aim to respond within ten working days, although a proposal involving several people may take longer to assess.\n\nIf your proposal is accepted, a member of the production team will help you plan the recording. We can lend a portable recorder for up to a week. You will need to collect it from the newsroom and demonstrate that you know how to save and transfer a file before taking it away. The producer may arrange a practice interview in the studio if you would like to try out your questions.\n\nEveryone who speaks in an interview must agree to the broadcast. Obtain permission before recording and explain that the finished piece may be shorter than the original conversation. Contributors can listen to the edited version before it goes on air. Programmes remain on the station website for a month. After that, an individual recording can be requested from the archive by giving the date and approximate time of the broadcast.\n\nThe station also offers a monthly tour of its studios for people who would like to know more about broadcasting before suggesting a piece. Tours last approximately forty minutes and include an opportunity to watch the presenter prepare a live news bulletin.",
+   "qs": [
+    {
+     "q": "Which class covers editing a spoken programme?",
+     "a": "B",
+     "why": "Notice B describes editing a spoken programme. You can use a recording of your own or choose from our archive. We cover pacing as well as technical skills.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Podcasting · What is the early booking fee in pounds?",
+     "a": "14",
+     "why": "Notice B gives a standard charge of £20 and a reduction of £6. Subtract the reduction to get £14.",
+     "options": null
+    },
+    {
+     "q": "Which class covers bringing a hand-made character to life?",
+     "a": "A",
+     "why": "Notice A describes bringing a hand-made character to life. The morning is devoted to construction. In the afternoon we explore how small movements can convey emotions.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Podcasting · From what age can participants attend without parental consent?",
+     "a": "12",
+     "why": "Only participants under 12 need permission in notice B, so the threshold itself qualifies.",
+     "options": null
+    },
+    {
+     "q": "Kayaking · From what age can participants attend without parental consent?",
+     "a": "18",
+     "why": "Only participants under 18 need permission in notice C, so the threshold itself qualifies.",
+     "options": null
+    },
+    {
+     "q": "Puppetry · What item is specifically mentioned as supplied?",
+     "a": "felt",
+     "why": "The equipment clause in notice A explicitly includes the felt.",
+     "options": null
+    },
+    {
+     "q": "Which class covers steering a small boat?",
+     "a": "C",
+     "why": "Notice C describes steering a small boat. You must be able to swim fifty metres. Practice takes place in a sheltered basin away from other traffic.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Sculpture · Which day is the deadline for the cheaper rate?",
+     "a": "Wednesday",
+     "why": "Notice D sets the cut-off at midday on Wednesday. Friday is the teaching day.",
+     "options": null
+    },
+    {
+     "q": "Which class covers carving a three-dimensional form?",
+     "a": "D",
+     "why": "Notice D describes carving a three-dimensional form. The soft stone is easy to shape but creates dust. Protective glasses must be worn throughout the practical session.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Kayaking · Where do beginners meet initially?",
+     "a": "college",
+     "why": "Notice C locates the introduction at the college. The main teaching area is the second destination.",
+     "options": null
+    },
+    {
+     "q": "Sculpture · What is the early booking fee in pounds?",
+     "a": "30",
+     "why": "Notice D gives a standard charge of £34 and a reduction of £4. Subtract the reduction to get £30.",
+     "options": null
+    },
+    {
+     "q": "Puppetry · Where do beginners meet initially?",
+     "a": "gallery",
+     "why": "Notice A locates the introduction at the gallery. The main teaching area is the second destination.",
+     "options": null
+    },
+    {
+     "q": "Where can contributors pick up a portable recorder?",
+     "a": "newsroom",
+     "why": "Section F. “You will need to collect it from the newsroom and demonstrate that you know how to save and transfer a file before taking it away.” The word that answers this point is newsroom."
+    },
+    {
+     "q": "Contributors receive payment when a piece is broadcast again.",
+     "a": "Not Given",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section F. The policy explains consent and editing without mentioning fees."
+    }
+   ]
+  },
+  {
+   "title": "Ridgeway Studio · Staff handbook",
+   "text": "A. Taking a commission\nFind out where the finished photograph will appear. A portrait intended for a company website may also be needed for an exhibition panel several metres high. Ask for the largest planned print size before recommending a package. If the client expects to use a picture on a book cover, leave space above the subject for the title. Sketch the proposed layout on the reverse of the contract so that both parties can refer to it later.\n\nB. Preparing a set\nUse the paper roll nearest the window for portraits against a white background. The second roll has a slight blue tint which is useful for product photographs but can affect skin tones. Unroll enough paper to form a gentle curve where it meets the floor. A sharp crease will show up as a line across the image. Anyone stepping onto the paper must put protective covers over their shoes unless they are being photographed.\n\nC. Colour checks\nBefore changing a lighting arrangement, take a reference shot that includes the grey panel. Save it with the other images from that arrangement. Do not send reference shots to the client. If two photographers are covering the same event, both should synchronise their cameras with the clock in reception. This allows pictures to be displayed in the order in which events happened regardless of who took them.\n\nD. Selecting images\nA secure link lets the client mark favourite images with a heart. They can change their choices until they press the confirmation button, after which the editing team receives the selection. A request to change the selection after editing has begun may incur a further charge.\n\nE. Storage\nKeep two copies of each original until the finished work has been delivered. Transfer one copy to the locked cabinet in the adjoining office before leaving for the evening. The client receives finished images only. Where permission has been granted for promotional use, save the signed release alongside the selected photographs.",
+   "qs": [
+    {
+     "q": "What may occupy the area above a person in a cover photograph?",
+     "a": "title",
+     "why": "Section A. “If the client expects to use a picture on a book cover, leave space above the subject for the title.” The word that answers this point is title."
+    },
+    {
+     "q": "Document that carries the layout sketch",
+     "a": "contract",
+     "why": "Section A. “Sketch the proposed layout on the reverse of the contract so that both parties can refer to it later.” The word that answers this point is contract."
+    },
+    {
+     "q": "What might produce an unwanted line behind the subject?",
+     "a": "crease",
+     "why": "Section B. “A sharp crease will show up as a line across the image.” The word that answers this point is crease."
+    },
+    {
+     "q": "A lighting assistant may walk on the paper in ordinary uncovered shoes.",
+     "a": "False",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section B. Only the person being photographed is exempt from wearing covers."
+    },
+    {
+     "q": "Object used as a colour reference",
+     "a": "panel",
+     "why": "Section C. “Before changing a lighting arrangement, take a reference shot that includes the grey panel.” The word that answers this point is panel."
+    },
+    {
+     "q": "Location of the clock used to synchronise cameras",
+     "a": "reception",
+     "why": "Section C. “If two photographers are covering the same event, both should synchronise their cameras with the clock in reception.” The word that answers this point is reception."
+    },
+    {
+     "q": "Symbol used to shortlist photographs",
+     "a": "heart",
+     "why": "Section D. “A secure link lets the client mark favourite images with a heart.” The word that answers this point is heart."
+    },
+    {
+     "q": "Clients usually choose their images on the day of the shoot.",
+     "a": "Not Given",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section D. The process is described without saying how quickly clients use it."
+    },
+    {
+     "q": "Destination of the second copy before delivery",
+     "a": "cabinet",
+     "why": "Section E. “Transfer one copy to the locked cabinet in the adjoining office before leaving for the evening.” The word that answers this point is cabinet."
+    },
+    {
+     "q": "The studio retains the original files during production.",
+     "a": "True",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section E. Two copies must be kept until delivery."
+    },
+    {
+     "q": "Evidence of consent for publicity",
+     "a": "release",
+     "why": "Section E. “Where permission has been granted for promotional use, save the signed release alongside the selected photographs.” The word that answers this point is release."
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "title": "Seaview · Short courses",
+   "text": "A. Composting at Birch Centre\nHave you considered turning kitchen scraps into fertiliser? Our demonstrations include a system suitable for flats. We explain how to prevent smells and discourage pests. The usual fee of £39 falls by £6 for bookings received by noon on Monday. The lower price replaces any reduction for centre membership. Anyone applying after the deadline should ring first to check for space. Any learner younger than 12 must obtain permission in writing from a parent or guardian. If you are new to this activity, join our welcome session at the hotel on Wednesday morning. We will walk to the main venue as a group after the introduction. A full kit is included in the course price, even the container.\n\nB. Presentation at Cedar Centre\nThinking of speaking confidently to a group? Bring a two-minute talk on a familiar subject. Feedback will focus on posture, pace and eye contact. Each person under 12 must ask a parent or guardian to sign the consent form. Your fee covers the loan or supply of equipment such as the projector. The usual fee of £39 falls by £5 for bookings received by noon on Tuesday. Club members must choose between this saving and their usual discount. After that point please phone to make sure we still have places. First-time participants should report for a briefing at the studio on Thursday morning. After a brief welcome the group will continue to the teaching venue.\n\nC. Yoga at Brook Centre\nWould you enjoy practising gentle stretches? Adaptations are demonstrated for people who prefer to remain seated. Wear loose clothing and arrive a few minutes early. Beginners should make their way first to the station on Friday morning. An assistant will accompany everyone to the classroom after registration. You can leave your own equipment at home as we provide the mat. Every participant under 18 must bring a letter of consent from a parent or guardian. The usual fee of £47 falls by £4 for bookings received by noon on Wednesday. It is not possible to claim both the early rate and a member discount. Before making a late payment contact the centre to confirm a vacancy.\n\nD. Bicycle safety at Elm Centre\nCurious about riding safely at junctions? The session begins on a closed circuit. Only confident riders will progress to the supervised ride through town. Our tutor will bring all the equipment, including the helmet. We will meet all new students at the gallery on Saturday morning. The tutor will take you from there to the teaching space. A learner younger than 14 will need a signed note from a parent or guardian. The usual fee of £21 falls by £5 for bookings received by noon on Thursday. You cannot also use your membership discount on this price. For late bookings call the office to check for vacancies before paying.\n\nE. Enrolment\nAt Seaview you will receive two separate messages after a successful booking. The first is a receipt and the second gives the precise meeting point, the name of the tutor and any personal items you need to bring. The second message can take up to two working days to arrive, particularly in the week after the new programme is announced. Check your unwanted mail folder before contacting us. If you have received a receipt, there is no need to make another payment while waiting for the joining instructions.\n\nF. Seaview repair afternoon\nOn the first Sunday of each month, volunteers will be in the town hall to help residents repair their belongings. Doors open at half past one and the final item will be accepted at four, giving the team time to finish before the evening meeting. We can look at small pieces of furniture, clothes, toys and most bicycles. Leave anything that plugs into the mains at home. We have no electrician on the team at present.\n\nThere are no appointments. Collect a numbered ticket for the type of repair you need and wait until the number appears on the screen. The different queues move at different speeds. Someone who arrived after you may be called first if they need a different set of skills. Only one item can be registered on a ticket. To have another item examined, return to the desk after your first repair is finished.\n\nThe aim is to pass on practical skills. You should expect to stay with the volunteer throughout the repair and do some of the work yourself. We supply ordinary tools and a small stock of screws, thread and other basic materials. If a special part is needed, we will give you its name and the measurements so that you can obtain it before the next session. Bring the original ticket with the part so we can find our notes about the work already completed.\n\nA donation towards the cost of the hall is welcome. The amount is entirely up to you and there is no charge for the volunteer's time. Tea and coffee are available from the sports club in the room next door. Please finish drinks there before returning to the work tables.\n\nWe also need help away from the repair benches. If you enjoy welcoming visitors, keeping track of numbers or explaining how the queues work, leave a message for the coordinator at the town hall. You do not need experience of repairing anything to join the reception team.",
+   "qs": [
+    {
+     "q": "Which class covers riding safely at junctions?",
+     "a": "D",
+     "why": "Notice D describes riding safely at junctions. The session begins on a closed circuit. Only confident riders will progress to the supervised ride through town.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Composting · What is the early booking fee in pounds?",
+     "a": "33",
+     "why": "Notice A gives a standard charge of £39 and a reduction of £6. Subtract the reduction to get £33.",
+     "options": null
+    },
+    {
+     "q": "Yoga · What is the early booking fee in pounds?",
+     "a": "43",
+     "why": "Notice C gives a standard charge of £47 and a reduction of £4. Subtract the reduction to get £43.",
+     "options": null
+    },
+    {
+     "q": "Presentation · Where do beginners meet initially?",
+     "a": "studio",
+     "why": "Notice B locates the introduction at the studio. The main teaching area is the second destination.",
+     "options": null
+    },
+    {
+     "q": "Composting · Which day is the deadline for the cheaper rate?",
+     "a": "Monday",
+     "why": "Notice A sets the cut-off at midday on Monday. Wednesday is the teaching day.",
+     "options": null
+    },
+    {
+     "q": "Which class covers speaking confidently to a group?",
+     "a": "B",
+     "why": "Notice B describes speaking confidently to a group. Bring a two-minute talk on a familiar subject. Feedback will focus on posture, pace and eye contact.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Bicycle safety · From what age can participants attend without parental consent?",
+     "a": "14",
+     "why": "Only participants under 14 need permission in notice D, so the threshold itself qualifies.",
+     "options": null
+    },
+    {
+     "q": "Yoga · From what age can participants attend without parental consent?",
+     "a": "18",
+     "why": "Only participants under 18 need permission in notice C, so the threshold itself qualifies.",
+     "options": null
+    },
+    {
+     "q": "Bicycle safety · Where do beginners meet initially?",
+     "a": "gallery",
+     "why": "Notice D locates the introduction at the gallery. The main teaching area is the second destination.",
+     "options": null
+    },
+    {
+     "q": "Presentation · What item is specifically mentioned as supplied?",
+     "a": "projector",
+     "why": "The equipment clause in notice B explicitly includes the projector.",
+     "options": null
+    },
+    {
+     "q": "Which class covers turning kitchen scraps into fertiliser?",
+     "a": "A",
+     "why": "Notice A describes turning kitchen scraps into fertiliser. Our demonstrations include a system suitable for flats. We explain how to prevent smells and discourage pests.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Which class covers practising gentle stretches?",
+     "a": "C",
+     "why": "Notice C describes practising gentle stretches. Adaptations are demonstrated for people who prefer to remain seated. Wear loose clothing and arrive a few minutes early.",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "q": "Everyone is seen in the order in which they enter the building.",
+     "a": "False",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section F. Separate queues mean arrival order across the whole building is not decisive."
+    },
+    {
+     "q": "What should a resident bring back with a newly purchased part?",
+     "a": "ticket",
+     "why": "Section F. “Bring the original ticket with the part so we can find our notes about the work already completed.” The word that answers this point is ticket."
+    }
+   ]
+  },
+  {
+   "title": "Seaview Museum · Staff handbook",
+   "text": "A. Receiving objects\nOccasionally someone brings an object to the museum without an appointment. Thank the visitor and explain that the person at the desk cannot formally accept a donation. Offer to take a photograph and forward it to the curator. The object should normally go home with its owner. If it would be unsafe to transport again, use the temporary custody form and give the visitor the pink copy. This form does not transfer ownership.\n\nB. Research appointments\nA researcher can examine up to four objects in a morning unless the collections team agrees to a longer list. Leave enough time between appointments to check each object against its condition report. Place a clean cloth over the table before bringing anything into the room. Ask the researcher to use a pencil for notes. A laptop is acceptable if the charging cable can be secured without crossing the aisle.\n\nC. Display labels\nOur introductory labels are written for readers with no specialist knowledge. Begin with the name people are most likely to recognise, followed by the technical name in brackets. Avoid giving a precise date when the evidence supports only a range. A translation should be checked by someone other than its author. A large-print version belongs in the folder beside the entrance to each gallery.\n\nD. Environmental records\nA small device inside each display case measures temperature and humidity. Download the readings every Monday and compare them with the previous week. A sudden change may be due to the door having been opened for cleaning. Consult the maintenance log before requesting an investigation.\n\nE. End of a loan\nCompare the condition of the object with the photographs taken on arrival before placing it in the original crate. If there is any difference, however small, stop packing and contact the lender. The courier must be present when the crate is sealed. Record the seal number on both copies of the transport document and keep one copy in the loan file.",
+   "qs": [
+    {
+     "q": "Person who assesses photographs of proposed donations",
+     "a": "curator",
+     "why": "Section A. “Offer to take a photograph and forward it to the curator.” The word that answers this point is curator."
+    },
+    {
+     "q": "Colour of the copy retained by the visitor",
+     "a": "pink",
+     "why": "Section A. “If it would be unsafe to transport again, use the temporary custody form and give the visitor the pink copy.” The word that answers this point is pink."
+    },
+    {
+     "q": "Signing the custody form makes the museum the legal owner.",
+     "a": "False",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section A. The form records temporary possession only."
+    },
+    {
+     "q": "What covers the work surface before objects are brought out?",
+     "a": "cloth",
+     "why": "Section B. “Place a clean cloth over the table before bringing anything into the room.” The word that answers this point is cloth."
+    },
+    {
+     "q": "Area that must remain clear of electrical cables",
+     "a": "aisle",
+     "why": "Section B. “A laptop is acceptable if the charging cable can be secured without crossing the aisle.” The word that answers this point is aisle."
+    },
+    {
+     "q": "Punctuation around specialist terminology",
+     "a": "brackets",
+     "why": "Section C. “Begin with the name people are most likely to recognise, followed by the technical name in brackets.” The word that answers this point is brackets."
+    },
+    {
+     "q": "The person who prepares a translation cannot be its only reviewer.",
+     "a": "True",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section C. An independent reader must check the wording."
+    },
+    {
+     "q": "Regular day for collecting environmental data",
+     "a": "Monday",
+     "why": "Section D. “Download the readings every Monday and compare them with the previous week.” The word that answers this point is Monday."
+    },
+    {
+     "q": "Which record can explain a sudden change inside a case?",
+     "a": "log",
+     "why": "Section D. “Consult the maintenance log before requesting an investigation.” The word that answers this point is log."
+    },
+    {
+     "q": "The measuring devices were made locally.",
+     "a": "Not Given",
+     "options": [
+      "True",
+      "False",
+      "Not Given"
+     ],
+     "why": "Section D. The text gives the purpose of the devices without identifying their origin."
+    },
+    {
+     "q": "Who must witness the final sealing of the crate?",
+     "a": "courier",
+     "why": "Section E. “The courier must be present when the crate is sealed.” The word that answers this point is courier."
+    }
+   ]
+  }
+ ]
+]

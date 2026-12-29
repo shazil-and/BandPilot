@@ -1,0 +1,42 @@
+{
+  "name": "bandpilot",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test.mjs",
+    "build": "vite build",
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs --dev",
+    "prebuild": "node bank/build.mjs",
+    "predev": "node bank/build.mjs",
+    "check": "npm run build && npm test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
+    "@fontsource-variable/source-serif-4": "^6.0.2",
+    "compression": "^1.8.2",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "google-auth-library": "^11.4.1",
+    "lottie-web": "^5.13.0",
+    "lucide-react": "^1.96.0",
+    "otpauth": "^9.6.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "stripe": "^23.4.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "vite": "^8.4.5"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

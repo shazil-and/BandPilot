@@ -1,0 +1,269 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #fafaf8;
+  color: #191b19;
+  font:
+    17px/1.65 system-ui,
+    sans-serif;
+}
+header,
+main,
+footer {
+  max-width: 1040px;
+  margin: auto;
+  padding: 22px 5%;
+}
+header,
+nav,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+header {
+  justify-content: space-between;
+  border-bottom: 1px solid #ddd;
+}
+header a:first-child {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+a:hover {
+  color: #ac390e;
+}
+a:focus-visible {
+  outline: 3px solid #ae4000;
+  outline-offset: 4px;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+h1 {
+  font-size: clamp(36px, 6vw, 64px);
+  max-width: 840px;
+  text-wrap: balance;
+  margin: 0.4em 0;
+}
+h2 {
+  margin: 1.5em 0 0.7em;
+}
+p {
+  color: #454846;
+  max-width: 70ch;
+}
+header a,
+.grid a,
+.cta {
+  text-decoration: none;
+}
+nav,
+.tag,
+small,
+footer {
+  font-size: 14px;
+}
+nav {
+  margin: 15px 0 30px;
+  gap: 9px;
+}
+.tag {
+  color: #a73811;
+  font-weight: 700;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+}
+.grid a,
+article {
+  display: block;
+  border: 1px solid #e3e3dd;
+  border-radius: 16px;
+  background: white;
+  padding: 20px;
+}
+.grid a:hover {
+  border-color: #eb6d32;
+}
+.grid small {
+  display: block;
+  color: #5b605b;
+}
+article {
+  margin: 18px 0;
+}
+article h2 {
+  margin-top: 0;
+  font-size: 24px;
+}
+blockquote {
+  margin: 15px 0;
+  background: #fff0d9;
+  padding: 24px;
+  border-radius: 12px;
+}
+mark {
+  background: #ffcf8b;
+}
+.cta {
+  display: inline-block;
+  background: #1c1d1b;
+  color: white;
+  border-radius: 12px;
+  padding: 13px 21px;
+  font-weight: 650;
+}
+.cta:hover {
+  color: #ffc591;
+}
+footer {
+  border-top: 1px solid #ddd;
+  margin-top: 40px;
+}
+audio {
+  max-width: 100%;
+}
+summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+li + li {
+  margin-top: 7px;
+}
+body {
+  overflow-wrap: anywhere;
+}
+header a:first-child img {
+  margin-right: 4px;
+}
+header a:last-child {
+  padding: 7px 14px;
+  background: #202221;
+  color: white;
+  border-radius: 10px;
+  font-size: 15px;
+}
+header a:last-child:hover {
+  color: #ffd891;
+}
+header a:first-child {
+  margin-right: auto;
+}
+header {
+  gap: 22px;
+}
+nav {
+  margin: 4px 0 18px;
+}
+.grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid a {
+  padding: 24px;
+  font-size: 19px;
+  line-height: 1.45;
+}
+.grid small {
+  margin-bottom: 8px;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(24px, 5vw, 54px);
+  border-radius: 22px;
+  background: linear-gradient(115deg, #fff1c7, #ffcb6b);
+}
+.hero p {
+  max-width: 55ch;
+  color: #34312b;
+}
+.hero h1 {
+  max-width: 16ch;
+  margin-top: 0;
+  font-size: clamp(38px, 4.6vw, 58px);
+}
+.hero::after,
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+}
+.hero::after {
+  right: 6%;
+  top: 15%;
+  width: 18%;
+  aspect-ratio: 1;
+  background: url(/mark.svg) center/contain no-repeat;
+  transform: rotate(9deg);
+  filter: drop-shadow(0 10px 0 #b24b181a);
+}
+.hero::before {
+  right: 12%;
+  top: 41%;
+  width: 21%;
+  height: 85%;
+  border: 3px dashed #de8848;
+  border-radius: 60% 0 0 0;
+  border-right: 0;
+  border-bottom: 0;
+  transform: rotate(-19deg);
+}
+.hero .actions {
+  margin-top: 26px;
+}
+@media (max-width: 900px) {
+  .hero p,
+  .hero h1 {
+    max-width: 65%;
+  }
+}
+@media (max-width: 680px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  header {
+    gap: 12px;
+    font-size: 15px;
+  }
+  header a:first-child {
+    width: 100%;
+  }
+  .hero::before,
+  .hero::after {
+    display: none;
+  }
+  .hero p,
+  .hero h1 {
+    max-width: none;
+  }
+  .hero h1 {
+    font-size: 34px;
+  }
+  blockquote {
+    padding: 16px;
+  }
+  .cta {
+    font-size: 16px;
+  }
+}
+body{font-family:"DM Sans Variable",system-ui,sans-serif}
+h1,h2,h3,header a:first-child,.grid strong{font-family:"Plus Jakarta Sans","DM Sans Variable",sans-serif;font-weight:760;letter-spacing:-.028em;line-height:1.24}
+blockquote{font-family:"Source Serif 4",Georgia,serif;font-size:1.1em;line-height:1.7}

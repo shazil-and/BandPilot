@@ -1,0 +1,241 @@
+.findAnchor {
+  position: relative;
+  flex: 1 1 0;
+  max-width: 460px;
+  min-width: 0;
+  margin-right: auto;
+}
+.accountAnchor {
+  position: relative;
+  flex: none;
+}
+.accountAnchor .profile[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+.app header .accountAnchor .accountMenu {
+  width: min(300px, calc(100vw - 24px));
+  color: var(--ink);
+}
+.accountMenu .profileLine {
+  padding: 10px 10px 12px;
+  gap: 14px;
+  border-bottom: 1px solid var(--edge);
+  margin-bottom: 6px;
+}
+.accountMenu .profileLine :is(.initial, img) {
+  height: 52px;
+  width: 52px;
+  font-size: 19px;
+}
+.accountMenu .profileLine > button svg {
+  width: 23px;
+  height: 23px;
+}
+.accountMenu .profileLine h3 {
+  font-size: 17px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.accountMenu .profileLine small {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.accountMenu .profileLine .link {
+  min-height: 26px;
+  font-size: 13px;
+  color: #ac3e10;
+}
+.accountMenu > button {
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+}
+.accountMenu > button svg {
+  flex: none;
+}
+.findPanel {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 10px);
+  z-index: 32;
+  width: min(492px, max(100%, 410px));
+  max-height: calc(var(--visible, 100dvh) - 88px);
+  padding: 0 8px 8px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  box-shadow:
+    0 18px 46px -14px #18261c35,
+    0 2px 6px #252d2510;
+  transform-origin: top left;
+  animation: menuOpen 0.14s ease-out;
+}
+.findInput {
+  position: absolute;
+  inset: 0;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 4px 3px 8px;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  box-shadow: 0 0 0 3px #ff86411c;
+  z-index: 33;
+}
+.findInput > svg {
+  width: 20px;
+  flex: none;
+  color: var(--muted);
+}
+.app header .findInput input {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  padding: 0;
+  margin: 0;
+  height: 44px;
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  border: 0;
+  box-shadow: none;
+  outline: 0;
+}
+.findInput:focus-within {
+  border-color: #ff884d;
+}
+.findInput input::-webkit-search-cancel-button {
+  display: none;
+}
+.findInput button {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: var(--muted);
+}
+.findInput button:hover {
+  background: var(--hover);
+}
+.findInput button svg {
+  width: 17px;
+}
+.findTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  margin: 5px 10px 0;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.findTitle button {
+  font-size: 13px;
+  color: #ac3e10;
+  min-height: 32px;
+}
+.findRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-radius: 12px;
+  padding: 8px 11px;
+  cursor: pointer;
+  scroll-margin-block: 56px 8px;
+}
+.findRow > svg:first-child {
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  background: var(--hover);
+  border-radius: 10px;
+  flex: none;
+  color: var(--muted);
+}
+.findRow > svg:last-child {
+  width: 16px;
+  margin-left: auto;
+  flex: none;
+  color: var(--muted);
+}
+.findRow > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.findRow strong,
+.findRow small {
+  display: block;
+  line-height: 1.4;
+}
+.findRow strong {
+  font-size: 15px;
+  font-weight: 650;
+}
+.findRow small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.findRow:is(:hover, [aria-selected="true"]) {
+  background: var(--lilac);
+}
+.findRow:is(:hover, [aria-selected="true"]) svg:first-child {
+  background: var(--card);
+  color: #bc410b;
+}
+.findPanel p {
+  margin: 12px 10px 16px;
+  font-size: 14px;
+}
+.dark header :is(.accountAnchor, .topLinks) .topOptions,
+.dark header .findAnchor .search {
+  background: var(--card);
+  border-color: var(--edge);
+  color: var(--ink);
+}
+.dark header .topOptions > button,
+.dark header .compactLinks button {
+  color: var(--ink);
+}
+.dark header .topOptions :is(button:hover, .menuSignIn, button[aria-current]),
+.dark header .findTitle button,
+.dark .accountMenu .profileLine .link {
+  color: #ffb289;
+  background: var(--lilac);
+}
+@media (max-width: 730px) {
+  .findAnchor .findPanel {
+    position: fixed;
+    inset: 58px 9px auto;
+    border-radius: 0 0 18px 18px;
+    width: auto;
+    max-height: calc(var(--visible, 100dvh) - 70px);
+    box-shadow:
+      0 8px 28px #121c2426,
+      0 0 0 100vmax #101b2329;
+  }
+  .app header .accountAnchor .accountMenu {
+    position: fixed;
+    right: 12px;
+    top: 66px;
+    max-height: calc(100dvh - 78px);
+  }
+  .findInput {
+    position: fixed;
+    inset: 8px 9px auto;
+    height: 51px;
+    border-radius: 18px 18px 0 0;
+    box-shadow: none;
+    gap: 6px;
+  }
+  .findRow strong {
+    font-size: 14px;
+  }
+}

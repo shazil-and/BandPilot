@@ -1,0 +1,57 @@
+from playwright.sync_api import sync_playwright
+import os
+with sync_playwright() as kit:
+    b = kit.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    page = b.new_page()
+    failures=[]
+    page.on('pageerror',lambda e: failures.append(str(e)))
+    page.set_default_timeout(30000)
+    page.goto(os.getenv("BANDPILOT_TEST_URL","http://localhost:3000"))
+    page.get_by_text("Explore demo",exact=True).click()
+    page.wait_for_selector("main .homeLinks")
+    def button(name):return page.get_by_role('button',name=name,exact=True)
+    for w,h in [(1440,900),(1366,768),(1280,720),(1055,671),(1180,620),(390,844),(375,667),(320,568),(844,390),(568,320)]:
+        page.set_viewport_size(dict(width=w,height=h))
+        if w<=1050:button('Menu').click()
+        page.wait_for_timeout(280)
+
+        metrics=page.evaluate('''()=>{const el=document.querySelector("aside nav");return [document.documentElement.scrollWidth,el.scrollHeight-el.clientHeight,el.querySelectorAll("button").length,document.querySelector(".foot").getBoundingClientRect().bottom]}''')
+        print(w,h,metrics,flush=True)
+        assert metrics[0]<=w and metrics[2]==12 and metrics[3]<=h+1
+        assert button("Saved").is_visible()
+        if metrics[1]>1:
+            page.locator("aside nav").evaluate("n=>n.scrollTop=0")
+            button("More tools").click()
+            page.wait_for_function("()=>document.querySelector('aside nav').scrollTop>0")
+        if w<=1050:page.keyboard.press('Escape')
+    page.set_viewport_size(dict(width=1280,height=720))
+    page.set_viewport_size(dict(width=390,height=844))
+    page.locator("header .profile").click()
+    button("Add photo").click()
+    file=page.locator('dialog input[type=file]')
+    file.set_input_files(dict(name="invalid.png",mimeType="image/png",buffer=b"invalid"))
+    page.get_by_role("alert").wait_for()
+    photo=page.screenshot()
+    file.set_input_files(dict(name='image.png',mimeType='image/png',buffer=photo))
+    crop=page.locator("dialog canvas")
+    crop.wait_for()
+    page.wait_for_function("()=>!document.querySelector('dialog button.primary').disabled")
+    page.locator('dialog input[type=range]').press("End")
+    button("Rotate clockwise").click()
+    before=crop.evaluate("el=>el.toDataURL()")
+    crop.press("ArrowLeft")
+    page.wait_for_timeout(250)
+    assert before!=crop.evaluate("el=>el.toDataURL()")
+    button("Save photo").click()
+    page.reload()
+    page.locator('header .portrait').wait_for()
+    assert page.locator('header .portrait').evaluate("el=>el.naturalWidth")==320
+    page.locator("header .profile").click()
+    page.locator('.accountMenu').get_by_text("Profile",exact=True).click()
+    button("Edit photo").click()
+    button("Remove photo").click()
+    page.reload()
+    page.locator("header .initial").wait_for()
+    assert not failures,failures
+    print("Responsive navigation, photo editing and removal passed")
+    b.close()

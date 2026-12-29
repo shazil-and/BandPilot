@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.sqlite*
+.env*
+!.env.example
+bank/generated/
+!.env.deploy.example
+
+__pycache__/
+.agents/
+*.log
