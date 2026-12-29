@@ -11,7 +11,7 @@ import { randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import Stripe from "stripe";
 import compression from "compression";
-import { existsSync } from "node:fs";
+import { existsSync, statfsSync } from "node:fs";
 import { resolve, sep } from "node:path";
 const production = process.env.NODE_ENV === "production";
 const origin = process.env.APP_URL;
@@ -20,6 +20,19 @@ const hops = Number(process.env.TRUST_PROXY_HOPS || 0);
 if (!Number.isInteger(hops) || hops < 0 || hops > 10)
   throw Error("Invalid TRUST_PROXY_HOPS");
 if (production) {
+  for (const [first, second] of [
+    ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"],
+    ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"],
+    ["RESEND_API_KEY", "MAIL_FROM"],
+  ]) {
+    if (!!process.env[first]?.trim() !== !!process.env[second]?.trim())
+      throw Error(
+        "Configure both " + first + " and " + second + " or leave both unset.",
+      );
+  }
+  if (process.env.ADMIN_EMAIL && !process.env.ADMIN_TOTP_SECRET)
+    throw Error("Production administrators require MFA.");
+
   if (
     dev ||
     !origin?.startsWith("https://") ||
@@ -110,6 +123,48 @@ app.use((q, r, next) => {
       "default-src 'self'; font-src 'self' data:; connect-src 'self' blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'" +
         (production ? "; frame-ancestors 'none'" : ""),
     );
+  next();
+});
+const totals = { requests: 0, failures: 0, ms: 0 };
+function capacity() {
+  if (env.DB_FILE === ":memory:") return true;
+  const { bavail, bsize } = statfsSync(env.DB_FILE || "students.sqlite");
+  return bavail * bsize >= 64 * 1024 * 1024;
+}
+function ready() {
+  try {
+    one("SELECT revision FROM content LIMIT 1");
+    one("SELECT revision FROM users LIMIT 1");
+    return (
+      capacity() &&
+      (dev ||
+        ["dist/index.html", "dist/assets", "dist/audio"].every((path) =>
+          existsSync(path),
+        ))
+    );
+  } catch {
+    return false;
+  }
+}
+app.get("/readyz", (q, r) => {
+  const ok = ready();
+  r.set("Cache-Control", "no-store")
+    .status(ok ? 200 : 503)
+    .json({ status: ok ? "ok" : "unavailable" });
+});
+app.locals.metrics = () => ({
+  ready: ready(),
+  requests: totals.requests,
+  failures: totals.failures,
+  average: Math.round(totals.ms / Math.max(1, totals.requests)),
+});
+app.use("/api", (q, r, next) => {
+  const start = performance.now();
+  r.once("finish", () => {
+    totals.requests++;
+    if (r.statusCode >= 500) totals.failures++;
+    totals.ms += performance.now() - start;
+  });
   next();
 });
 app.get("/healthz", (q, r) => {
@@ -251,6 +306,8 @@ function validState(s) {
     [
       "days",
       "words",
+      "ruleReviews",
+      "lessonWork",
       "drafts",
       "paperByTrack",
       "paperScores",
@@ -498,21 +555,38 @@ app.post("/api/save", (q, r) => {
     });
   r.json({ revision });
 });
-app.post("/api/editor", (q, r) => {
+if (
+  !db
+    .prepare("PRAGMA table_info(content)")
+    .all()
+    .some((x) => x.name === "revision")
+)
+  db.exec("ALTER TABLE content ADD COLUMN revision INTEGER NOT NULL DEFAULT 0");
+db.exec(`
+CREATE TABLE IF NOT EXISTS content_history(
+ contentId INTEGER NOT NULL REFERENCES content(id) ON DELETE CASCADE,
+ revision INTEGER NOT NULL, title TEXT NOT NULL, body TEXT NOT NULL,
+ status TEXT NOT NULL, archived INTEGER NOT NULL,
+ PRIMARY KEY(contentId,revision));
+CREATE TRIGGER IF NOT EXISTS archive_content BEFORE UPDATE ON content
+BEGIN
+ INSERT INTO content_history VALUES(OLD.id,OLD.revision,OLD.title,OLD.body,OLD.status,unixepoch());
+ DELETE FROM content_history WHERE contentId=OLD.id AND revision<=OLD.revision-30;
+END;`);
+app.get("/api/editor/:id/history", (q, r) => {
   if (!info(q.user).admin) return r.sendStatus(403);
-  let { title, body, id, status } = q.body;
-  if (id !== undefined) {
-    if (
-      !Number.isSafeInteger(id) ||
-      id < 1 ||
-      !["Published", "Draft"].includes(status)
-    )
-      return r
-        .status(400)
-        .json({ error: "Invalid article or publication status." });
-    if (!run("UPDATE content SET status=? WHERE id=?", status, id).changes)
-      return r.status(404).json({ error: "Article not found." });
-  } else if (
+  const id = Number(q.params.id);
+  if (!Number.isSafeInteger(id) || id < 1) return r.sendStatus(400);
+  r.json(
+    db
+      .prepare(
+        "SELECT revision,title,status,archived FROM content_history WHERE contentId=? ORDER BY revision DESC",
+      )
+      .all(id),
+  );
+});
+function validArticle(title, body) {
+  if (
     typeof title !== "string" ||
     !title.trim() ||
     title.length > 180 ||
@@ -520,15 +594,83 @@ app.post("/api/editor", (q, r) => {
     !body.trim() ||
     body.length > 40000
   )
-    return r
+    return false;
+  if (!body.startsWith("@quiz ")) return true;
+  try {
+    const { minutes, intro, rows } = JSON.parse(body.slice(6));
+    return (
+      Number.isInteger(minutes) &&
+      minutes >= 1 &&
+      minutes <= 180 &&
+      typeof intro === "string" &&
+      !!intro.trim() &&
+      Array.isArray(rows) &&
+      rows.length > 0 &&
+      rows.every((row) =>
+        ["q", "a", "why"].every(
+          (k) => typeof row?.[k] === "string" && row[k].trim(),
+        ),
+      )
+    );
+  } catch {
+    return false;
+  }
+}
+app.post("/api/editor", (q, r) => {
+  if (!info(q.user).admin) return r.sendStatus(403);
+  let { id, title, body, status, action, revision, version } = q.body;
+  const invalid = () =>
+    r
       .status(400)
-      .json({ error: "Provide a short title and article body." });
-  else
+      .json({ error: "Check the title, content and any practice questions." });
+  if (id === undefined) {
+    if (action !== undefined || !validArticle(title, body)) return invalid();
     run(
       "INSERT INTO content(title,body,status) VALUES(?,?,'Draft')",
-      title,
+      title.trim(),
       body,
     );
+  } else {
+    if (!Number.isSafeInteger(id) || id < 1) return invalid();
+    if (action === undefined && !["Published", "Draft"].includes(status))
+      return invalid();
+    const current = one("SELECT * FROM content WHERE id=?", id);
+    if (!current) return r.status(404).json({ error: "Article not found." });
+    if (action === undefined) {
+      ({ title, body } = current);
+    } else {
+      if (current.status !== "Draft")
+        return r
+          .status(409)
+          .json({ error: "Unpublish this lesson before editing." });
+      status = "Draft";
+      if (action === "restore" && Number.isSafeInteger(version)) {
+        const saved = one(
+          "SELECT title,body FROM content_history WHERE contentId=? AND revision=?",
+          id,
+          version,
+        );
+        if (!saved) return r.status(404).json({ error: "Version not found." });
+        ({ title, body } = saved);
+      } else if (action !== "edit") return invalid();
+    }
+    if (!validArticle(title, body)) return invalid();
+    if (
+      !Number.isSafeInteger(revision) ||
+      !run(
+        "UPDATE content SET title=?,body=?,status=?,revision=revision+1 WHERE id=? AND revision=?",
+        title.trim(),
+        body,
+        status,
+        id,
+        revision,
+      ).changes
+    )
+      return r.status(409).json({
+        error:
+          "This lesson has changed. Copy your edits and reload to review the latest version.",
+      });
+  }
   r.json({ learners: one("SELECT count(*) n FROM users").n });
 });
 app.post("/api/checkout", async (q, r) => {

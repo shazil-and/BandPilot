@@ -1,3 +1,4 @@
+import { scheduleRule } from "./coach.js";
 import { guides } from "./syntax.js";
 import { HistoryPanel } from "./advanced.jsx";
 import { size, paths } from "./curriculum.js";
@@ -186,6 +187,10 @@ export function Quiz({ d, finish, go, daily, initial, day }) {
           ...d.mistakes.filter((m) => m.page !== link),
         ];
     finish(t, 1, {
+      ruleReviews: {
+        ...d.ruleReviews,
+        [k]: scheduleRule(d.ruleReviews?.[k], pass, day),
+      },
       grammarDone: pass
         ? [...new Set([...completed, k])]
         : completed.filter((i) => i !== k),

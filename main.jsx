@@ -1,3 +1,5 @@
+import { overall, lessonFocus, speechCheck } from "./coach.js";
+import { Revision, Focus, DraftCheck, SkillReview } from "./coach.jsx";
 import {
   Insights,
   Equipment,
@@ -317,10 +319,6 @@ const time = (n) =>
   String(Math.floor(n / 60)).padStart(2, "0") +
   ":" +
   String(n % 60).padStart(2, "0");
-const overall = (s) =>
-  s.length === 4 && Array.from(s).every((x) => Number.isFinite(x) && x >= 0)
-    ? (Math.round(s.reduce((a, b) => a + Number(b), 0) / 2) / 2).toFixed(1)
-    : "—";
 const speak = (s) => {
   if (window.speechSynthesis) {
     speechSynthesis.cancel();
@@ -904,7 +902,7 @@ function App({ me }) {
                   ],
                   [
                     RotateCcw,
-                    "Reviews due",
+                    "Lesson reviews due",
                     reviewsDue(d, day()).length,
                     "Learn",
                   ],
@@ -923,6 +921,7 @@ function App({ me }) {
                   </button>
                 ))}
               </div>
+              <Revision {...{ d, day, go }} />
             </section>
             {activity}
           </div>
@@ -1339,8 +1338,13 @@ function App({ me }) {
           {...{ d, save, finish, title, saveItem, day, speak }}
         />
       );
-    if (page === "AI Tutor")
-      return <Tutor {...{ d, user, title, go, save, open: O }} />;
+    if (type === "AI Tutor")
+      return (
+        <Tutor
+          requested={a != null && b != null ? [i, j] : null}
+          {...{ d, user, title, go, save, open: O }}
+        />
+      );
     if (page === "Band calculator")
       return <Calculator {...{ title, save, d, go }} />;
     if (page === "Mistake book")
@@ -2349,8 +2353,16 @@ function TutorText({ value }) {
     </div>
   );
 }
-function Tutor({ title, user, d, go, save, open }) {
-  const [q, Q] = S(""),
+function Tutor({ title, user, d, go, save, open, requested }) {
+  const focus = lessonFocus(d, requested);
+  const prompt =
+    "Help me with " +
+    focus.skill +
+    " — " +
+    focus.title +
+    ". Show one worked example, then ask me a similar question and wait for my answer.";
+  const input = R();
+  const [q, Q] = S(requested ? prompt : ""),
     [log, L] = S(d.chat || []),
     [language, Lang] = S(d.language || "English"),
     [role, Role] = S("Friendly teacher"),
@@ -2394,6 +2406,12 @@ function Tutor({ title, user, d, go, save, open }) {
                 language,
                 role,
                 bands: d.scores,
+                studyContext: {
+                  topic: focus.title,
+                  skill: focus.skill,
+                  lessonTip: focus.tip,
+                  priority: focus.reason,
+                },
                 mistakes: d.mistakes.slice(0, 4).map((x) => x.title),
                 conversation: log
                   .slice(-4)
@@ -2408,6 +2426,8 @@ function Tutor({ title, user, d, go, save, open }) {
             controller.signal,
           )
         ).text;
+      else if (s === prompt)
+        reply = focus.tip + " Open the lesson to try its worked example.";
       else {
         let n = lessons
           .flat()
@@ -2533,9 +2553,22 @@ function Tutor({ title, user, d, go, save, open }) {
             {user.provider} for coaching. Leave out personal details.
           </small>
         )}
+        {requested && log.length > 0 && (
+          <button className="link" onClick={() => go(focus.path)}>
+            Return to {focus.title}
+          </button>
+        )}
         <div className="thread" aria-live="polite" ref={thread}>
           {!log.length && !busy && (
             <div className="starters">
+              <Focus
+                focus={focus}
+                go={go}
+                onAsk={() => {
+                  Q(prompt);
+                  input.current?.focus();
+                }}
+              />
               <h2>What would you like to practise?</h2>
               {[
                 "Matching Headings",
@@ -2603,6 +2636,7 @@ function Tutor({ title, user, d, go, save, open }) {
             style={{ flex: 1, margin: 0 }}
             maxLength={3000}
             aria-label="Message tutor"
+            ref={input}
             placeholder="Ask about a lesson"
             disabled={busy}
             value={q}
@@ -2632,6 +2666,110 @@ function Tutor({ title, user, d, go, save, open }) {
         </form>
       </section>
     </>
+  );
+}
+function Versions({ x, update, notify, working }) {
+  const [rows, setRows] = S(null);
+  const draft = x.status === "Draft";
+  function apply(change) {
+    update({ id: x.id, revision: x.revision, ...change })
+      .then(() => notify("Draft saved"))
+      .catch((e) => notify(e.message));
+  }
+  return (
+    <details
+      className="versionList"
+      onToggle={(e) => {
+        if (e.currentTarget.open && !rows)
+          api("editor/" + x.id + "/history")
+            .then(setRows)
+            .catch((e) => {
+              setRows(false);
+              notify(e.message);
+            });
+      }}
+    >
+      <summary>
+        {draft && !x.body.startsWith("@quiz ")
+          ? "Edit draft & history"
+          : "Version history"}{" "}
+        · v{x.revision + 1}
+      </summary>
+      {draft && !x.body.startsWith("@quiz ") && (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            apply({
+              action: "edit",
+              ...Object.fromEntries(new FormData(e.currentTarget)),
+            });
+          }}
+        >
+          <label>
+            Lesson title
+            <input
+              name="title"
+              required
+              maxLength={180}
+              defaultValue={x.title}
+            />
+          </label>
+          <label>
+            Lesson content
+            <textarea
+              name="body"
+              required
+              rows={6}
+              maxLength={40000}
+              defaultValue={x.body}
+            />
+          </label>
+          <button className="primary" disabled={working}>
+            Save changes
+          </button>
+        </form>
+      )}
+      {!draft && <p>Unpublish to edit or restore a version.</p>}
+      {rows === null ? (
+        <p>Loading history…</p>
+      ) : !rows ? (
+        <p>Reopen to retry.</p>
+      ) : !rows.length ? (
+        <p>No earlier versions.</p>
+      ) : (
+        rows.map((v) => (
+          <div key={v.revision}>
+            <span>
+              <b>
+                v{v.revision + 1} · {v.title}
+              </b>
+              <small>
+                {v.status} · Archived{" "}
+                {new Date(v.archived * 1000).toLocaleString()}
+              </small>
+            </span>
+            {draft && (
+              <button
+                className="secondary"
+                disabled={working}
+                onClick={() => {
+                  if (
+                    confirm(
+                      "Restore version " +
+                        (v.revision + 1) +
+                        " as a draft? Unsaved edits will be lost.",
+                    )
+                  )
+                    apply({ action: "restore", version: v.revision });
+                }}
+              >
+                Restore
+              </button>
+            )}
+          </div>
+        ))
+      )}
+    </details>
   );
 }
 function Editor({ lib, L, title, notify }) {
@@ -2680,7 +2818,7 @@ function Editor({ lib, L, title, notify }) {
       </form>
       <DrillBuilder {...{ api, L, notify }} />
       {lib.map((x) => (
-        <section className="card pad bottom" key={x.id}>
+        <section className="card pad bottom" key={x.id + ":" + x.revision}>
           <h3>{x.title}</h3>
           <Drill body={x.body} title={x.title} />
           <button
@@ -2689,12 +2827,14 @@ function Editor({ lib, L, title, notify }) {
             onClick={() =>
               update({
                 id: x.id,
+                revision: x.revision,
                 status: x.status === "Published" ? "Draft" : "Published",
               }).catch((e) => notify(e.message))
             }
           >
             {x.status === "Published" ? "Unpublish" : "Publish"}
           </button>
+          <Versions {...{ x, working, update, notify }} />
         </section>
       ))}
     </>
@@ -2909,8 +3049,12 @@ function Exam({
     try {
       let buffer = await (await fetch(x)).arrayBuffer(),
         ctx = new AudioContext();
-      let clip = await ctx.decodeAudioData(buffer);
-      await ctx.close();
+      let clip;
+      try {
+        clip = await ctx.decodeAudioData(buffer);
+      } finally {
+        await ctx.close();
+      }
       const render = new OfflineAudioContext(
           1,
           Math.ceil(Math.min(clip.duration, 125) * 16000),
@@ -2953,8 +3097,9 @@ function Exam({
           ...new Uint8Array(bytes.slice(j, j + 16384)),
         );
       let result = await api("voice", { audio: btoa(str), prompt: prompts[k] });
+      const metrics = speechCheck(result.transcript, arr.length / 16000);
       if (voiceJobs.current[k] === token)
-        Spoken((prev) => ({ ...prev, [k]: result }));
+        Spoken((prev) => ({ ...prev, [k]: { ...result, metrics } }));
     } catch {
       if (voiceJobs.current[k] === token)
         Spoken((prev) => ({ ...prev, [k]: null }));
@@ -3200,6 +3345,8 @@ function Exam({
       api("attempt", { id, submit: true }).catch(() =>
         notify("Unable to close server timer."),
       );
+    const criteria = [],
+      pace = [];
     let score = 0,
       summary = "",
       review = "",
@@ -3281,6 +3428,16 @@ function Exam({
               a.scores.every((x) => typeof x === "number" && x >= 0 && x <= 9)
             ) {
               results.push(a.scores.reduce((x, y) => x + y) / 4);
+              criteria.push({
+                name: "Task " + (n + 1),
+                scores: a.scores,
+                labels: [
+                  n ? "Task response" : "Task achievement",
+                  "Coherence and cohesion",
+                  "Lexical resource",
+                  "Grammar",
+                ],
+              });
               review +=
                 "Task / coherence / vocabulary / grammar: " +
                 a.scores.join(" / ") +
@@ -3321,6 +3478,10 @@ function Exam({
               (v?.feedback || "Assessment unavailable."),
           )
           .join("\n\n");
+      for (const [index, result] of Object.entries(spoken)) {
+        if (result?.metrics)
+          pace.push({ name: "Question " + (+index + 1), ...result.metrics });
+      }
       score = voiceBand(spoken, cue);
       if (score) summary = "Estimated band " + score.toFixed(1);
       else
@@ -3399,7 +3560,7 @@ function Exam({
       ].slice(0, 150),
       mistakes: [...mistakes, ...d.mistakes].slice(0, 100),
     });
-    V({ summary, review, score });
+    V({ summary, review, score, criteria, pace });
     B(false);
   }
   if (report)
@@ -3505,6 +3666,7 @@ function Exam({
             Print or save PDF
           </button>
         </div>
+        <SkillReview {...report} />
         {Object.entries(urls).map(([k, x]) => (
           <div key={k}>
             <p>{prompts[k]}</p>
@@ -4187,6 +4349,13 @@ function Exam({
                   <small>
                     {count(ans[at])} words · minimum {at ? 250 : 150}
                   </small>
+                  {practice && (
+                    <DraftCheck
+                      key={at}
+                      value={ans[at]}
+                      minimum={at ? 250 : 150}
+                    />
+                  )}
                 </>
               ) : (
                 <>
@@ -4216,6 +4385,12 @@ function Exam({
                     >
                       Retry audio assessment
                     </button>
+                  )}
+                  {practice && spoken[at]?.metrics && (
+                    <small>
+                      About {spoken[at].metrics.pace} words/min · transcript
+                      estimate including pauses
+                    </small>
                   )}
                   {practice && spoken[at]?.feedback && (
                     <div className="note">{spoken[at].feedback}</div>
@@ -4309,3 +4484,4 @@ import { QuickSearch, AccountMenu } from "./quick.jsx";
 import "./quick.css";
 
 import "./studio.css";
+import "./coach.css";

@@ -1,4 +1,6 @@
 # BandPilot
+See [Release status](Release-status.md) for the latest checks and the remaining public launch requirements.
+
 > For the guided production setup, start with [Deploy BandPilot](Deploy.md). See [Library verification](Library-check.md) for the updated link audit.
  
 > See [Launch.md](Launch.md) for current production settings, staff authentication, Groq and search indexing. Earlier release notes are historical.

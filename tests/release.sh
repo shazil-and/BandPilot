@@ -9,7 +9,7 @@ if curl --silent --max-time 2 http://127.0.0.1:3000/healthz >/dev/null; then
   echo 'Port 3000 is occupied. Use a separate QA environment.' >&2
   exit 1
 fi
-unset GROQ_API_KEY ADMIN_TOTP_SECRET VERIFY_EMAIL SEARCH_INDEX APP_URL ADMIN_EMAIL ADMIN_INVITE OPENAI_API_KEY LOCAL_AI ALLOW_GUEST_AI \
+unset GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET BANDPILOT_TEST_URL TRUST_PROXY_HOPS CONTACT_EMAIL GROQ_API_KEY ADMIN_TOTP_SECRET VERIFY_EMAIL SEARCH_INDEX APP_URL ADMIN_EMAIL ADMIN_INVITE OPENAI_API_KEY LOCAL_AI ALLOW_GUEST_AI \
   STRIPE_SECRET_KEY STRIPE_WEBHOOK_SECRET RESEND_API_KEY MAIL_FROM NODE_ENV DB_FILE
 npm run check
 node tests/public.mjs
@@ -28,7 +28,19 @@ for n in {1..60}; do
 done
 kill -0 "$pid"
 curl -fsS http://127.0.0.1:3000/healthz
-for suite in dropdowns reflow reading-check polish advanced guides routes design tour visual personal profile admin path learning library listening exams series browser tutor-stop ai-browser; do
+export BANDPILOT_TEST_URL=http://localhost:3000
+for suite in check-learner header studio google dropdowns reflow reading-check polish advanced guides routes design tour visual personal profile admin path learning library listening exams series browser tutor-stop ai-browser; do
   echo "Running $suite"
   python "tests/$suite.py"
 done
+
+if curl --silent --max-time 2 http://127.0.0.1:3977/healthz >/dev/null; then
+ echo "Port 3977 is occupied" >&2
+ exit 1
+fi
+DB_FILE=:memory: ADMIN_EMAIL=staff@example.org ADMIN_INVITE=testing-local-only PORT=3977 node server.mjs &
+support_pid=$!
+trap 'kill "$pid" "$support_pid" 2>/dev/null || true; wait || true' EXIT
+sleep 1
+kill -0 "$support_pid"
+BANDPILOT_TEST_URL=http://127.0.0.1:3977 python tests/contact.py

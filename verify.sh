@@ -16,6 +16,7 @@ assert.ok(me.production && !me.guestAI && !me.email && me.mail && me.verifyEmail
 console.log("Session, provider and email verification settings passed")
 if(e.ADMIN_EMAIL)assert.ok(me.staffMfa,"Staff MFA must be enabled")
 await get(e.APP_URL+"/healthz","Public HTTPS health")
+await get(e.APP_URL+"/readyz","Database, storage and build readiness")
 const app=await get(e.APP_URL+"/app","Application")
 assert.match(app.headers.get("x-robots-tag")||"",/noindex/)
 const sitemap=await (await get(e.APP_URL+"/sitemap.xml","Sitemap")).text()

@@ -59,6 +59,7 @@ export function manage({ app, db, run, one, info }) {
       .all(now, ...args, size, (current - 1) * size);
     res.json({
       summary,
+      metrics: app.locals.metrics(),
       accounts,
       count,
       pages,

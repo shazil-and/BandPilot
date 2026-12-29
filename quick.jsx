@@ -262,7 +262,6 @@ export function QuickSearch({ items, go, user, d }) {
         ref={trigger}
         tabIndex={show ? -1 : 0}
         aria-expanded={show}
-        aria-label="Search lessons and tools"
         aria-keyshortcuts="Control+k Meta+k"
         onClick={open}
       >
@@ -270,7 +269,7 @@ export function QuickSearch({ items, go, user, d }) {
         <span className="searchName">
           Search<span className="searchHint"> lessons and tools</span>
         </span>
-        <kbd aria-hidden="true">
+        <kbd>
           {/Mac/.test(navigator.platform) ? "⌘" : "Ctrl"} K
         </kbd>
       </button>

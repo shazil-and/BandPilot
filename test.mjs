@@ -171,8 +171,31 @@ test("Accounts and editorial workflow", async (t) => {
   });
   await req("editor", { title: "Title", body: "Body" });
   let x = (await req("library"))[0];
-  await req("editor", { ...x, status: "Published" });
+  const route = "editor/" + x.id + "/history";
+  assert.equal(
+    (await fetch("http://localhost:3941/readyz")).status,
+    existsSync("dist/index.html") ? 200 : 503,
+  );
+  await req("editor", { title: "Broken", body: "@quiz {}" }, 400);
+  await req("editor", { ...x, action: "edit", title: "Second" });
+  await req("editor", { ...x, action: "edit", title: "Stale" }, 409);
+  const versions = await req(route);
+  assert.equal(versions[0].title, "Title");
+  assert.equal(versions[0].body, undefined);
+  await req(
+    "editor",
+    { id: x.id, revision: 1, action: "restore", version: 999 },
+    404,
+  );
+  await req("editor", { id: x.id, revision: 1, action: "restore", version: 0 });
+  await req("editor", { ...x, revision: 2, status: "Published" });
+  await req("editor", { ...x, revision: 3, action: "edit" }, 409);
+  assert.equal(
+    (await req("admin")).metrics.ready,
+    existsSync("dist/index.html"),
+  );
   await req("logout", {});
+  assert.equal((await fetch("http://localhost:3941/api/" + route)).status, 401);
   assert.equal((await req("library"))[0].title, "Title");
   console.log("Account, save, login, logout and editorial checks passed");
 });
@@ -1023,4 +1046,53 @@ test("Every topic has a guide and every dictionary entry has a definition", () =
   }
   assert.equal(count, wordCount);
   assert.ok(existsSync("public/lexicon/LICENSE.txt"));
+});
+
+import {
+  overall as completeBand,
+  studyQueue,
+  scheduleRule,
+  lessonFocus,
+  writingCheck,
+  speechCheck,
+} from "./coach.js";
+test("Only complete mock scores produce a rounded band", () => {
+  for (const score of [0, null, undefined, -1, 10, NaN, "7"])
+    assert.equal(completeBand([8, 7, 7, score]), "—");
+  assert.equal(completeBand([8, 7, 7, 7]), "7.5");
+  assert.equal(completeBand([7.5, 8, 8, 7.5]), "8.0");
+  assert.equal(completeBand([7, 7, 7]), "—");
+});
+test("Scheduled review respects dates and collapses duplicate links", () => {
+  const d = {
+    mistakes: [{ page: "Grammar/0" }, { page: "Grammar/9999" }],
+    ruleReviews: { 0: { due: "2026-01-01" }, 1: { due: "2026-02-02" } },
+    words: {},
+    next: [0, 0, 0, 0],
+    log: [],
+    done: [],
+    target: 7,
+    track: "Academic",
+  };
+  assert.equal(studyQueue(d, "2026-01-02").count, 1);
+  assert.equal(studyQueue(d, "2026-02-02").count, 2);
+  assert.equal(lessonFocus(d, [2, 10]).path, "Lesson/2/10");
+  let rule;
+  for (const expected of [1, 3, 7, 14, 30, 30]) {
+    rule = scheduleRule(rule, true, (n) => n);
+    assert.equal(rule.due, expected);
+  }
+  assert.equal(scheduleRule(rule, false, (n) => n).due, 0);
+});
+test("Draft checks and speech pace handle empty and partial responses", () => {
+  assert.equal(writingCheck("", 150).remaining, 150);
+  const draft = writingCheck(
+    "Learning ".repeat(36) + ".\n\nNew paragraph.",
+    250,
+  );
+  assert.equal(draft.long, 1);
+  assert.equal(draft.paragraphs, 2);
+  assert.equal(draft.repeat[0][1], 36);
+  assert.equal(speechCheck("short answer", 2), null);
+  assert.equal(speechCheck("three spoken words", 6).pace, 30);
 });

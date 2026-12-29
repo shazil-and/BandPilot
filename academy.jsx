@@ -1,6 +1,6 @@
-import {download} from "./extras.jsx";
-import {applications,workshops} from "./exercises.js";
-import {vocab,grammar} from "./content.js";
+import { download } from "./extras.jsx";
+import { applications, workshops } from "./exercises.js";
+import { vocab, grammar } from "./content.js";
 import { HistoryPanel } from "./advanced.jsx";
 import { paths, stages, level, size, position, minutes } from "./curriculum.js";
 import { followingLesson } from "./learning.js";
@@ -562,6 +562,17 @@ export function LearningSession({
               <div className="note" role="status">
                 <b>{gotIt ? "That’s right" : "Look again"}</b>
                 <p>{why}</p>
+                <button
+                  type="button"
+                  disabled={busy}
+                  className="link"
+                  onClick={() => {
+                    persist();
+                    go("AI Tutor/" + i + "/" + j);
+                  }}
+                >
+                  <Lightbulb /> Ask about this lesson
+                </button>
               </div>
             ) : (
               <button className="link hint" onClick={() => show(!hint)}>

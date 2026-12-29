@@ -621,6 +621,21 @@ export function AdminPanel({ user, api, notify, activate, visible }) {
                 </b>
               </div>
             ))}
+            {data?.metrics && (
+              <>
+                <div className="row">
+                  <span>Server</span>
+                  <b className={data.metrics.ready ? "enabled" : ""}>
+                    {data.metrics.ready ? "Ready" : "Check server"}
+                  </b>
+                </div>
+                <p>
+                  Since restart · {data.metrics.requests} API requests ·{" "}
+                  {data.metrics.failures} server errors · {data.metrics.average}{" "}
+                  ms average
+                </p>
+              </>
+            )}
           </section>
           <details className="card pad staffAudit">
             <summary>Recent admin actions</summary>

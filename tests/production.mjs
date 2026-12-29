@@ -37,6 +37,10 @@ let server;
 try {
   for (const config of [
     { APP_URL: "http://example.org" },
+    { GOOGLE_CLIENT_ID: "incomplete" },
+    { STRIPE_SECRET_KEY: "incomplete" },
+    { ADMIN_EMAIL: "test@example.org" },
+    { RESEND_API_KEY: "incomplete" },
     { ALLOW_GUEST_AI: "1" },
     { DB_FILE: "public/invalid.sqlite" },
   ]) {
@@ -47,6 +51,7 @@ try {
     assert.equal(failure.status, 1);
   }
   server = await start();
+  assert.equal((await request("/readyz")).status, 200);
   const html = await request("/");
   assert.equal(html.status, 200);
   assert.equal(html.headers.get("x-frame-options"), "DENY");
