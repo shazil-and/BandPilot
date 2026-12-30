@@ -426,6 +426,7 @@ function restoreProfile(saved) {
   return profile;
 }
 function App({ me }) {
+  const [staffEntry, setStaffEntry] = S(false);
   const [syncProblem, syncError] = S(false);
   const [user, U] = S(me),
     [d, D] = S(() =>
@@ -573,6 +574,7 @@ function App({ me }) {
   }, [menu]);
   E(() => {
     H("");
+    setStaffEntry(false);
     if (modal) ref.current?.showModal();
   }, [modal]);
   E(() => {
@@ -823,6 +825,16 @@ function App({ me }) {
           Return to dashboard
         </button>
       );
+    if (type === "Recover" && user.googleOnly)
+      return (
+        <section className="card pad">
+          <h1>Account help</h1>
+          <p>Use the Google account you joined with.</p>
+          <button className="primary" onClick={() => O("Sign in")}>
+            Sign in
+          </button>
+        </section>
+      );
     if (type === "Recover") return <Recover key={page} api={api} code={a} />;
     if (page === "Dashboard")
       return (
@@ -963,6 +975,8 @@ function App({ me }) {
               email:
                 "This email already has an account or has changed. Use your original sign-in method.",
               staff: "Staff must sign in with their password.",
+              invitation:
+                "This pilot is limited to invited Google accounts. Use the email on your invitation.",
               blocked: "This account has been suspended.",
             }[a] || "Google sign-in was cancelled or expired. Try again."}
           </p>
@@ -1958,6 +1972,22 @@ function App({ me }) {
                   notify(photo ? "Photo updated" : "Photo removed");
                 }}
               />
+            ) : user.googleOnly && !staffEntry ? (
+              <>
+                <GoogleButton {...{ api, d }} fail={H} />
+                {err && <p role="alert">{err}</p>}
+                {user.staffMfa && (
+                  <button
+                    className="link"
+                    onClick={() => {
+                      H("");
+                      setStaffEntry(true);
+                    }}
+                  >
+                    Staff access
+                  </button>
+                )}
+              </>
             ) : (
               <form
                 onSubmit={async (e) => {
@@ -1994,7 +2024,9 @@ function App({ me }) {
                   }
                 }}
               >
-                {user.google && <GoogleButton {...{ api, d }} fail={H} />}
+                {user.google && !user.googleOnly && (
+                  <GoogleButton {...{ api, d }} fail={H} />
+                )}
                 {modal !== "Sign in" && (
                   <label>
                     Name
@@ -2072,6 +2104,7 @@ function App({ me }) {
                   onClick={() => {
                     H("");
                     O(modal === "Sign in" ? "Create account" : "Sign in");
+                    if (user.googleOnly) setStaffEntry(false);
                   }}
                 >
                   {modal === "Sign in" ? "Create account" : "Sign in"}

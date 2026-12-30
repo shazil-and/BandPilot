@@ -10,3 +10,4 @@ bank/generated
 **/*.py
 *.log
 *.zip
+*.env

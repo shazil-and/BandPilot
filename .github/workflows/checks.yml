@@ -21,6 +21,7 @@ jobs:
           node tests/public.mjs
           node tests/production.mjs
           node tests/mail.mjs
+          node tests/free-host.mjs
           node tests/recovery.mjs
           bash tests/archive.sh
           bash tests/preflight.sh
@@ -47,6 +48,6 @@ jobs:
           pid=$!
           trap 'kill "$pid" || true' EXIT
           curl -fsS --retry 10 --retry-connrefused "$BANDPILOT_TEST_URL/readyz"
-          for suite in check-learner recovery-ui header studio tour contact routes reflow; do
+          for suite in check-learner free-ui recovery-ui header studio tour contact routes reflow; do
             python "tests/$suite.py"
           done

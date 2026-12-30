@@ -16,6 +16,30 @@ import { resolve, sep } from "node:path";
 const production = process.env.NODE_ENV === "production";
 const origin = process.env.APP_URL;
 const dev = process.argv.includes("--dev");
+const hostedAuth = process.env.HOSTED_AUTH;
+const googleOnly = hostedAuth === "google";
+if (hostedAuth !== undefined) {
+  if (!["email", "google"].includes(hostedAuth))
+    throw Error("Use HOSTED_AUTH=email or google.");
+  if (googleOnly) {
+    if (
+      !process.env.GOOGLE_CLIENT_ID?.trim() ||
+      !process.env.GOOGLE_CLIENT_SECRET?.trim() ||
+      !origin
+    )
+      throw Error(
+        "Google learner sign-in requires a client ID, secret and APP_URL.",
+      );
+    if (process.env.RESEND_API_KEY || process.env.MAIL_FROM)
+      throw Error("Use email mode when enabling mail.");
+    if (process.env.ADMIN_EMAIL && !process.env.ADMIN_TOTP_SECRET)
+      throw Error("Staff accounts require an authenticator.");
+    if (process.env.ADMIN_INVITE && process.env.ADMIN_INVITE.length < 32)
+      throw Error("Use a strong administrator invitation.");
+  } else if (process.env.PILOT_EMAILS?.trim())
+    throw Error("Remove PILOT_EMAILS before enabling email registration.");
+  process.env.VERIFY_EMAIL = googleOnly ? "0" : "1";
+}
 const hops = Number(process.env.TRUST_PROXY_HOPS || 0);
 if (!Number.isInteger(hops) || hops < 0 || hops > 10)
   throw Error("Invalid TRUST_PROXY_HOPS");
@@ -368,9 +392,48 @@ function validState(s) {
     (!("name" in s) || typeof s.name === "string")
   );
 }
-const google = accounts({ app, db, one, run, env, issueSession, validState });
+const pilotEmails = new Set(
+  googleOnly && env.PILOT_EMAILS?.trim()
+    ? env.PILOT_EMAILS.split(",").map((v) => v.trim().toLowerCase())
+    : [],
+);
+if (
+  [...pilotEmails].some(
+    (e) => !/^\S+@\S+\.\S+$/.test(e) || e === env.ADMIN_EMAIL,
+  )
+)
+  throw Error(
+    "Use a comma-separated list of learner emails distinct from staff.",
+  );
+const google = accounts({
+  app,
+  db,
+  one,
+  run,
+  env,
+  issueSession,
+  validState,
+  pilotEmails,
+});
+if (googleOnly) {
+  // A pilot list change must also apply to sessions created before the restart.
+  const signedIn = db.prepare("SELECT DISTINCT email FROM sessions").all();
+  for (const { email } of signedIn) {
+    if (
+      email === env.ADMIN_EMAIL &&
+      one("SELECT 1 FROM admins WHERE email=?", email)
+    )
+      continue;
+    if (
+      !one("SELECT 1 FROM google_users WHERE email=?", email) ||
+      (pilotEmails.size && !pilotEmails.has(email))
+    )
+      run("DELETE FROM sessions WHERE email=?", email);
+  }
+}
 const info = (u) => ({
   google,
+  googleOnly,
   googleUser: !!u && !!one("SELECT 1 FROM google_users WHERE email=?", u.email),
   contactEmail: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(env.CONTACT_EMAIL || "")
     ? env.CONTACT_EMAIL
@@ -408,6 +471,10 @@ app.post(["/api/register", "/api/login"], async (q, r) => {
   if (state !== undefined && !validState(state))
     return r.status(400).json({ error: "Invalid learner profile." });
   email = String(email).trim().toLowerCase();
+  if (googleOnly && (!env.ADMIN_EMAIL || email !== env.ADMIN_EMAIL))
+    return r
+      .status(403)
+      .json({ error: "Use Continue with Google for learner accounts." });
   if (
     !/^\S+@\S+\.\S+$/.test(email) ||
     typeof password !== "string" ||

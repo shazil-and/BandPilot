@@ -971,6 +971,7 @@ test("Google flow binds the browser, accepts verified users once and keeps staff
         ADMIN_EMAIL: "staff@example.org",
       },
       validState: () => true,
+      pilotEmails: new Set(["test@example.org"]),
       issueSession: (q, r, email) => issued.push(email),
     },
     client,
@@ -1014,6 +1015,8 @@ test("Google flow binds the browser, accepts verified users once and keeps staff
   await start();
   await end("Sign-in/staff");
   claims.email = "other@example.org";
+  await start();
+  await end("Sign-in/invitation");
   claims.email_verified = false;
   await start();
   await end("Sign-in/retry");

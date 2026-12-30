@@ -6,7 +6,7 @@ temp=$(mktemp -d /tmp/bandpilot-config.XXXXXXXX)
 trap 'rm -rf -- "$temp"' EXIT
 cp preflight.sh compose.yaml Caddyfile "$temp"
 cd "$temp"
-unset DOMAIN GROQ_API_KEY RESEND_API_KEY MAIL_FROM SEARCH_INDEX ADMIN_EMAIL ADMIN_INVITE ADMIN_TOTP_SECRET GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET CONTACT_EMAIL COMPOSE_FILE
+unset HOSTED_AUTH PILOT_EMAILS DOMAIN GROQ_API_KEY RESEND_API_KEY MAIL_FROM SEARCH_INDEX ADMIN_EMAIL ADMIN_INVITE ADMIN_TOTP_SECRET GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET CONTACT_EMAIL COMPOSE_FILE
 cat >.env <<'ENV'
 DOMAIN=learn.bandpilot.dev
 MAIL_FROM=hello@updates.bandpilot.dev
@@ -22,6 +22,12 @@ reject env DOMAIN=study.example.org sh preflight.sh
 reject env ADMIN_EMAIL=staff@bandpilot.dev sh preflight.sh
 reject env GOOGLE_CLIENT_ID=standalone sh preflight.sh
 reject env RESEND_API_KEY=bad sh preflight.sh
+reject env HOSTED_AUTH=google sh preflight.sh
+reject env HOSTED_AUTH=invalid sh preflight.sh
+google=(env HOSTED_AUTH=google GOOGLE_CLIENT_ID=fixture.apps.googleusercontent.com GOOGLE_CLIENT_SECRET=dummy_value MAIL_FROM= RESEND_API_KEY= GROQ_API_KEY=)
+"${google[@]}" PILOT_EMAILS=learner@bandpilot.dev sh preflight.sh
+reject "${google[@]}" PILOT_EMAILS=bad sh preflight.sh
+reject "${google[@]}" GOOGLE_CLIENT_SECRET= sh preflight.sh
 sed -i 's/app,localhost/localhost/g' compose.yaml
 reject sh preflight.sh
 cp "$OLDPWD/compose.yaml" .

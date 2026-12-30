@@ -15,6 +15,7 @@ npm run check
 node tests/public.mjs
 node tests/production.mjs
 node tests/mail.mjs
+node tests/free-host.mjs
 node tests/recovery.mjs
 bash tests/archive.sh
 node tests/load.mjs
@@ -31,7 +32,7 @@ done
 kill -0 "$pid"
 curl -fsS http://127.0.0.1:3000/healthz
 export BANDPILOT_TEST_URL=http://localhost:3000
-for suite in check-learner recovery-ui header studio google dropdowns reflow reading-check polish advanced guides routes design tour visual personal profile admin path learning library listening exams series browser tutor-stop ai-browser; do
+for suite in check-learner free-ui recovery-ui header studio google dropdowns reflow reading-check polish advanced guides routes design tour visual personal profile admin path learning library listening exams series browser tutor-stop ai-browser; do
   echo "Running $suite"
   python "tests/$suite.py"
 done

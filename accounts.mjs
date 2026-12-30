@@ -2,7 +2,7 @@ import { OAuth2Client } from "google-auth-library";
 import { randomBytes } from "node:crypto";
 const rand = () => randomBytes(32).toString("hex");
 export function accounts(
-  { app, db, one, run, env, issueSession, validState },
+  { app, db, one, run, env, issueSession, validState, pilotEmails = new Set() },
   client,
 ) {
   db.exec(`CREATE TABLE IF NOT EXISTS google_users(sub TEXT PRIMARY KEY,email TEXT UNIQUE);
@@ -45,12 +45,10 @@ export function accounts(
         .json({ error: "You’re already signed in. Refresh this page." });
     const profile = q.body.state || {};
     if (!validState(profile) || JSON.stringify(profile).length > 500000)
-      return r
-        .status(400)
-        .json({
-          error:
-            "Unable to import this profile. Save your work and use email registration.",
-        });
+      return r.status(400).json({
+        error:
+          "Unable to import this profile. Export your progress in Settings, then sign in from a fresh browser profile.",
+      });
     const state = rand(),
       binding = rand(),
       nonce = rand();
@@ -110,6 +108,8 @@ export function accounts(
         one("SELECT 1 FROM admins WHERE email=?", email)
       )
         return fail("staff");
+      if (pilotEmails.size && !pilotEmails.has(email))
+        return fail("invitation");
       if (one("SELECT 1 FROM blocked WHERE email=?", email))
         return fail("blocked");
       const linked = one(

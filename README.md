@@ -1,4 +1,6 @@
 # BandPilot
+For a pilot before buying a domain, start with [Free hosting](Free-hosting.md).
+
 See [Code review and deployment decision](Review.md) for the latest findings and staging evidence.
 
 See [Release status](Release-status.md) for the latest checks and the remaining public launch requirements.

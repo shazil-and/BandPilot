@@ -1,4 +1,6 @@
 # Deploy BandPilot with Groq and Resend
+For a free pilot without a purchased domain use [Free hosting](Free-hosting.md). This guide covers the later email-enabled setup.
+
 
 This recipe uses one Ubuntu server, Docker Compose, Caddy and a persistent SQLite volume. It keeps payment processing off and requires a verified email for new accounts. The Groq and Resend free tiers have usage limits. A server and domain can cost money.
 
@@ -27,7 +29,7 @@ Keep keys on the server. Never include them in a chat, browser code, screenshots
 3. Transfer the downloaded ZIP to your server. One option from your computer is the command below, after replacing the user and IP.
 
 ```sh
-scp BandPilot-Reviewed.zip admin@YOUR_SERVER_IP:~/
+scp BandPilot-Free.zip admin@YOUR_SERVER_IP:~/
 ```
 
 4. On the server install unzip and Python 3 if needed. Use a new directory for the first installation.
@@ -35,7 +37,7 @@ scp BandPilot-Reviewed.zip admin@YOUR_SERVER_IP:~/
 ```sh
 mkdir -p ~/bandpilot-release
 cd ~/bandpilot-release
-unzip ~/BandPilot-Reviewed.zip
+unzip ~/BandPilot-Free.zip
 cd bandpilot
 docker compose version
 umask 077

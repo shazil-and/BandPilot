@@ -9,3 +9,4 @@ bank/generated/
 __pycache__/
 .agents/
 *.log
+*.env
