@@ -20,8 +20,10 @@ jobs:
       - run: |
           node tests/public.mjs
           node tests/production.mjs
+          node tests/mail.mjs
           node tests/recovery.mjs
           bash tests/archive.sh
+          bash tests/preflight.sh
           node tests/load.mjs
       - uses: actions/setup-python@v5
         with:
@@ -45,6 +47,6 @@ jobs:
           pid=$!
           trap 'kill "$pid" || true' EXIT
           curl -fsS --retry 10 --retry-connrefused "$BANDPILOT_TEST_URL/readyz"
-          for suite in check-learner header studio tour contact routes reflow; do
+          for suite in check-learner recovery-ui header studio tour contact routes reflow; do
             python "tests/$suite.py"
           done

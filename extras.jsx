@@ -3,7 +3,8 @@ import { ArrowRight, Download, Star } from "lucide-react";
 import { skills } from "./content";
 export function Recover({ api, code }) {
   const [message, set] = useState(""),
-    [sent, done] = useState(false);
+    [sent, done] = useState(false),
+    [sending, setSending] = useState(false);
   return (
     <section className="card pad">
       <h2>{code ? "Reset password" : "Get a recovery link"}</h2>
@@ -11,26 +12,38 @@ export function Recover({ api, code }) {
         <form
           onSubmit={async (e) => {
             e.preventDefault();
+            if (sending) return;
+            setSending(true);
             let f = Object.fromEntries(new FormData(e.target));
             try {
               await api(code ? "reset" : "recover", { ...f, code });
               if (code) {
-                location.replace("/");
+                history.replaceState(null, "", "/app#Sign-in/reset");
+                location.reload();
                 return;
               }
               done(true);
               set(
-                "If your email is registered, check your inbox for a 15-minute reset link.",
+                "If you use a BandPilot password, check your inbox for a link valid for 15 minutes. If you joined with Google, use Sign in with Google.",
               );
             } catch (e) {
               set(e.message);
+            } finally {
+              setSending(false);
             }
           }}
         >
           {code ? (
             <label>
               New password
-              <input name="password" type="password" minLength="8" required />
+              <input
+                name="password"
+                type="password"
+                autoComplete="new-password"
+                minLength="8"
+                maxLength="512"
+                required
+              />
             </label>
           ) : (
             <label>
@@ -38,8 +51,8 @@ export function Recover({ api, code }) {
               <input name="email" type="email" required />
             </label>
           )}
-          <button className="primary">
-            {code ? "Reset password" : "Send link"}
+          <button className="primary" disabled={sending}>
+            {sending ? "Please wait…" : code ? "Reset password" : "Send link"}
           </button>
         </form>
       )}

@@ -59,9 +59,13 @@ export function DraftCheck({ value = "", minimum }) {
       </summary>
       <p>
         {report.remaining
-          ? report.remaining + " more words to reach the minimum."
+          ? report.remaining +
+            (report.remaining === 1 ? " more word" : " more words") +
+            " to reach the minimum."
           : "Length target reached."}{" "}
-        {report.paragraphs} paragraphs. Give each main idea its own paragraph.
+        {report.paragraphs}{" "}
+        {report.paragraphs === 1 ? "paragraph" : "paragraphs"}. Give each main
+        idea its own paragraph.
       </p>
       {report.long > 0 && (
         <p>
@@ -121,7 +125,8 @@ export function SkillReview({ criteria, pace }) {
           </h3>
           {pace.map(({ name, count, seconds, pace }) => (
             <p key={name}>
-              {name} · {count} words in {seconds}s · about {pace} words/min
+              {name} · {count} {count === 1 ? "word" : "words"} in {seconds}s ·
+              about {pace} words/min
             </p>
           ))}
           <small>

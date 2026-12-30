@@ -27,19 +27,19 @@ Keep keys on the server. Never include them in a chat, browser code, screenshots
 3. Transfer the downloaded ZIP to your server. One option from your computer is the command below, after replacing the user and IP.
 
 ```sh
-scp BandPilot-Deploy.zip admin@YOUR_SERVER_IP:~/
+scp BandPilot-Reviewed.zip admin@YOUR_SERVER_IP:~/
 ```
 
-4. On the server install unzip if needed. Use a new directory for the first installation.
+4. On the server install unzip and Python 3 if needed. Use a new directory for the first installation.
 
 ```sh
 mkdir -p ~/bandpilot-release
 cd ~/bandpilot-release
-unzip ~/BandPilot-Deploy.zip
+unzip ~/BandPilot-Reviewed.zip
 cd bandpilot
 docker compose version
 umask 077
-cp .env.deploy.example .env
+cp -n .env.deploy.example .env
 chmod 600 .env
 nano .env
 ```
@@ -72,11 +72,11 @@ Use the first value for ADMIN_INVITE and the second for ADMIN_TOTP_SECRET. Save 
 
 ## 5. Start and check the site
 
+Run these commands from the extracted bandpilot directory. The preflight script reads the effective Docker Compose configuration locally and reports problems without displaying secrets. It checks production flags, persistent storage, domain format, key formats and permissions. Complete the live checks below to confirm that the credentials work. Do not publish the output of an unredacted docker compose config command.
+
 ```sh
-docker compose config -q
-docker compose up -d --build --wait
+sh preflight.sh && docker compose up -d --build --wait && sh verify.sh
 docker compose ps
-sh verify.sh
 ```
 
 The first build installs dependencies and runs the Node tests. Allow time for DNS and the first TLS certificate. The verification script checks the HTTPS site, session settings, indexing controls, sitemap and Groq model listing. It does not send mail, use real learner content or call a paid completion endpoint. If it fails, review **docker compose logs --tail=60 gateway app** privately. A Groq 401 indicates a key problem. A 429 means a quota or rate limit was reached. Confirm DNS and firewall settings if HTTPS fails.
@@ -134,3 +134,16 @@ The command creates a fresh directory and prints the database path after SQLite 
 ## 7. Enable indexing after acceptance
 
 SEARCH_INDEX=0 discourages indexing. It does not make the site private. Use host-level access restrictions for private staging. Once ready, change SEARCH_INDEX to 1 and run **docker compose up -d --wait** followed by **sh verify.sh**. Add your domain to [Google Search Console](https://search.google.com/search-console/about), verify the supplied DNS TXT record and submit https://study.example.com/sitemap.xml. Inspect the homepage, /ielts and a sample lesson. No Google API key is necessary. Search ranking is never guaranteed.
+
+## Troubleshooting the first launch
+
+| Symptom | What to check |
+| --- | --- |
+| Missing .env or permission error | Use the extracted bandpilot directory and run chmod 600 .env as its owner. |
+| Gateway returns 502 | Check docker compose ps and the app readiness check. Keep app in both NO_PROXY and no_proxy on the gateway. Use the Compose service name app for upstream traffic. |
+| Certificate pending | Check public A and AAAA records, inbound TCP 80 and 443 and the Caddy logs. Retry sh verify.sh once the certificate is issued. |
+| No signup code | Verify the exact sending domain and sender in Resend and inspect delivery logs. Keep email verification enabled. |
+| Google callback rejected | Register https://YOUR_DOMAIN/api/google/callback exactly and set both OAuth values on the host. |
+| Database not ready | Check free space, volume ownership and /data persistence. Preserve the existing volume when troubleshooting. |
+
+Before updating an existing installation, take a verified backup and rehearse recovery. Keep the previous release, its configuration and the matching database snapshot together. Rebuild using docker compose up -d --build --wait after source changes. Reapply environment changes with docker compose up -d --wait. Recheck sh verify.sh and test sign-in, saved progress and an audio question after each change.

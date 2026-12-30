@@ -304,8 +304,17 @@ const api = async (path, body, onPart, revision, signal) => {
     if (!result) throw Error("Connection lost. Please retry.");
     return result;
   }
-  const a = await r.json();
-  if (!r.ok) throw Object.assign(Error(a.error), { status: r.status });
+  const fallback =
+    r.status === 413
+      ? "This request is too large. Try a smaller file or shorter response."
+      : r.status === 401
+        ? "Please sign in again."
+        : "The service is temporarily unavailable. Please try again.";
+  const a = await r.json().catch(() => {
+    throw Object.assign(Error(fallback), { status: r.status });
+  });
+  if (!r.ok)
+    throw Object.assign(Error(a?.error || fallback), { status: r.status });
   return a;
 };
 const read = (key, def) => {
@@ -814,7 +823,7 @@ function App({ me }) {
           Return to dashboard
         </button>
       );
-    if (type === "Recover") return <Recover api={api} code={a} />;
+    if (type === "Recover") return <Recover key={page} api={api} code={a} />;
     if (page === "Dashboard")
       return (
         <>
@@ -946,9 +955,11 @@ function App({ me }) {
     if (type === "Sign-in")
       return (
         <section className="card pad">
-          <h1>Google sign-in</h1>
+          <h1>{a === "reset" ? "Password updated" : "Google sign-in"}</h1>
           <p>
             {{
+              reset:
+                "Sign in with your new password. Your previous sessions have ended.",
               email:
                 "This email already has an account or has changed. Use your original sign-in method.",
               staff: "Staff must sign in with their password.",
@@ -3398,9 +3409,9 @@ function Exam({
           (n + 1) +
           " · " +
           words +
-          " words · " +
+          (words === 1 ? " word · " : " words · ") +
           paragraphs +
-          " paragraphs\n" +
+          (paragraphs === 1 ? " paragraph\n" : " paragraphs\n") +
           (words < need
             ? "Aim for at least " + need + " words. "
             : "Length target reached. ") +
@@ -3457,7 +3468,9 @@ function Exam({
         : "Draft saved · Band pending assessment";
     } else {
       summary =
-        Object.keys(urls).length + " recordings · Band pending assessment";
+        Object.keys(urls).length +
+        (Object.keys(urls).length === 1 ? " recording" : " recordings") +
+        " · Band pending assessment";
       review =
         "Replay your answers before leaving. Check clarity, fluency, vocabulary and grammar.\n\n" +
         Object.entries(ans)
@@ -3603,7 +3616,8 @@ function Exam({
             {d.paperSelf?.[seqKey]
               ? "Mixed self-assessment"
               : "Overall estimate"}{" "}
-            {overall(results)} · Four assessed modules required.
+            {overall(results)}
+            {overall(results) === "—" && " · Four assessed modules required."}
           </p>
         )}
         <p>
@@ -4347,7 +4361,8 @@ function Exam({
                     placeholder="Write your response…"
                   />
                   <small>
-                    {count(ans[at])} words · minimum {at ? 250 : 150}
+                    {count(ans[at])} {count(ans[at]) === 1 ? "word" : "words"} ·
+                    minimum {at ? 250 : 150}
                   </small>
                   {practice && (
                     <DraftCheck

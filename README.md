@@ -1,4 +1,6 @@
 # BandPilot
+See [Code review and deployment decision](Review.md) for the latest findings and staging evidence.
+
 See [Release status](Release-status.md) for the latest checks and the remaining public launch requirements.
 
 > For the guided production setup, start with [Deploy BandPilot](Deploy.md). See [Library verification](Library-check.md) for the updated link audit.

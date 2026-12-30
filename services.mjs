@@ -19,12 +19,19 @@ export function services({ app, db, run, one, env, stripe, info }) {
     if (!available)
       return r.status(503).json({ error: "Recovery mail is not configured." });
     const email = String(q.body.email).toLowerCase().trim();
-    if (one("SELECT email FROM users WHERE email=?", email)) {
+    if (
+      one(
+        "SELECT email FROM users WHERE email=? AND NOT EXISTS (SELECT 1 FROM google_users WHERE email=users.email)",
+        email,
+      )
+    ) {
       const code = randomBytes(32).toString("hex");
+      const digest = hash(code);
+      run("DELETE FROM resets WHERE expires<=?", Date.now());
       run(
         "INSERT OR REPLACE INTO resets VALUES(?,?,?)",
         email,
-        hash(code),
+        digest,
         Date.now() + 900000,
       );
       const url = new URL("/app", env.APP_URL);
@@ -45,10 +52,13 @@ export function services({ app, db, run, one, env, stripe, info }) {
             url.href,
         }),
       })
-        .then((r) => {
-          if (!r.ok) console.error("Password reset email was not accepted");
+        .then((response) => {
+          if (!response.ok) throw Error();
         })
-        .catch(() => console.error("Mail unavailable"));
+        .catch(() => {
+          run("DELETE FROM resets WHERE email=? AND digest=?", email, digest);
+          console.error("Password reset email unavailable");
+        });
     }
     r.json({});
   });
@@ -62,7 +72,7 @@ export function services({ app, db, run, one, env, stripe, info }) {
     )
       return r.status(400).json({ error: "Invalid link or short password." });
     const record = one(
-      "SELECT * FROM resets WHERE digest=? AND expires>?",
+      "SELECT * FROM resets WHERE digest=? AND expires>? AND NOT EXISTS (SELECT 1 FROM google_users WHERE email=resets.email)",
       hash(code),
       Date.now(),
     );
@@ -72,15 +82,32 @@ export function services({ app, db, run, one, env, stripe, info }) {
         .json({ error: "This link is invalid or has expired." });
     const salt = randomBytes(24).toString("hex"),
       key = await derive(password, salt, 64);
-    if (!run("DELETE FROM resets WHERE digest=?", record.digest).changes)
-      return r.sendStatus(409);
-    run(
-      "UPDATE users SET salt=?,hash=? WHERE email=?",
-      salt,
-      key,
-      record.email,
-    );
-    run("DELETE FROM sessions WHERE email=?", record.email);
+    db.exec("BEGIN IMMEDIATE");
+    try {
+      if (
+        !run(
+          "DELETE FROM resets WHERE digest=? AND expires>?",
+          record.digest,
+          Date.now(),
+        ).changes
+      ) {
+        db.exec("ROLLBACK");
+        return r
+          .status(409)
+          .json({ error: "This link was already used or has expired." });
+      }
+      run(
+        "UPDATE users SET salt=?,hash=? WHERE email=?",
+        salt,
+        key,
+        record.email,
+      );
+      run("DELETE FROM sessions WHERE email=?", record.email);
+      db.exec("COMMIT");
+    } catch (error) {
+      db.exec("ROLLBACK");
+      throw error;
+    }
     r.clearCookie("sid").json({});
   });
   app.use("/api", (q, r, next) =>
@@ -121,11 +148,9 @@ export function services({ app, db, run, one, env, stripe, info }) {
           Date.now() + 14 * 86400000 - 300000,
         )
       )
-        return r
-          .status(401)
-          .json({
-            error: "Sign in again and confirm your email within five minutes.",
-          });
+        return r.status(401).json({
+          error: "Sign in again and confirm your email within five minutes.",
+        });
     } else if (
       !timingSafeEqual(
         q.user.hash,

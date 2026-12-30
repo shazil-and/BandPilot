@@ -12,6 +12,7 @@ with sync_playwright() as kit:
    route.continue_()
   p.route('**/api/me',delayed)
   p.goto('http://localhost:3000/#Dashboard',wait_until='commit')
+  p.locator('.homeLinks svg.deskObject').first.wait_for()
   assert p.locator('.homeLinks svg.deskObject').count()==3
   print(reduced,'me requests',sum(u.endswith('/api/me') for u in requests),flush=True)
   for w in (1350,1052,880,767,390,320):

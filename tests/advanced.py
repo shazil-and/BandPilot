@@ -9,8 +9,8 @@ with sync_playwright() as kit:
  p.on("pageerror",lambda e:errs.append(str(e)))
  p.on('dialog',lambda d:d.accept())
  base="http://localhost:3000/"
- p.goto(base+"#Dashboard")
- p.evaluate("""()=>{let d=JSON.parse(localStorage.pilot); d.log=[5,5.5,6].map((score,i)=>({title:"Reading sample",date:"2026-04-01",min:60,stats:{track:"Academic",timed:true,skill:1,score,parts:[{correct:3,count:13},{correct:12,count:13},{correct:13,count:14}]}}));d.next=[8,8,8,8];d.done=[];localStorage.pilot=JSON.stringify(d)}""")
+ p.goto(base+"#Dashboard");p.locator(".homeLinks").wait_for()
+ p.evaluate("""()=>{let d=JSON.parse(localStorage.pilot||"{}"); d.log=[5,5.5,6].map((score,i)=>({title:"Reading sample",date:"2026-04-01",min:60,stats:{track:"Academic",timed:true,skill:1,score,parts:[{correct:3,count:13},{correct:12,count:13},{correct:13,count:14}]}}));d.next=[8,8,8,8];d.done=[];localStorage.pilot=JSON.stringify(d)}""")
  p.reload()
  def route(name):p.goto(base+'#'+name)
  def click(t):p.locator('main').get_by_text(t,exact=True).first.click()

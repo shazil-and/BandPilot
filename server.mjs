@@ -446,6 +446,7 @@ app.post(["/api/register", "/api/login"], async (q, r) => {
   } else if (
     !u ||
     !timingSafeEqual(hash, u.hash) ||
+    one("SELECT 1 FROM google_users WHERE email=?", email) ||
     !one("SELECT email FROM users WHERE email=? AND salt=?", email, salt)
   )
     return r.status(401).json({ error: "Check your email and password." });

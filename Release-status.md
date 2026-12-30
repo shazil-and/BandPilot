@@ -1,4 +1,6 @@
 # BandPilot release candidate
+See [the latest review](Review.md) for subsequent fixes and deployment checks.
+
 
 **Local release checks passed. Public launch still requires operator verification.** The preview uses a local model. Hosted services and real learner data should stay separate from the preview.
 
