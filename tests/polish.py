@@ -1,3 +1,4 @@
+from pilot_url import base_url
 from playwright.sync_api import sync_playwright
 import time,os
 with sync_playwright() as kit:
@@ -11,7 +12,7 @@ with sync_playwright() as kit:
    time.sleep(.85)
    route.continue_()
   p.route('**/api/me',delayed)
-  p.goto('http://localhost:3000/#Dashboard',wait_until='commit')
+  p.goto(base_url+'/#Dashboard',wait_until='commit')
   p.locator('.homeLinks svg.deskObject').first.wait_for()
   assert p.locator('.homeLinks svg.deskObject').count()==3
   print(reduced,'me requests',sum(u.endswith('/api/me') for u in requests),flush=True)
@@ -25,7 +26,7 @@ with sync_playwright() as kit:
   p.locator('.motion-takeoff svg').wait_for(timeout=8000)
   p.locator('.waiting').wait_for(state='detached')
   for name in ['Practice','Study plan']:
-   p.goto('http://localhost:3000/#Dashboard')
+   p.goto(base_url+'/#Dashboard')
    p.locator('.homeLinks').get_by_text(name,exact=True).click()
    p.wait_for_function('name=>document.title.startsWith(name)',arg=name)
   assert not errors,errors

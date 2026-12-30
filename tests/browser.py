@@ -1,10 +1,11 @@
+from pilot_url import base_url
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream'])
  page=b.new_page(viewport={'width':1320,'height':920})
  page.set_default_timeout(30000)
  page.on('pageerror',lambda e:print('ERROR',e,flush=True))
- page.goto('http://localhost:3000')
+ page.goto(base_url)
  page.get_by_text("Explore demo",exact=True).click()
  def click(s):page.get_by_text(s,exact=True).first.click()
  def go(s):

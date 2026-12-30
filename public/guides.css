@@ -267,3 +267,5 @@ nav {
 body{font-family:"DM Sans Variable",system-ui,sans-serif}
 h1,h2,h3,header a:first-child,.grid strong{font-family:"Plus Jakarta Sans","DM Sans Variable",sans-serif;font-weight:760;letter-spacing:-.028em;line-height:1.24}
 blockquote{font-family:"Source Serif 4",Georgia,serif;font-size:1.1em;line-height:1.7}
+
+article a { overflow-wrap: anywhere; }

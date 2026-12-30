@@ -1,5 +1,6 @@
 from pathlib import Path
 Path("../release").mkdir(exist_ok=True)
+from pilot_url import base_url
 from playwright.sync_api import sync_playwright
 with sync_playwright() as kit:
  b=kit.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream'])
@@ -8,7 +9,7 @@ with sync_playwright() as kit:
  errs=[]
  p.on("pageerror",lambda e:errs.append(str(e)))
  p.on('dialog',lambda d:d.accept())
- base="http://localhost:3000/"
+ base=base_url+'/'
  p.goto(base+"#Dashboard");p.locator(".homeLinks").wait_for()
  p.evaluate("""()=>{let d=JSON.parse(localStorage.pilot||"{}"); d.log=[5,5.5,6].map((score,i)=>({title:"Reading sample",date:"2026-04-01",min:60,stats:{track:"Academic",timed:true,skill:1,score,parts:[{correct:3,count:13},{correct:12,count:13},{correct:13,count:14}]}}));d.next=[8,8,8,8];d.done=[];localStorage.pilot=JSON.stringify(d)}""")
  p.reload()

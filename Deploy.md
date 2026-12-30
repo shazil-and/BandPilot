@@ -29,7 +29,7 @@ Keep keys on the server. Never include them in a chat, browser code, screenshots
 3. Transfer the downloaded ZIP to your server. One option from your computer is the command below, after replacing the user and IP.
 
 ```sh
-scp BandPilot-Free.zip admin@YOUR_SERVER_IP:~/
+scp BandPilot-Production.zip admin@YOUR_SERVER_IP:~/
 ```
 
 4. On the server install unzip and Python 3 if needed. Use a new directory for the first installation.
@@ -37,7 +37,7 @@ scp BandPilot-Free.zip admin@YOUR_SERVER_IP:~/
 ```sh
 mkdir -p ~/bandpilot-release
 cd ~/bandpilot-release
-unzip ~/BandPilot-Free.zip
+unzip ~/BandPilot-Production.zip
 cd bandpilot
 docker compose version
 umask 077

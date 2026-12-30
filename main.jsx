@@ -1,3 +1,4 @@
+import { useDraftFlush } from "./draft-flush.js";
 import { overall, lessonFocus, speechCheck } from "./coach.js";
 import { Revision, Focus, DraftCheck, SkillReview } from "./coach.jsx";
 import {
@@ -315,6 +316,12 @@ const api = async (path, body, onPart, revision, signal) => {
   });
   if (!r.ok)
     throw Object.assign(Error(a?.error || fallback), { status: r.status });
+  if (
+    ["me", "register", "login"].includes(path) &&
+    a.email &&
+    Number.isFinite(a.serverTime)
+  )
+    a.clockOffset = a.serverTime - Date.now();
   return a;
 };
 const read = (key, def) => {
@@ -458,6 +465,7 @@ function App({ me }) {
     ref = R(),
     timer = R(),
     revision = R(me.revision),
+    owner = R(me.email),
     dirty = R(false),
     pending = R(Promise.resolve());
   E(() => {
@@ -483,6 +491,8 @@ function App({ me }) {
     timer.current = setTimeout(() => T(""), 2800);
   };
   const save = (obj) => {
+    // Ignore delayed callbacks from a previous guest or signed-out account.
+    if (owner.current !== user.email) return;
     let a = { ...latest.current, ...versionPatch(latest.current, obj) };
     latest.current = a;
     D(a);
@@ -491,7 +501,20 @@ function App({ me }) {
       pending.current = pending.current
         .then(async () => {
           if (latest.current !== a) return;
-          const result = await api("save", a, null, revision.current);
+          const base = revision.current;
+          const send = () =>
+            api("save", a, null, base, AbortSignal.timeout(15000));
+          let result;
+          try {
+            result = await send();
+          } catch (error) {
+            if ((error.status && error.status < 500) || !navigator.onLine)
+              throw error;
+            await new Promise((resolve) => setTimeout(resolve, 600));
+            if (owner.current !== user.email) return;
+            result = await send();
+          }
+          if (owner.current !== user.email) return;
           revision.current = result.revision;
           if (latest.current === a) {
             dirty.current = false;
@@ -607,6 +630,7 @@ function App({ me }) {
       )
         return;
       await api("logout", {});
+      owner.current = null;
       dirty.current = false;
       location.replace("/");
     } catch {
@@ -2007,6 +2031,7 @@ function App({ me }) {
                               : { ...d, name: f.name, tourSeen: false },
                       },
                     );
+                    owner.current = a.email;
                     revision.current = a.revision;
                     dirty.current = false;
                     syncError(false);
@@ -2110,6 +2135,17 @@ function App({ me }) {
                   {modal === "Sign in" ? "Create account" : "Sign in"}
                 </button>
               </form>
+            )}
+            {modal !== "Profile photo" && (
+              <small className="authLinks">
+                <a href="/privacy" target="_blank" rel="noopener">
+                  Privacy
+                </a>{" "}
+                ·{" "}
+                <a href="/terms" target="_blank" rel="noopener">
+                  Study terms
+                </a>
+              </small>
             )}
           </section>
         </dialog>
@@ -3060,7 +3096,7 @@ function Exam({
     [notes, Z] = S(draft.notes || ""),
     [played, G] = S(draft.played || []),
     [deadline, J] = S(draft.deadline || 0),
-    [clock, C] = S(Date.now()),
+    [clock, C] = S(() => Date.now() + (user.clockOffset || 0)),
     [confirm, Xx] = S(false),
     [report, V] = S(null),
     [busy, B] = S(false),
@@ -3076,8 +3112,8 @@ function Exam({
     voiceJobs = R({}),
     [writingConsent, WC] = S(false);
   const continuous = i === 0 && timed;
-  const [guided, Guide] = S(false),
-    [autoRead, Auto] = S(false),
+  const [guided, Guide] = S(!!draft.guided && i === 3 && timed),
+    [autoRead, Auto] = S(!!draft.autoRead && i === 3),
     [consent, Consent] = S(false),
     [spoken, Spoken] = S({}),
     [savedGrade, SG] = S(false),
@@ -3195,7 +3231,7 @@ function Exam({
       document.removeEventListener("visibilitychange", update);
     };
   }, [practice, deadline, report, busy]);
-  const skew = R(0);
+  const skew = R(user.clockOffset || 0);
   const left = Math.max(0, Math.ceil((deadline - clock) / 1000)),
     q = questions[at],
     p = q?.part || 0,
@@ -3256,56 +3292,52 @@ function Exam({
     )
       submit();
   }, [clock, deadline]);
-  E(() => {
-    if (!deadline || report || busy) return;
-    let t = setTimeout(
-      () =>
-        save({
-          drafts: {
-            ...d.drafts,
-            [id]: {
-              edition: 2,
-              at,
-              ans,
-              flags,
-              notes,
-              played,
-              deadline,
-              activeMs: practice ? activeMs() : undefined,
-              largeText: size === 21,
-              mark,
-              playingPart,
-              playback: playback.current,
-              track: track,
-            },
-          },
-        }),
-      200,
-    );
-    return () => clearTimeout(t);
-  }, [deadline, at, ans, flags, notes, played, mark, size, report, busy]);
-  function leave() {
-    if (deadline && !report)
-      save({
-        drafts: {
-          ...d.drafts,
-          [id]: {
-            edition: 2,
-            at,
-            ans,
-            flags,
-            notes,
-            played,
-            deadline,
-            activeMs: practice ? activeMs() : undefined,
-            largeText: size === 21,
-            mark,
-            playingPart,
-            playback: playback.current,
-            track: track,
-          },
+  function persistExam() {
+    if (!deadline || report || lock.current) return;
+    save({
+      drafts: {
+        ...d.drafts,
+        [id]: {
+          edition: 2,
+          at,
+          ans,
+          flags,
+          notes,
+          played,
+          deadline,
+          activeMs: practice ? activeMs() : undefined,
+          largeText: size === 21,
+          mark,
+          playingPart,
+          playback: playback.current,
+          track,
+          guided,
+          autoRead,
         },
-      });
+      },
+    });
+  }
+  const flushExam = useDraftFlush(
+    deadline && !report && !busy ? persistExam : null,
+    [
+      deadline,
+      at,
+      ans,
+      flags,
+      notes,
+      played,
+      mark,
+      size,
+      report,
+      busy,
+      playingPart,
+      guided,
+      autoRead,
+    ],
+    200,
+  );
+  function leave() {
+    flushExam();
     go(timed || quick ? "Mock tests" : "Practice");
   }
   E(() => {
@@ -3334,30 +3366,24 @@ function Exam({
     const t = setInterval(() => {
       if (audio.current && !audio.current.paused) {
         playback.current = audio.current.currentTime;
-        save({
-          drafts: {
-            ...d.drafts,
-            [id]: {
-              edition: 2,
-              at,
-              ans,
-              flags,
-              notes,
-              played,
-              deadline,
-              activeMs: practice ? activeMs() : undefined,
-              largeText: size === 21,
-              mark,
-              playingPart,
-              playback: playback.current,
-              track: track,
-            },
-          },
-        });
+        persistExam();
       }
     }, 5000);
     return () => clearInterval(t);
-  }, [continuous, deadline, report, busy, playingPart, ans, at, flags, notes]);
+  }, [
+    continuous,
+    deadline,
+    report,
+    busy,
+    playingPart,
+    ans,
+    at,
+    flags,
+    notes,
+    played,
+    mark,
+    size,
+  ]);
   E(() => {
     let reader = document.querySelector(".reader");
     if (reader) reader.scrollTop = 0;
@@ -3374,6 +3400,7 @@ function Exam({
   }
   async function submit() {
     if (lock.current) return;
+    flushExam();
     lock.current = true;
     // Freeze the duration before assessment so provider latency is excluded.
     const duration = practice
@@ -3498,12 +3525,14 @@ function Exam({
         score = Math.round(((results[0] + 2 * results[1]) * 2) / 3) / 2;
       summary = score
         ? "Estimated band " + score.toFixed(1)
-        : "Draft saved · Band pending assessment";
+        : quick
+          ? "Writing check complete"
+          : "Response saved · Band pending assessment";
     } else {
       summary =
         Object.keys(urls).length +
         (Object.keys(urls).length === 1 ? " recording" : " recordings") +
-        " · Band pending assessment";
+        (quick ? " · Speaking check complete" : " · Band pending assessment");
       review =
         "Replay your answers before leaving. Check clarity, fluency, vocabulary and grammar.\n\n" +
         Object.entries(ans)
@@ -3880,8 +3909,15 @@ function Exam({
           </h3>
           <h1>{practice && i === 1 ? data[part].title : skills[i]}</h1>
           <p>
-            {total} {i === 2 ? "tasks" : "questions"} ·{" "}
-            {practice ? "Untimed" : limit / 60 + " minutes"}
+            {total}{" "}
+            {i === 2
+              ? total === 1
+                ? "task"
+                : "tasks"
+              : total === 1
+                ? "question"
+                : "questions"}{" "}
+            · {practice ? "Untimed" : limit / 60 + " minutes"}
           </p>
           <p>
             {
@@ -3892,8 +3928,12 @@ function Exam({
                     ? "The four parts play once, in order. Choose an option or enter one word or a number. Use the time remaining on the 30-minute clock to check your answers."
                     : "Play each section once. Each new part has its own recording. Use one word or a number for each answer. Finish the recording before changing parts.",
                 "Choose the best option or enter one word or a number. Select passage text to highlight it.",
-                "Allow 20 minutes for Task 1 and 40 minutes for Task 2. Task 2 carries double weight.",
-                "Record your answers with your microphone. For Part 2, prepare for a minute and speak for up to two minutes.",
+                quick
+                  ? "Use the ten minutes to practise Task 1. Give a clear response to the prompt. This short check does not produce a writing band."
+                  : "Allow 20 minutes for Task 1 and 40 minutes for Task 2. Task 2 carries double weight.",
+                quick
+                  ? "Record answers to two short questions. Give a reason or an example for each answer."
+                  : "Record your answers with your microphone. For Part 2, prepare for a minute and speak for up to two minutes.",
               ][i]
             }
           </p>
@@ -3949,8 +3989,9 @@ function Exam({
           )}
           {i >= 2 && !user.ai && (
             <p>
-              AI scoring is offline. You can still practise and enter a
-              self-assessment.
+              {quick
+                ? "AI feedback is offline. You can still complete this check."
+                : "AI scoring is offline. You can still practise and enter a self-assessment."}
             </p>
           )}
           {i >= 2 && user.ai && !user.guestAI && !user.email && (

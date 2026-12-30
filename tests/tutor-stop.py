@@ -1,4 +1,5 @@
 """Check cancellation and retry on a disposable browser profile with a delayed reply."""
+from pilot_url import base_url
 from playwright.sync_api import sync_playwright
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
@@ -8,7 +9,7 @@ with sync_playwright() as pw:
     p.route('**/api/me',lambda r:r.fulfill(json={'ai':True,'localAI':True,'guestAI':True,'plan':'Free'}))
     waiting=[]
     p.route('**/api/ai',lambda r:waiting.append(r))
-    p.goto('http://localhost:3000/#AI%20Tutor')
+    p.goto(base_url+'/#AI%20Tutor')
     prompt=p.get_by_label("Message tutor")
     prompt.fill("Can I use rise here?")
     with p.expect_request('**/api/ai'):

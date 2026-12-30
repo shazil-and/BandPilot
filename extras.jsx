@@ -60,10 +60,79 @@ export function Recover({ api, code }) {
     </section>
   );
 }
+function SessionControls({ api }) {
+  const [others, count] = useState(null),
+    [pending, busy] = useState(false),
+    [message, set] = useState("");
+  async function check(revoke = false) {
+    if (pending) return;
+    busy(true);
+    set("");
+    try {
+      const result = await api(
+        "sessions",
+        revoke ? { action: "revokeOthers" } : undefined,
+      );
+      count(result.others);
+      if (revoke) set("Other sessions ended. You’re still signed in here.");
+    } catch (error) {
+      count(null);
+      set(error.message);
+    } finally {
+      busy(false);
+    }
+  }
+  return (
+    <details
+      onToggle={(e) => {
+        if (e.currentTarget.open) check();
+      }}
+    >
+      <summary>Signed-in sessions</summary>
+      <p role="status">
+        {pending
+          ? "Checking sessions…"
+          : message ||
+            (others === null
+              ? ""
+              : others === 0
+                ? "Only this session is active."
+                : others === 1
+                  ? "One other session is active."
+                  : others + " other sessions are active.")}
+      </p>
+      {others > 0 && (
+        <button
+          disabled={pending}
+          className="secondary"
+          onClick={() => {
+            if (
+              confirm(
+                "Sign out every other session? Unsynced work on those devices may be lost.",
+              )
+            )
+              check(true);
+          }}
+        >
+          Sign out other sessions
+        </button>
+      )}
+      {!pending && others === null && (
+        <button className="link" onClick={() => check()}>
+          Retry
+        </button>
+      )}
+    </details>
+  );
+}
 export function Privacy({ api, d, user, pending, notify }) {
   return (
     <section className="card pad bottom">
       <h2>Data and privacy</h2>
+      <p>
+        <a href="/privacy">Privacy</a> · <a href="/terms">Study terms</a>
+      </p>
+      {user.email && <SessionControls api={api} />}
       <div className="wrap">
         <button
           className="secondary"
@@ -117,6 +186,9 @@ export function Privacy({ api, d, user, pending, notify }) {
                   "remove",
                   user.googleUser ? { confirmEmail: password } : { password },
                 );
+                try {
+                  localStorage.removeItem("bandpilot.recent.v1." + user.email);
+                } catch {}
                 location.replace("/");
               } catch (e) {
                 notify(e.message);

@@ -28,7 +28,7 @@ Google and certificate issuers apply their own hostname and verification rules. 
 On your own computer, replace the key path and server address in both commands. The Ubuntu VM user is typically ubuntu.
 
 ```bash
-scp -i /path/to/private-key BandPilot-Free.zip ubuntu@YOUR_SERVER_IP:~/
+scp -i /path/to/private-key BandPilot-Production.zip ubuntu@YOUR_SERVER_IP:~/
 ssh -i /path/to/private-key ubuntu@YOUR_SERVER_IP
 ```
 
@@ -41,7 +41,7 @@ docker compose version
 docker info >/dev/null
 mkdir -p ~/bandpilot-release
 cd ~/bandpilot-release
-unzip ~/BandPilot-Free.zip
+unzip ~/BandPilot-Production.zip
 cd bandpilot
 bash free-host.sh setup
 ```

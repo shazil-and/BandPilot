@@ -1,4 +1,5 @@
-"""Course progression and guided activities. Start BandPilot on port 3000 first."""
+"""Course progression and guided activities. Start a disposable BandPilot server first."""
+from pilot_url import base_url
 from playwright.sync_api import sync_playwright
 with sync_playwright() as kit:
     b=kit.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream'])
@@ -6,7 +7,7 @@ with sync_playwright() as kit:
     p.set_default_timeout(30000)
     errs=[]
     p.on('pageerror',lambda exc:errs.append(str(exc)))
-    base='http://localhost:3000/'
+    base=base_url+'/'
     p.goto(base)
     p.get_by_text("Explore demo",exact=True).click()
     def click(t): p.get_by_text(t,exact=True).first.click()

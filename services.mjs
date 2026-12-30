@@ -118,6 +118,25 @@ export function services({ app, db, run, one, env, stripe, info }) {
       ? next()
       : r.status(401).json({ error: "Please sign in." }),
   );
+  app.get("/api/sessions", (q, r) => {
+    const others = one(
+      "SELECT count(*) n FROM sessions WHERE email=? AND token<>? AND expires>?",
+      q.user.email,
+      q.cookies.sid,
+      Date.now(),
+    ).n;
+    r.json({ others });
+  });
+  app.post("/api/sessions", (q, r) => {
+    if (q.body.action !== "revokeOthers")
+      return r.status(400).json({ error: "Choose a session action." });
+    const result = run(
+      "DELETE FROM sessions WHERE email=? AND token<>?",
+      q.user.email,
+      q.cookies.sid,
+    );
+    r.json({ others: 0, revoked: result.changes });
+  });
   app.post("/api/portal", async (q, r) => {
     const item = one(
       "SELECT customer FROM billing WHERE email=?",
@@ -161,6 +180,7 @@ export function services({ app, db, run, one, env, stripe, info }) {
     db.exec("BEGIN");
     try {
       for (let table of [
+        "staff_codes",
         "support",
         "google_users",
         "admins",
@@ -177,6 +197,15 @@ export function services({ app, db, run, one, env, stripe, info }) {
         "ranking",
       ])
         run("DELETE FROM " + table + " WHERE email=?", email);
+      run(
+        "UPDATE admin_events SET email='Deleted account' WHERE email=?",
+        email,
+      );
+      run(
+        "UPDATE admin_events SET actor='Deleted account' WHERE actor=?",
+        email,
+      );
+      run("UPDATE reviews SET reviewer=NULL WHERE reviewer=?", email);
       db.exec("COMMIT");
     } catch (e) {
       db.exec("ROLLBACK");

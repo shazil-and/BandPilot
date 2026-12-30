@@ -1,3 +1,4 @@
+from pilot_url import base_url
 from playwright.sync_api import sync_playwright
 with sync_playwright() as kit:
  b=kit.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
@@ -5,7 +6,7 @@ with sync_playwright() as kit:
  errors=[]
  p.on("pageerror",lambda e:errors.append(str(e)))
  p.set_default_timeout(12000)
- p.goto('http://localhost:3000/#Mock%20tests')
+ p.goto(base_url+'/#Mock%20tests')
  def click(s):p.locator("main").get_by_text(s,exact=True).first.click()
  p.locator('header .bell').click()
  assert 'Mock' in p.url
@@ -72,13 +73,13 @@ with sync_playwright() as kit:
  click('Save rating')
  p.get_by_text('Mixed self-assessment 4.0',exact=False).wait_for()
  assert p.evaluate("JSON.parse(localStorage.pilot).paperScores['full:General Training:20'].length")==4
- p.goto("http://localhost:3000/#Mock%20tests")
+ p.goto(base_url+'/#Mock%20tests')
  click("Academic")
  assert pick.input_value()=='1'
  click('Reading');click('Start reading')
  p.wait_for_selector('.credit')
  assert 'Maya' in p.locator('main').inner_text()
- p.goto("http://localhost:3000/#Exam%20resources")
+ p.goto(base_url+'/#Exam%20resources')
  p.wait_for_selector('a.credit')
  assert p.locator("main a").count()==8
  p.set_viewport_size(dict(width=320,height=568))
@@ -86,7 +87,7 @@ with sync_playwright() as kit:
  p.screenshot(path='/tmp/bpdrop.png')
  assert p.evaluate("document.documentElement.scrollWidth")<=320
  p.set_viewport_size(dict(width=1030,height=740))
- p.goto('http://localhost:3000/#Mock%20tests')
+ p.goto(base_url+'/#Mock%20tests')
  for paper,shape in [('2','polyline'),('3','rect')]:
   p.get_by_label('Mock paper').select_option(paper)
   click('Writing')
@@ -94,6 +95,6 @@ with sync_playwright() as kit:
   p.wait_for_selector('.examChart svg '+shape)
   p.locator('.examChart summary').click()
   assert p.locator('.examChart tbody tr').count()>=4
-  p.goto('http://localhost:3000/#Mock%20tests')
+  p.goto(base_url+'/#Mock%20tests')
  assert not errors,errors
  print('Header, paper 20 full flow, ratings, track separation, academic attribution, resources and mobile width passed')

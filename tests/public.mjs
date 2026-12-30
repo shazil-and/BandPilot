@@ -34,12 +34,16 @@ try {
   const titles = new Set(),
     desc = new Set(),
     linked = new Set();
-  assert.equal(paths.length, 107);
+  assert.equal(paths.length, 109);
+  assert.ok(paths.includes("/privacy") && paths.includes("/terms"));
   for (const path of paths) {
     const r = await get(path);
     assert.equal(r.status, 200, path);
     assert.ok(!r.headers.get("X-Robots-Tag"));
     const text = await r.text();
+    assert.ok(
+      text.includes('href="/privacy"') && text.includes('href="/terms"'),
+    );
     const title = text.match(/<title>(.*?)<\/title>/)[1];
     const summary = text.match(/name="description" content="([^"]+)"/)[1];
     assert.ok(!titles.has(title), title);

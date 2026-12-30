@@ -1,3 +1,4 @@
+from pilot_url import base_url
 from playwright.sync_api import sync_playwright
 with sync_playwright() as kit:
  b=kit.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream'])
@@ -5,7 +6,7 @@ with sync_playwright() as kit:
  a.set_default_timeout(30000)
  errors=[]
  a.on('pageerror',lambda e:errors.append(str(e)))
- a.goto('http://localhost:3000')
+ a.goto(base_url)
  a.get_by_text("Explore demo",exact=True).click()
  def click(t):a.get_by_text(t,exact=True).first.click()
  click('Vocabulary')
@@ -37,13 +38,13 @@ with sync_playwright() as kit:
  a.screenshot(path='/tmp/bp-grammar.png')
  a.set_viewport_size(dict(width=320,height=568))
  for loc in ['#Grammar','#Vocabulary','#Lesson/2/4']:
-  a.goto('http://localhost:3000/'+loc)
+  a.goto(base_url+'/'+loc)
   a.wait_for_timeout(450)
   assert a.evaluate("document.documentElement.scrollWidth")<=320,loc
  a.locator('.worked textarea').fill('Lower fares help workers find jobs.')
  click('Compare with example')
  assert 'widening' in a.locator('.worked .note').inner_text()
- a.goto('http://localhost:3000/#Practice')
+ a.goto(base_url+'/#Practice')
  a.get_by_label('Practice topic').select_option(label='Housing')
  a.get_by_label('Essay draft').fill('Rents have risen.')
  click('Save draft')

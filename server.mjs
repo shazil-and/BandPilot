@@ -97,6 +97,13 @@ if (
     .some((x) => x.name === "revision")
 )
   db.exec("ALTER TABLE users ADD COLUMN revision TEXT");
+if (
+  !db
+    .prepare("PRAGMA table_info(users)")
+    .all()
+    .some((x) => x.name === "previous_revision")
+)
+  db.exec("ALTER TABLE users ADD COLUMN previous_revision TEXT");
 db.exec(
   "UPDATE users SET revision=lower(hex(randomblob(24))) WHERE revision IS NULL",
 );
@@ -263,6 +270,7 @@ app.use("/api", (q, r, next) => {
       "/reset",
       "/recover",
       "/remove",
+      "/sessions",
       "/login",
       "/admin",
       "/editor",
@@ -291,7 +299,14 @@ app.use("/api", (q, r, next) => {
   next();
 });
 app.use(
-  ["/api/login", "/api/admin", "/api/recover", "/api/reset", "/api/remove"],
+  [
+    "/api/login",
+    "/api/admin",
+    "/api/recover",
+    "/api/reset",
+    "/api/remove",
+    "/api/sessions",
+  ],
   express.json({ limit: "8kb" }),
 );
 app.use("/api/support", express.json({ limit: "24kb" }));
@@ -464,7 +479,7 @@ const info = (u) => ({
   state: u ? JSON.parse(u.state) : null,
 });
 app.get("/api/me", async (q, r) =>
-  r.json({ ...info(q.user), ai: await isReady(env) }),
+  r.json({ ...info(q.user), ai: await isReady(env), serverTime: Date.now() }),
 );
 app.post(["/api/register", "/api/login"], async (q, r) => {
   let { email, password, state } = q.body;
@@ -525,7 +540,10 @@ app.post(["/api/register", "/api/login"], async (q, r) => {
   if (one("SELECT email FROM blocked WHERE email=?", email))
     return r.status(403).json({ error: "This account is suspended." });
   issueSession(q, r, email);
-  r.json(info(one("SELECT * FROM users WHERE email=?", email)));
+  r.json({
+    ...info(one("SELECT * FROM users WHERE email=?", email)),
+    serverTime: Date.now(),
+  });
 });
 function issueSession(q, r, email) {
   run(
@@ -610,17 +628,29 @@ app.post("/api/save", (q, r) => {
   if (!token)
     return r.status(428).json({ error: "Reload your profile before saving." });
   const revision = random();
+  const expected = token.replace(/^"([a-f0-9]{48})"$/, "$1");
+  const state = JSON.stringify(q.body);
   const result = run(
-    "UPDATE users SET state=?,revision=? WHERE email=? AND revision=?",
-    JSON.stringify(q.body),
+    "UPDATE users SET state=?,previous_revision=revision,revision=? WHERE email=? AND revision=?",
+    state,
     revision,
     q.user.email,
-    token.replace(/^"([a-f0-9]{48})"$/, "$1"),
+    expected,
   );
-  if (!result.changes)
+  if (!result.changes) {
+    // A response can be lost after SQLite commits. Acknowledge only an exact
+    // replay of the last accepted write for this account and base revision.
+    const replay = one(
+      "SELECT revision FROM users WHERE email=? AND previous_revision=? AND state=?",
+      q.user.email,
+      expected,
+      state,
+    );
+    if (replay) return r.json({ revision: replay.revision });
     return r.status(412).json({
       error: "Your account or progress changed in another tab or device.",
     });
+  }
   r.json({ revision });
 });
 if (

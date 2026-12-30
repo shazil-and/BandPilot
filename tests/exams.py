@@ -1,3 +1,4 @@
+from pilot_url import base_url
 from playwright.sync_api import sync_playwright
 import json
 with sync_playwright() as p:
@@ -9,7 +10,7 @@ with sync_playwright() as p:
  def click(s):page.locator('main').get_by_text(s,exact=True).first.click()
  def go(s):
   page.evaluate('s=>location.hash=encodeURIComponent(s)',s);page.wait_for_timeout(240)
- page.goto('http://localhost:3000/#Mock%20tests')
+ page.goto(base_url+'/#Mock%20tests')
  page.wait_for_selector('main')
  page.get_by_label("Mock paper").select_option("0")
  click('Start full mock')

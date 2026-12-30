@@ -1,15 +1,16 @@
 """Check representative public layouts and sample accessibility with a local build."""
+from pilot_url import base_url
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 import os
 with sync_playwright() as kit:
  b=kit.chromium.launch(executable_path="/usr/bin/chromium",args=["--no-sandbox"])
  page=b.new_page()
- base='http://localhost:3000'
+ base=base_url
  page.goto(base+'/ielts')
  page.locator('.grid a').first.click()
  lesson=page.locator('.grid a').first.get_attribute('href')
- for path in ['/ielts','/ielts/reading','/ielts/library',lesson,'/ielts/study-plan','/ielts/vocabulary','/ielts/grammar','/ielts/mock-tests']:
+ for path in ['/privacy','/terms','/ielts','/ielts/reading','/ielts/library',lesson,'/ielts/study-plan','/ielts/vocabulary','/ielts/grammar','/ielts/mock-tests']:
   page.goto(base+path)
   for w in [320,768,1280]:
    page.set_viewport_size(dict(width=w,height=800))

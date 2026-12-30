@@ -166,6 +166,45 @@ export function catalog() {
       ]),
     null,
   );
+  const email = process.env.CONTACT_EMAIL || "";
+  const contact = /^[a-z\d._+-]+@[a-z\d.-]+\.[a-z]{2,}$/i.test(email)
+    ? '<a href="mailto:' + esc(email) + '">' + esc(email) + "</a>"
+    : '<a href="/app#Contact">Contact the team</a>';
+  const ai =
+    process.env.LOCAL_AI === "1"
+      ? "the local model on this server"
+      : process.env.GROQ_API_KEY
+        ? "Groq"
+        : process.env.OPENAI_API_KEY
+          ? "OpenAI"
+          : null;
+  add(
+    "/privacy",
+    "Privacy and your study data",
+    "Learn what BandPilot saves, which information is shared for feedback, and how to export or delete your study records.",
+    `<article><h2>Where your work is saved</h2>
+    <p>Guest progress and recent searches stay in this browser. Clearing site data removes them. On a shared device, clear site data after exporting your work. Creating an account can copy guest progress into your new account.</p>
+    <p>When you sign in, BandPilot stores your email, profile, goals, drafts, notes, results, review schedule and saved tutor conversations on the server. The sign-in cookie lasts up to 14 days. Security logs and request limits help operate the service.</p>
+    ${process.env.GOOGLE_CLIENT_ID ? "<p>Google sign-in uses a temporary cookie and your verified email, account identifier and name to find or create your account.</p>" : ""}
+    ${process.env.RESEND_API_KEY ? "<p>Resend processes your email address and message content to deliver account verification and password recovery emails.</p>" : ""}</article>
+    <article><h2>Speaking and AI feedback</h2>
+    <p>Allow microphone access only when you want to record. In-browser audio clips are temporary. Leaving the activity discards them. Transcripts and written feedback may remain in saved results.</p>
+    ${ai ? `<p>This installation uses ${ai}. Tutor requests include your question, recent messages, lesson context and study goals or results. If you enable assessment, task prompts and the work you submit, including selected audio, are sent for processing. Avoid including personal details. Provider retention policies can differ from BandPilot’s.</p>` : "<p>Automated assessment is currently disabled on this installation.</p>"}
+    <p>Support requests and work submitted for human review are available to staff. If you join the leaderboard, other signed-in learners can see your chosen nickname and points.</p></article>
+    <article><h2>Your controls</h2>
+    <p>Open <a href="/app#Settings">Settings</a> to export progress, end other sessions or delete your account. Deletion removes active study records. Existing backups may retain copies until they expire. Third-party services and downloaded files are managed separately.</p>
+    <p>For a data request or a question about retention, use the support channel. ${contact}.</p></article>`,
+    null,
+  );
+  add(
+    "/terms",
+    "Study terms",
+    "Read how to use the learning materials, interpret practice scores and manage your BandPilot account.",
+    `<article><h2>Practice scores</h2><p>BandPilot provides independent IELTS preparation. A practice estimate cannot certify a result, guarantee a score or replace an official exam. Compare AI feedback with the worked examples and ask a qualified teacher when advice conflicts.</p></article>
+    <article><h2>Accounts and materials</h2><p>Use your own account, protect your credentials and submit only work and recordings you have permission to share. Do not interfere with the service or access another person’s records.</p><p>External books, recordings and linked resources are governed by their original publishers’ terms. Check the source before reusing or distributing material.</p></article>
+    <article><h2>Access and support</h2><p>Features depend on available services and provider quotas. Export important work regularly. See <a href="/privacy">Privacy and your study data</a> for account controls. ${contact}.</p></article>`,
+    null,
+  );
   return pages;
 }
 export function publicPages(app, origin, production, dev = false) {
@@ -225,7 +264,9 @@ export function publicPages(app, origin, production, dev = false) {
             ? [hub, parent, path]
             : path === "/"
               ? [path]
-              : [hub, path];
+              : parent === null
+                ? ["/", path]
+                : [hub, path];
     const schema = {
       "@context": "https://schema.org",
       "@graph": [
@@ -261,7 +302,7 @@ export function publicPages(app, origin, production, dev = false) {
       .map((p) => '<a href="' + p + '">' + esc(pages.get(p).title) + "</a> / ")
       .join(
         "",
-      )}${featured ? "IELTS preparation" : esc(title)}</nav>${intro}${body}</main><footer>BandPilot is an independent study platform. Practice results are estimates. <a href="/ielts">All courses</a></footer></body></html>`;
+      )}${featured ? "IELTS preparation" : esc(title)}</nav>${intro}${body}</main><footer>BandPilot is an independent study platform. Practice results are estimates. <a href="/ielts">All courses</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Study terms</a></footer></body></html>`;
     app.get(path, (q, r) => {
       cache(r);
       if (path === "/") r.set("Cache-Control", "no-cache");

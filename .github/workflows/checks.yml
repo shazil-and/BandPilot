@@ -48,6 +48,6 @@ jobs:
           pid=$!
           trap 'kill "$pid" || true' EXIT
           curl -fsS --retry 10 --retry-connrefused "$BANDPILOT_TEST_URL/readyz"
-          for suite in check-learner free-ui recovery-ui header studio tour contact routes reflow; do
+          for suite in check-learner resilience free-ui recovery-ui header studio tour contact routes reflow; do
             python "tests/$suite.py"
           done

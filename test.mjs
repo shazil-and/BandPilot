@@ -114,6 +114,11 @@ test("Accounts and editorial workflow", async (t) => {
   await req("save", { name: "Stale" }, 428);
   const saved = await req("save", { name: "Jo" }, 200, learner.revision);
   assert.notEqual(saved.revision, learner.revision);
+  assert.deepEqual(
+    await req("save", { name: "Jo" }, 200, learner.revision),
+    saved,
+  );
+  await req("save", { name: "Jo" }, 412, "b".repeat(48));
   await req("save", { name: "Stale" }, 412, learner.revision);
   await req("save", { placement: { points: [6, 2] } }, 400, saved.revision);
   await req("logout", {});

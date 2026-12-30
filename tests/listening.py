@@ -1,4 +1,5 @@
 """Audio regression checks with a running BandPilot server and Chromium."""
+from pilot_url import base_url
 from playwright.sync_api import sync_playwright
 with sync_playwright() as kit:
     b = kit.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
@@ -7,7 +8,7 @@ with sync_playwright() as kit:
     failures, scripts = [], []
     p.on('pageerror',lambda e: failures.append(str(e)))
     p.on('request',lambda r: scripts.append(r.url) if r.resource_type=='script' else None)
-    base='http://localhost:3000/'
+    base=base_url+'/'
     p.goto(base)
     p.get_by_text("Explore demo",exact=True).click()
     p.evaluate("""()=>{const d=JSON.parse(localStorage.getItem('pilot'));d.done=[];d.next=[0,0,0,0];localStorage.setItem('pilot',JSON.stringify(d))}""")

@@ -1,3 +1,4 @@
+import { useDraftFlush } from "./draft-flush.js";
 import { scheduleRule } from "./coach.js";
 import { guides } from "./syntax.js";
 import { HistoryPanel } from "./advanced.jsx";
@@ -780,6 +781,11 @@ export function Workshop({ d, save, Recorder }) {
   function commit() {
     if (dirty) save({ workshopDrafts: { ...d.workshopDrafts, [key]: draft } });
   }
+  const flushDraft = useDraftFlush(
+    dirty ? commit : null,
+    [draft, dirty, key],
+    1500,
+  );
   function change(i, voice) {
     if (i === index && voice === oral) return;
     if (
@@ -789,7 +795,7 @@ export function Workshop({ d, save, Recorder }) {
       )
     )
       return;
-    commit();
+    flushDraft();
     I(i);
     S(voice);
     U("");
@@ -872,7 +878,11 @@ export function Workshop({ d, save, Recorder }) {
             <small>
               {count} {count === 1 ? "word" : "words"}
             </small>
-            <button className="secondary" disabled={!dirty} onClick={commit}>
+            <button
+              className="secondary"
+              disabled={!dirty}
+              onClick={flushDraft}
+            >
               {!dirty && draft ? "Draft saved" : "Save draft"}
             </button>
           </div>

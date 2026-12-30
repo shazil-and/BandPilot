@@ -1,10 +1,11 @@
 """Check profile upgrades, the beginner path, stage milestones and calendar export."""
+from pilot_url import base_url
 from playwright.sync_api import sync_playwright
 import json
 with sync_playwright() as kit:
     b=kit.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
     p=b.new_page(viewport={'width':1340,'height':920})
-    base='http://localhost:3000/'
+    base=base_url+'/'
     p.set_default_timeout(30000)
     errs=[]
     p.on("pageerror",lambda e:errs.append(str(e)))
