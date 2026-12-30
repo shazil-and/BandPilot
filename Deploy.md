@@ -104,7 +104,32 @@ Add the line below to the Docker administrator's crontab. Replace the path with 
 
 Local snapshots share the database disk. Schedule encrypted off-site copies with your storage provider and test restoring a snapshot into an isolated volume. See [Deployment](Deployment.md) for restore instructions. Protect all copies as private student records. Never run **docker compose down -v** on the live project because that deletes volumes. Keep a tested backup and previous release before upgrades.
 
-Monitor /healthz over HTTPS and alert on downtime, failed backups, disk space, failed mail and AI quotas. Verify your privacy, retention, data deletion, legal and student consent obligations. Arrange independent security, accessibility and IELTS teaching reviews. Keep a single app instance while using SQLite.
+Monitor /healthz and /readyz over HTTPS and alert on downtime, failed backups, disk space, failed mail and AI quotas. Verify your privacy, retention, data deletion, legal and student consent obligations. Arrange independent security, accessibility and IELTS teaching reviews. Keep a single app instance while using SQLite.
+
+### Optional encrypted export on Linux
+
+The nightly job can also create an encrypted archive outside the application. Use GnuPG on the host and keep the private key on a separate recovery machine. Test with disposable data first. A lost private key makes the archives unrecoverable.
+
+1. Export the recovery key's public certificate on the recovery machine. Import only the public certificate on the server under the same account that runs cron. Verify its full fingerprint independently. The script uses that exact fingerprint as the trusted recipient.
+2. Create a dedicated directory outside the source tree. Set the two environment variables in the scheduler as well as during the manual check. The scheduler needs access to the same GnuPG public keyring and Docker socket. These variables belong to the host job.
+
+```bash
+install -d -m 700 "$HOME/bandpilot-archives"
+export BACKUP_DIRECTORY="$HOME/bandpilot-archives"
+export BACKUP_RECIPIENT="REPLACE_WITH_FULL_VERIFIED_FINGERPRINT"
+sh nightly.sh
+```
+
+3. Copy completed files ending in .sqlite.gpg to private off-site storage with independent retention and access controls. Alert on job failures, missing objects, storage usage and overdue restore drills. Local encrypted exports are retained until the operator removes them. The 14-copy rotation applies only to snapshots on the Docker volume.
+4. Restore a trusted copy on an isolated Linux recovery machine with the private key, GnuPG, Bash and Node 24. Confirm the archive's origin using your protected storage records. Recipient encryption alone does not establish who uploaded a file.
+
+```bash
+install -d -m 700 "$HOME/bandpilot-recovery"
+export BACKUP_DIRECTORY="$HOME/bandpilot-recovery"
+bash archive.sh restore /absolute/path/to/copy.sqlite.gpg
+```
+
+The command creates a fresh directory and prints the database path after SQLite integrity and foreign key checks. It clears sessions, password reset links and email verification codes from the recovered copy. Verify data and admin access in isolation. Reconcile recent account removals, suspensions and password changes before any cutover. Keep the production database separate throughout the rehearsal.
 
 ## 7. Enable indexing after acceptance
 

@@ -12,6 +12,8 @@
 - The platform status card shows API requests, server errors and average response time since restart. These counters include streaming requests. They reset on restart and hold no message contents or user identifiers.
 - Docker checks /readyz for the built app, audio directory, core database columns and at least 64 MiB of free database storage. /healthz remains available for liveness. Neither endpoint checks third-party accounts.
 
+- The optional [encrypted backup export](Deploy.md#optional-encrypted-export-on-linux) keeps the decryption key off the server. Recovery creates a separate database with sessions and outstanding reset and verification codes cleared.
+
 ## Evidence from this workspace
 
 | Area | Result |
@@ -25,6 +27,7 @@
 | Audio | Decoded all 80 mock recordings and checked 800 replay windows for signal and duration. |
 | Search | 107 public pages checked for metadata, internal links, structured data and index controls. |
 | Reliability | Isolated SQLite restore, concurrent saves, restart, session and rate-limit checks passed. A local sample of 120 requests with eight workers had a median of 10 ms and a 95th percentile of 58 ms. This excludes external AI. |
+| Encrypted recovery | Successfully exported a snapshot from an isolated Docker Compose service and recovered it to a separate database. Tests also covered truncated archives, failed source reads and clearing credentials from restored copies. |
 | Container | The release image started read-only with all Linux capabilities dropped. /app, /api/me, /healthz and /readyz returned 200. |
 
 The GitHub Actions workflow is included for future pushes. The checks above were run locally in groups. The hosted workflow and the entire legacy release shell script have not been run end to end.

@@ -15,6 +15,7 @@ npm run check
 node tests/public.mjs
 node tests/production.mjs
 node tests/recovery.mjs
+bash tests/archive.sh
 node tests/load.mjs
 npm audit --omit=dev
 python tests/audio_check.py
