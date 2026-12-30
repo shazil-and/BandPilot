@@ -1,19 +1,30 @@
 # BandPilot
-See [Production checks](Production-check.md) for the current release decision and evidence.
 
-For a pilot before buying a domain, start with [Free hosting](Free-hosting.md).
+**An independent IELTS study platform for Academic and General Training.** Learners set an exam goal, follow a daily plan, practice individual skills and review timed tests in one place.
 
-See [Code review and deployment decision](Review.md) for earlier findings and staging evidence.
+![BandPilot demo dashboard with lesson progress, daily tasks and study activity](docs/dashboard.png)
 
-See [Release status](Release-status.md) for earlier checks and the remaining public launch requirements.
+[Study plan](docs/plan.png) · [Mock exam](docs/mocks.png) · [Project brief](docs/BandPilot.pdf) · [Release checks](Production-check.md) · [Deployment](Deploy.md)
 
-> For the guided production setup, start with [Deploy BandPilot](Deploy.md). See [Library verification](Library-check.md) for the updated link audit.
- 
-> See [Launch.md](Launch.md) for current production settings, staff authentication, Groq and search indexing. Earlier release notes are historical.
+## What the project demonstrates
 
-This independent IELTS practice site runs on React, Express and Node 24 with SQLite. It includes original practice material. The scores have not been calibrated against official IELTS results.
+- **Personalized learning.** A short placement check, daily time budget and exam goal guide a path through 96 lessons across four skills.
+- **Timed practice.** Twenty full mock papers combine audio, reading passages, writing tasks and speaking prompts. Learners can revisit audio linked to an answer.
+- **Reliable progress.** React flushes pending edits on navigation. Express and SQLite use revision checks to recognize a retried save and protect changes from another tab.
+- **Account controls.** Learners can end other sessions. Staff tools use server-side role checks and support multi-factor authentication.
+- **Optional AI.** Tutor and feedback features can use a local model or a hosted provider. The core practice bank runs without provider keys.
 
-For HTTPS hosting, the Docker image, backups and release checks, see [Deployment](Deployment.md). Production starts new visitors with a clean guest profile. The development preview offers sample progress through Explore demo.
+Band estimates are for practice. The project is a locally tested pilot and is independent of the official IELTS providers.
+
+## Code tour
+
+| Area | Start here |
+| --- | --- |
+| Learner UI and study sessions | [main.jsx](main.jsx), [study.jsx](study.jsx) |
+| Mock paper assembly | [series.js](series.js), [question bank](bank/series) |
+| Data integrity | [draft-flush.js](draft-flush.js), [server.mjs](server.mjs), [resilience tests](tests/resilience.py) |
+| Feedback and account services | [ai.mjs](ai.mjs), [services.mjs](services.mjs) |
+| Continuous integration | [GitHub Actions](.github/workflows/checks.yml), [release suite](tests/release.sh) |
 
 ## Quick start
 
