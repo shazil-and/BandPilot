@@ -1,3 +1,15 @@
+// A restored Contact page can belong to an earlier signed-in session.
+window.addEventListener("pageshow", event => {
+  if (event.persisted) window.location.reload();
+});
+window.addEventListener("pagehide", event => {
+  if (event.persisted && document.querySelector("#supportForm")) {
+    document.querySelector("#supportList").replaceChildren();
+    document.querySelector("#supportForm").reset();
+    document.querySelector(".contactBox").hidden = true;
+  }
+});
+
 (async () => {
   const signin = document.querySelector("[data-login]"),
     form = document.querySelector("#supportForm"),
@@ -15,11 +27,11 @@
   const status = document.querySelector("#supportStatus"),
     list = document.querySelector("#supportList"),
     intro = document.querySelector("[data-contact-intro]");
-  if (me.admin) {
+  if (me.admin === true) {
     intro.textContent =
-      "Read and reply to learner messages in your admin inbox.";
-    link.textContent = "Admin panel";
-    link.href = "/app#Editor";
+      "Owner only · Read and reply to learner messages in your private inbox.";
+    link.textContent = "Open support inbox";
+    link.href = "/app#Contact";
     return;
   }
   link.hidden = true;

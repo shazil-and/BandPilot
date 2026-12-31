@@ -164,7 +164,32 @@
 }
 @media (max-height: 530px) {
   .app.tutorPage .coach .coachOptions {
+    display: flex;
+    padding: 4px 10px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .app.tutorPage .coach .coachLabel .coachMark,
+  .app.tutorPage .coach .coachLabel small {
     display: none;
+  }
+  .app.tutorPage .coach .coachLabel h1 {
+    font-size: 16px;
+  }
+  .app.tutorPage .coach .coachInputs {
+    min-width: 0;
+    width: auto;
+    flex: 1;
+    max-width: 400px;
+    order: 0;
+  }
+  .app.tutorPage .coach .coachInputs select {
+    margin: 0;
+    padding: 3px;
+    min-height: 32px;
+  }
+  @media (max-width: 500px) {
+    .app.tutorPage .coach .coachLabel { display: none; }
   }
   .app.tutorPage main#content {
     padding-block: 3px;

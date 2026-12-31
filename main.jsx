@@ -979,7 +979,7 @@ function App({ me }) {
         </>
       );
     if (page === "About") return <About go={go} />;
-    if (page === "Contact") return <Inbox {...{ user, api }} open={O} />;
+    if (page === "Contact") return <Inbox {...{ user, api }} open={O} staff={user.admin} />;
     if (page === "Profile")
       return <StudentProfile {...{ d, user, go, streak }} open={O} />;
     if (type === "Sign-in")
