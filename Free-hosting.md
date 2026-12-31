@@ -28,7 +28,7 @@ Google and certificate issuers apply their own hostname and verification rules. 
 On your own computer, replace the key path and server address in both commands. The Ubuntu VM user is typically ubuntu.
 
 ```bash
-scp -i /path/to/private-key BandPilot-Production.zip ubuntu@YOUR_SERVER_IP:~/
+scp -i /path/to/private-key BandPilot-Launch.zip ubuntu@YOUR_SERVER_IP:~/
 ssh -i /path/to/private-key ubuntu@YOUR_SERVER_IP
 ```
 
@@ -41,12 +41,12 @@ docker compose version
 docker info >/dev/null
 mkdir -p ~/bandpilot-release
 cd ~/bandpilot-release
-unzip ~/BandPilot-Production.zip
+unzip ~/BandPilot-Launch.zip
 cd bandpilot
 bash free-host.sh setup
 ```
 
-Enter the hostname, Google client ID and secret and your learner Gmail address. Press Enter at the optional Groq prompt for a deployment without an AI account. Secret input stays hidden. The wizard creates a private .env and refuses to overwrite it. If settings need correcting, edit .env with nano and rerun **bash free-host.sh check**. Avoid printing the file or resolved Compose configuration to shared logs. The manual template is free-host.env.example.
+For optional administrator setup and invitation locking see [Launch checklist](Launch-checklist.md). Enter the hostname, Google client ID and secret and your learner Gmail address. Press Enter at the optional Groq prompt for a deployment without an AI account. Secret input stays hidden. The wizard creates a private .env and refuses to overwrite it. If settings need correcting, edit .env with nano and rerun **bash free-host.sh check**. Avoid printing the file or resolved Compose configuration to shared logs. The manual template is free-host.env.example.
 
 ## 4. Launch and verify
 
@@ -67,7 +67,7 @@ The command validates the resolved configuration, builds the app, runs the Node 
 
 Keep the same server, Compose project, Google OAuth client and students volume. Make a verified backup first. Point DNS to the server and add the new Google redirect URI before changing DOMAIN. Verify the new sender domain in [Resend](https://resend.com/domains). The [resend.dev test sender](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain) cannot deliver verification mail to arbitrary learners.
 
-Change HOSTED_AUTH to email, clear PILOT_EMAILS and add RESEND_API_KEY and MAIL_FROM. Keep Google credentials. Review the staff and signup settings, then run **bash free-host.sh up**. Changing the hostname requires a new browser session. Google users retain their server records with the same Google identity. Guest progress in browser storage stays on the old origin. Existing Google accounts should continue using Google. Test email signup and recovery before opening enrollment. Keep SEARCH_INDEX=0 until ready.
+Only if you want password sign-in as well, change HOSTED_AUTH to email, clear PILOT_EMAILS and add RESEND_API_KEY and MAIL_FROM. Keep Google credentials. Review the staff and signup settings, then run **bash free-host.sh up**. Changing the hostname requires a new browser session. Google users retain their server records with the same Google identity. Guest progress in browser storage stays on the old origin. Existing Google accounts should continue using Google. Test email signup and recovery before opening enrollment. Keep SEARCH_INDEX=0 until ready.
 
 ## Evidence and remaining checks
 

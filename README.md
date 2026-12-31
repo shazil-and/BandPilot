@@ -1,5 +1,7 @@
 # BandPilot
 
+[Set up Google sign-in, Groq and the admin panel](Launch-checklist.md)
+
 **An independent IELTS study platform for Academic and General Training.** Learners set an exam goal, follow a daily plan, practice individual skills and review timed tests in one place.
 
 ![BandPilot demo dashboard with lesson progress, daily tasks and study activity](docs/dashboard.png)
