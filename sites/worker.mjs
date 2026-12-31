@@ -3,6 +3,7 @@ function validState(s) {
     s &&
     typeof s === "object" &&
     !Array.isArray(s) &&
+    !["role","admin","password","confirmPassword","hash","salt"].some(k => Object.hasOwn(s,k)) &&
     [
       "history",
       "savedResources",
@@ -175,6 +176,7 @@ async function api(req, env, path) {
       ai,
       provider: ai ? "Groq" : "Offline",
       admin,
+      role: !email ? "guest" : admin ? "admin" : "learner",
       support: true,
       reviews: false,
       pay: false,

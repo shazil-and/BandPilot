@@ -75,7 +75,9 @@ try {
   assert.equal((await clip.arrayBuffer()).byteLength, 128);
   const a = await post({
     email: "learner@example.org",
-    password: "test-for-prod-check",
+    name: "Sam",
+    password: "Pebble-Sunset-74-River",
+    confirmPassword: "Pebble-Sunset-74-River",
     state: { name: "Sam" },
   });
   assert.equal(a.status, 200);

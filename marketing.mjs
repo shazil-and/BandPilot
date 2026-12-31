@@ -35,7 +35,7 @@ export const publicNav = (path, login) =>
     )
     .join(
       "",
-    )}</nav><div><a data-login href="${login}">Sign in</a><a class="siteBtn" data-start href="/app">Get started</a></div></header>`;
+    )}</nav><div><a data-login href="${login}">Sign in</a><a class="siteBtn" data-start href="/app#Register">Create account</a></div></header>`;
 export const landing = `<section class="launchHero"><div><span class="overline">Academic &amp; General Training</span>
 <h1>Your path to<br>IELTS <span>Band 8</span></h1>
 <p>Build a study plan around your exam date. Learn one skill at a time, then put it to the test.</p>

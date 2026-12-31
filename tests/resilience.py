@@ -43,7 +43,7 @@ try:
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         page.set_viewport_size({"width":320,"height":760})
         assert page.request.get(base+"/api/sessions").status==401
-        credentials={"email":"tester@example.org","password":"test-workflow"}
+        credentials={"email":"tester@example.org",'password':'Pebble-Sunset-74-River','confirmPassword':'Pebble-Sunset-74-River','name':'Learner'}
         assert page.request.post(base+"/api/register",data={**credentials,"state":{"tourSeen":True}}).ok
         other = browser.new_context()
         assert other.request.post(base+"/api/login",data=credentials).ok

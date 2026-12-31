@@ -43,3 +43,11 @@ EDGE_PATH=/path/to/msedge python tests/cross.py edge
 ```
 
 The automated Google test uses a simulated identity provider. Repeat sign-in on your actual domain and check Safari on a real iPhone, iPad and Mac before launch.
+
+### Offer both email and Google signup
+
+For the standalone Node deployment set `HOSTED_AUTH=email`, `APP_URL` to the HTTPS origin, `RESEND_API_KEY` and `MAIL_FROM` for email verification, plus `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. Register the exact redirect URI `APP_URL/api/google/callback` in Google Cloud, substituting your origin. Keep secrets in the hosting environment. Restart the server after configuration.
+
+The public registration endpoint expects `name`, `email`, `password` and `confirmPassword`. Use at least 15 characters with four different words or three character categories. Reset uses the same password policy. Only the salted scrypt result is stored for password verification. Existing accounts keep their original scrypt settings until reset.
+
+Roles are assigned on the server. Anonymous visitors are guests. Google users and normal email registrations are learners. The configured administrator requires a separate invitation and production MFA. The hosted Sites edition uses the platform's sign-in and owner identity. Use the Google option on the ChatGPT sign-in screen there.

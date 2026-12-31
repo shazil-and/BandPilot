@@ -78,7 +78,12 @@ try {
   assert.ok(
     me.googleOnly && me.google && !me.ai && !me.mail && !me.pay && !me.guestAI,
   );
-  const user = { email: learner, password: "test-password" };
+  const user = {
+    email: learner,
+    name: "Learner",
+    password: "Pebble-Sunset-74-River",
+    confirmPassword: "Pebble-Sunset-74-River",
+  };
   await api("register", user, 403);
   await api("login", user, 403);
   await api("recover", user, 503);

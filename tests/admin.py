@@ -4,6 +4,7 @@ from subprocess import Popen, PIPE
 from playwright.sync_api import sync_playwright
 url='http://127.0.0.1:3962'
 invite=secrets.token_hex(24)
+password='Test!74-'+secrets.token_hex(12)
 server=Popen(['node','server.mjs'],env={**os.environ,'PORT':'3962','DB_FILE':':memory:','ADMIN_EMAIL':'staff@example.org','ADMIN_INVITE':invite,'LOCAL_AI':'0','APP_URL':'','OPENAI_API_KEY':''},stdout=PIPE)
 try:
  assert server.stdout.readline()
@@ -11,11 +12,11 @@ try:
   b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
   page=b.new_page()
   user=b.new_page()
-  creds={'email':'learner@example.org','password':secrets.token_hex(12)}
+  creds={'email':'learner@example.org','password':password,'confirmPassword':password,'name':'Test User'}
   assert user.request.post(url+'/api/register',data=creds).ok
   user.goto(url+'/#Editor')
   user.get_by_text('Administrator access required').wait_for()
-  assert page.request.post(url+'/api/register',data={'email':'staff@example.org','password':secrets.token_hex(12),'invite':invite}).ok
+  assert page.request.post(url+'/api/register',data={'email':'staff@example.org','password':password,'confirmPassword':password,'name':'Test User','invite':invite}).ok
   page.goto(url+'/#Editor')
   page.on('dialog',lambda d:d.accept())
   page.get_by_role('button',name='Suspend',exact=True).click()
@@ -36,7 +37,7 @@ try:
   assert user.request.get(review).json()[0]['rating']==6.5
   for n in range(12):
    fixture=b.new_context()
-   assert fixture.request.post(url+'/api/register',data={'email':f'student{n:02d}@example.org','password':secrets.token_hex(12)}).ok
+   assert fixture.request.post(url+'/api/register',data={'email':f'student{n:02d}@example.org','password':password,'confirmPassword':password,'name':'Test User'}).ok
    fixture.close()
   page.reload()
   page.locator('.staffHub').get_by_text('1 / 2',exact=True).wait_for()

@@ -12,7 +12,7 @@ try:
   page.set_default_timeout(30000)
   page.goto('http://localhost:3928')
   page.get_by_text("Explore demo",exact=True).click()
-  page.evaluate("""async()=>{let r=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'sample@example.com',password:'fixture-pwd',state:{tourSeen:true,name:'Sample',track:'Academic'}})});if(!r.ok)throw Error()}""")
+  page.evaluate("""async()=>{let r=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'sample@example.com',name:'Sample',password:'Pebble-Sunset-74-River',confirmPassword:'Pebble-Sunset-74-River',state:{tourSeen:true,name:'Sample',track:'Academic'}})});if(!r.ok)throw Error()}""")
   page.reload()
   def click(s):page.locator('main').get_by_text(s,exact=True).first.click()
   def go(s):page.evaluate('s=>location.hash=encodeURIComponent(s)',s);page.wait_for_timeout(300)

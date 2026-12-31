@@ -11,7 +11,7 @@ try:
   p.set_default_timeout(30000)
   errors=[]
   p.on('pageerror',lambda e:errors.append(str(e)))
-  creds={'email':'personal@example.com','password':'student-pilot-57'}
+  creds={'email':'personal@example.com','password':'Pebble-Sunset-74-River','confirmPassword':'Pebble-Sunset-74-River','name':'Mira'}
   assert p.request.post(base+'api/register',data={**creds,'state':{'name':'Mira'}}).ok
   p.goto(base)
   def click(t):p.locator('main').get_by_text(t,exact=True).first.click()

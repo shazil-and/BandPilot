@@ -7,8 +7,9 @@ import { aiRoutes, isReady, localEnabled } from "./ai.mjs";
 import express from "express";
 import cookieParser from "cookie-parser";
 import { DatabaseSync } from "node:sqlite";
-import { randomBytes, scrypt, timingSafeEqual } from "node:crypto";
-import { promisify } from "node:util";
+import { randomBytes, timingSafeEqual } from "node:crypto";
+import { newSalt, passwordHash } from "./password-hash.mjs";
+import { passwordError } from "./password-policy.mjs";
 import Stripe from "stripe";
 import compression from "compression";
 import { existsSync, statfsSync } from "node:fs";
@@ -330,6 +331,9 @@ function validState(s) {
     s &&
     typeof s === "object" &&
     !Array.isArray(s) &&
+    !["role", "admin", "password", "confirmPassword", "hash", "salt"].some(
+      (k) => Object.hasOwn(s, k),
+    ) &&
     [
       "history",
       "savedResources",
@@ -446,38 +450,44 @@ if (googleOnly) {
       run("DELETE FROM sessions WHERE email=?", email);
   }
 }
-const info = (u) => ({
-  google,
-  googleOnly,
-  googleUser: !!u && !!one("SELECT 1 FROM google_users WHERE email=?", u.email),
-  contactEmail: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(env.CONTACT_EMAIL || "")
-    ? env.CONTACT_EMAIL
-    : null,
-  production,
-  email: u?.email,
-  plan: u?.plan || "Free",
-  admin:
-    !!u &&
-    u.email === env.ADMIN_EMAIL &&
-    !!one("SELECT email FROM admins WHERE email=?", u.email),
-  verifyEmail: env.VERIFY_EMAIL === "1",
-  staffMfa: !!env.ADMIN_TOTP_SECRET,
-  provider: localEnabled(env)
-    ? "Local AI"
-    : env.GROQ_API_KEY
-      ? "Groq"
-      : env.OPENAI_API_KEY
-        ? "OpenAI"
-        : "Offline",
-  ai: localEnabled(env) || !!(env.GROQ_API_KEY || env.OPENAI_API_KEY),
-  guestAI: localEnabled(env) && env.ALLOW_GUEST_AI === "1",
-  localAI: localEnabled(env),
-  reviews: !!env.ADMIN_EMAIL,
-  mail: !!(env.RESEND_API_KEY && env.MAIL_FROM && env.APP_URL),
-  pay: !!(stripe && env.STRIPE_WEBHOOK_SECRET && env.APP_URL),
-  revision: u?.revision,
-  state: u ? JSON.parse(u.state) : null,
-});
+const isOwner = (u) =>
+  !!u &&
+  u.email === env.ADMIN_EMAIL &&
+  !!one("SELECT email FROM admins WHERE email=?", u.email);
+const info = (u) => {
+  const admin = isOwner(u);
+  return {
+    google,
+    googleOnly,
+    googleUser:
+      !!u && !!one("SELECT 1 FROM google_users WHERE email=?", u.email),
+    contactEmail: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(env.CONTACT_EMAIL || "")
+      ? env.CONTACT_EMAIL
+      : null,
+    production,
+    email: u?.email,
+    plan: u?.plan || "Free",
+    admin,
+    role: !u ? "guest" : admin ? "admin" : "learner",
+    verifyEmail: env.VERIFY_EMAIL === "1",
+    staffMfa: !!env.ADMIN_TOTP_SECRET,
+    provider: localEnabled(env)
+      ? "Local AI"
+      : env.GROQ_API_KEY
+        ? "Groq"
+        : env.OPENAI_API_KEY
+          ? "OpenAI"
+          : "Offline",
+    ai: localEnabled(env) || !!(env.GROQ_API_KEY || env.OPENAI_API_KEY),
+    guestAI: localEnabled(env) && env.ALLOW_GUEST_AI === "1",
+    localAI: localEnabled(env),
+    reviews: !!env.ADMIN_EMAIL,
+    mail: !!(env.RESEND_API_KEY && env.MAIL_FROM && env.APP_URL),
+    pay: !!(stripe && env.STRIPE_WEBHOOK_SECRET && env.APP_URL),
+    revision: u?.revision,
+    state: u ? JSON.parse(u.state) : null,
+  };
+};
 app.get("/api/me", async (q, r) =>
   r.json({ ...info(q.user), ai: await isReady(env), serverTime: Date.now() }),
 );
@@ -485,7 +495,7 @@ app.post(["/api/register", "/api/login"], async (q, r) => {
   let { email, password, state } = q.body;
   if (state !== undefined && !validState(state))
     return r.status(400).json({ error: "Invalid learner profile." });
-  email = String(email).trim().toLowerCase();
+  email = typeof email === "string" ? email.trim().toLowerCase() : "";
   if (googleOnly && (!env.ADMIN_EMAIL || email !== env.ADMIN_EMAIL))
     return r
       .status(403)
@@ -493,16 +503,32 @@ app.post(["/api/register", "/api/login"], async (q, r) => {
   if (
     !/^\S+@\S+\.\S+$/.test(email) ||
     typeof password !== "string" ||
-    password.length < 8 ||
+    (q.path === "/api/login" && password.length < 8) ||
     password.length > 512 ||
     email.length > 254
   )
     return r
       .status(400)
-      .json({ error: "Enter your email and at least 8 password characters." });
+      .json({ error: "Enter a valid email address and password." });
+  if (q.path === "/api/register") {
+    const name = typeof q.body.name === "string" ? q.body.name.trim() : "";
+    if (!name || name.length > 35 || /[\p{Cc}]/u.test(name))
+      return r
+        .status(400)
+        .json({ error: "Enter your name (up to 35 characters)." });
+    if (!/^[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)+$/.test(email))
+      return r.status(400).json({ error: "Enter a valid email address." });
+    if ("role" in q.body || "admin" in q.body)
+      return r
+        .status(400)
+        .json({ error: "Account roles are assigned by the server." });
+    const problem = passwordError(password, q.body.confirmPassword);
+    if (problem) return r.status(400).json({ error: problem });
+    state = { ...state, name };
+  }
   const u = one("SELECT * FROM users WHERE email=?", email),
-    salt = u?.salt || random(),
-    hash = await promisify(scrypt)(password, salt, 64);
+    salt = u?.salt || newSalt(),
+    hash = await passwordHash(password, salt);
   if (q.path === "/api/register") {
     if (
       u ||
@@ -527,6 +553,8 @@ app.post(["/api/register", "/api/login"], async (q, r) => {
     if (email === env.ADMIN_EMAIL) run("INSERT INTO admins VALUES(?)", email);
   } else if (
     !u ||
+    !u.hash ||
+    u.hash.length !== hash.length ||
     !timingSafeEqual(hash, u.hash) ||
     one("SELECT 1 FROM google_users WHERE email=?", email) ||
     !one("SELECT email FROM users WHERE email=? AND salt=?", email, salt)

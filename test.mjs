@@ -87,7 +87,9 @@ test("Accounts and editorial workflow", async (t) => {
   );
   let acct = {
     email: "test@example.com",
-    password: "testOnly!11",
+    name: "Learner",
+    password: "Pebble-Sunset-74-River",
+    confirmPassword: "Pebble-Sunset-74-River",
     state: { name: "Learner" },
   };
   await req("admin", undefined, 401);
@@ -97,6 +99,7 @@ test("Accounts and editorial workflow", async (t) => {
     409,
   );
   const learner = await req("register", acct);
+  assert.equal(learner.role, "learner");
   await req("admin", undefined, 403);
   await req("admin", { email: acct.email, action: "Restore" }, 403);
   const malicious = await fetch("http://localhost:3941/api/save", {
@@ -129,11 +132,12 @@ test("Accounts and editorial workflow", async (t) => {
   assert.equal(opened.deadline - opened.now, 3600000);
   assert.equal((await req("attempt", attempt)).deadline, opened.deadline);
   await req("attempt", { ...attempt, submit: true });
-  await req("register", {
+  const registeredAdmin = await req("register", {
     ...acct,
     email: "admin@example.com",
     invite: "local-only",
   });
+  assert.equal(registeredAdmin.role, "admin");
   const adminCookie = cookie;
   await t.test("Staff account filters, privacy and validation", async () => {
     const report = await req("admin?search=test%40&filter=Active");
@@ -369,7 +373,12 @@ test("Student controls, review privacy and role enforcement", async (t) => {
       cookie = response.headers.get("set-cookie").split(";")[0];
     if (status === 200) return response.json();
   }
-  const student = { email: "learning@example.com", password: "testing-sample" };
+  const student = {
+    email: "learning@example.com",
+    name: "Learner",
+    password: "Pebble-Sunset-74-River",
+    confirmPassword: "Pebble-Sunset-74-River",
+  };
   const allLessons = paths.flatMap((row, i) => row.map((j) => i + "-" + j));
   await request("register", {
     ...student,
@@ -383,7 +392,9 @@ test("Student controls, review privacy and role enforcement", async (t) => {
   await request("reviews", { question: "Sample essay" });
   await request("register", {
     email: "staff@example.org",
-    password: "example-password",
+    name: "Learner",
+    password: "Pebble-Sunset-74-River",
+    confirmPassword: "Pebble-Sunset-74-River",
     invite: "test-invite",
   });
   assert.equal((await request("metrics")).pending, 1);

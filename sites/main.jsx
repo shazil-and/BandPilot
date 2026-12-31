@@ -428,7 +428,7 @@ function restoreProfile(saved) {
   return profile;
 }
 function App({ me }) {
-  const [staffEntry, setStaffEntry] = S(false);
+
   const [syncProblem, syncError] = S(false);
   const [user, U] = S(me),
     [d, D] = S(() =>
@@ -437,7 +437,7 @@ function App({ me }) {
       ),
     ),
     [page, P] = S(
-      location.hash === "#Login" ? "Dashboard" : location.hash.slice(1)
+      ["#Login","#Register"].includes(location.hash) ? "Dashboard" : location.hash.slice(1)
         ? currentRoute()
         : me.email && (d.placement || d.placementLater || d.log.length)
           ? "Dashboard"
@@ -449,7 +449,10 @@ function App({ me }) {
     [tour, step] = S(-1),
     [menu, M] = S(false),
     [fold, F] = S(false),
-    [modal, O] = S(location.hash === "#Login" && !me.email ? "Sign in" : ""),
+    [modal, O] = S(() => {
+      if (me.email) return !me.state && me.role==="learner" && (page==="Dashboard" || page==="Placement test") ? "Finish your profile" : "";
+      return location.hash==="#Register" ? "Create account" : location.hash==="#Login" ? "Sign in" : "";
+    }),
     [toast, T] = S(""),
     [lib, L] = S([]),
     [offset, W] = S(0),
@@ -533,10 +536,10 @@ function App({ me }) {
     });
   };
   E(() => {
-    if (page === "Dashboard" && user.email && !user.admin && !d.tourSeen)
+    if (page === "Dashboard" && user.email && !user.admin && !d.tourSeen && modal !== "Finish your profile")
       step(0);
     else step(-1);
-  }, [page, user.email, d.tourSeen]);
+  }, [page, user.email, d.tourSeen, modal === "Finish your profile"]);
   function stopTour() {
     step(-1);
     save({ tourSeen: true });
@@ -592,7 +595,7 @@ function App({ me }) {
   }, [menu]);
   E(() => {
     H("");
-    setStaffEntry(false);
+
     if (modal) ref.current?.showModal();
   }, [modal]);
   E(() => {
@@ -1991,145 +1994,26 @@ function App({ me }) {
                   notify(photo ? "Photo updated" : "Photo removed");
                 }}
               />
-            ) : user.googleOnly && !staffEntry ? (
-              <>
-                <><a className="primary" target="_top" href="/signin-with-chatgpt?return_to=/app">Continue with ChatGPT</a><p>Sign in to sync your study plan. Guest work stays in this browser. If you use Google with ChatGPT, choose Continue with Google on the next screen.</p></>
+            ) : modal === "Finish your profile" ? (
+              <form onSubmit={e => {
+                e.preventDefault();
+                const name = e.currentTarget.elements.namedItem("name").value.trim();
+                if (!name) return H("Enter your name.");
+                save({name});
+                O("");
+              }}>
+                <label>Name<input name="name" required autoComplete="name" maxLength={35} /></label>
+                <label>Email<input type="email" value={user.email} readOnly /></label>
+                <p>Your email comes from your signed-in account.</p>
                 {err && <p role="alert">{err}</p>}
-                {user.staffMfa && (
-                  <button
-                    className="link"
-                    onClick={() => {
-                      H("");
-                      setStaffEntry(true);
-                    }}
-                  >
-                    Staff access
-                  </button>
-                )}
-              </>
-            ) : (
-              <form
-                onSubmit={async (e) => {
-                  e.preventDefault();
-                  Y(true);
-                  let f = Object.fromEntries(new FormData(e.target));
-                  try {
-                    let a = await api(
-                      modal === "Sign in" ? "login" : "register",
-                      {
-                        ...f,
-                        state:
-                          modal === "Sign in"
-                            ? undefined
-                            : d.sample
-                              ? { ...fresh, name: f.name || "Learner" }
-                              : { ...d, name: f.name, tourSeen: false },
-                      },
-                    );
-                    owner.current = a.email;
-                    revision.current = a.revision;
-                    dirty.current = false;
-                    syncError(false);
-                    U(a);
-                    api("library")
-                      .then(L)
-                      .catch(() => {});
-                    latest.current = restoreProfile(a.state);
-                    D(latest.current);
-                    go(a.admin ? "Editor" : "Dashboard");
-                  } catch (e) {
-                    H(e.message);
-                  } finally {
-                    Y(false);
-                  }
-                }}
-              >
-                {user.google && !user.googleOnly && (
-                  <><a className="primary" target="_top" href="/signin-with-chatgpt?return_to=/app">Continue with ChatGPT</a><p>Sign in to sync your study plan. Guest work stays in this browser. If you use Google with ChatGPT, choose Continue with Google on the next screen.</p></>
-                )}
-                {modal !== "Sign in" && (
-                  <label>
-                    Name
-                    <input required name="name" maxLength="35" />
-                  </label>
-                )}
-                <label>
-                  Email
-                  <input
-                    required
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                  />
-                </label>
-                <label>
-                  Password
-                  <input
-                    type="password"
-                    name="password"
-                    minLength="8"
-                    required
-                  />
-                </label>
-                {modal !== "Sign in" && (
-                  <details>
-                    <summary>Staff invitation</summary>
-                    <input
-                      name="invite"
-                      type="password"
-                      autoComplete="off"
-                      aria-label="Invitation code"
-                    />
-                  </details>
-                )}
-                {user.verifyEmail && (
-                  <label>
-                    Email code · leave blank to request
-                    <input
-                      autoComplete="one-time-code"
-                      inputMode="numeric"
-                      maxLength={6}
-                      name="emailCode"
-                    />
-                  </label>
-                )}
-                {user.staffMfa && (
-                  <details>
-                    <summary>Staff authenticator</summary>
-                    <input
-                      aria-label="Authenticator code"
-                      maxLength={6}
-                      name="otp"
-                      inputMode="numeric"
-                    />
-                  </details>
-                )}
-                {modal === "Sign in" && user.mail && (
-                  <button
-                    type="button"
-                    className="link"
-                    onClick={() => go("Recover")}
-                  >
-                    Forgot password?
-                  </button>
-                )}
-                <p role="status">{err}</p>
-                <button className="primary" disabled={busy}>
-                  {modal}
-                </button>
-                <button
-                  type="button"
-                  className="link bottom"
-                  disabled={busy}
-                  onClick={() => {
-                    H("");
-                    O(modal === "Sign in" ? "Create account" : "Sign in");
-                    if (user.googleOnly) setStaffEntry(false);
-                  }}
-                >
-                  {modal === "Sign in" ? "Create account" : "Sign in"}
-                </button>
+                <button className="primary">Save and continue</button>
               </form>
+            ) : (
+              <>
+                <p>Use your ChatGPT account to sync your learning. To use Google, choose <strong>Continue with Google</strong> on the next screen.</p>
+                <a className="primary" target="_top" href="/signin-with-chatgpt?return_to=/app">Continue with ChatGPT</a>
+                <p>Guest progress stays on this device.</p>
+              </>
             )}
             {modal !== "Profile photo" && (
               <small className="authLinks">

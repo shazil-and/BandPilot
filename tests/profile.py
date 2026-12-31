@@ -8,7 +8,7 @@ try:
     assert server.stdout.readline()
     with sync_playwright() as p:
         b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
-        credentials={'email':'test@example.com','password':'test-profile-789'}
+        credentials={'email':'test@example.com','password':'Pebble-Sunset-74-River','confirmPassword':'Pebble-Sunset-74-River','name':'Test Student'}
         page=b.new_page()
         page.set_default_timeout(30000)
         assert page.request.post(url+'/api/register',data={**credentials,'state':{'name':'Test Student'}}).ok

@@ -1,3 +1,4 @@
+import PasswordFields from "./PasswordFields.jsx";
 import {Playback,stopSpeech} from "./Playback.jsx"
 import { useDraftFlush } from "./draft-flush.js";
 import { overall, lessonFocus, speechCheck } from "./coach.js";
@@ -436,7 +437,7 @@ function App({ me }) {
       ),
     ),
     [page, P] = S(
-      location.hash === "#Login" ? "Dashboard" : location.hash.slice(1)
+      ["#Login","#Register"].includes(location.hash) ? "Dashboard" : location.hash.slice(1)
         ? currentRoute()
         : me.email
           ? "Dashboard"
@@ -448,7 +449,7 @@ function App({ me }) {
     [tour, step] = S(-1),
     [menu, M] = S(false),
     [fold, F] = S(false),
-    [modal, O] = S(location.hash === "#Login" && !me.email ? "Sign in" : ""),
+    [modal, O] = S(me.email ? "" : location.hash === "#Register" ? "Create account" : location.hash === "#Login" ? "Sign in" : ""),
     [toast, T] = S(""),
     [lib, L] = S([]),
     [offset, W] = S(0),
@@ -2049,7 +2050,7 @@ function App({ me }) {
                 {modal !== "Sign in" && (
                   <label>
                     Name
-                    <input required name="name" maxLength="35" />
+                    <input required name="name" autoComplete="name" maxLength="35" pattern=".*\S.*" />
                   </label>
                 )}
                 <label>
@@ -2057,20 +2058,17 @@ function App({ me }) {
                   <input
                     required
                     name="email"
+                    maxLength={254}
                     type="email"
                     autoComplete="email"
                   />
                 </label>
-                <label>
-                  Password
-                  <input
-                    type="password"
-                    name="password"
-                    minLength="8"
-                    required
-                  />
-                </label>
-                {modal !== "Sign in" && (
+                {modal === "Sign in" ? (
+                  <label>Password
+                    <input type="password" autoComplete="current-password" name="password" minLength={8} maxLength={512} required />
+                  </label>
+                ) : <PasswordFields />}
+                {modal !== "Sign in" && user.reviews && (
                   <details>
                     <summary>Staff invitation</summary>
                     <input

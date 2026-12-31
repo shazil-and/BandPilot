@@ -8,7 +8,7 @@ with sync_playwright() as p:
   a.on("pageerror",lambda e:errors.append(str(e)))
   a.set_default_timeout(30000)
   base=os.environ["BANDPILOT_TEST_URL"]
-  assert a.request.post(base+'/api/register',data={'email':uuid.uuid4().hex+'@example.org','password':'testaccount','state':{'placementLater':True}}).ok
+  assert a.request.post(base+'/api/register',data={'email':uuid.uuid4().hex+'@example.org','password':'Pebble-Sunset-74-River','confirmPassword':'Pebble-Sunset-74-River','name':'Learner','state':{'placementLater':True}}).ok
   a.goto(base+'/#Dashboard')
   a.wait_for_selector('.walkthrough')
   def click(name):a.locator('.walkButtons').get_by_text(name,exact=True).click()

@@ -52,20 +52,41 @@ try {
   ]);
   db = new DatabaseSync(DB_FILE);
   const email = "demo@example.org",
-    account = { email, password: "old-password" };
+    account = {
+      email,
+      name: "Learner",
+      password: "Pebble-Sunset-74-River",
+      confirmPassword: "Pebble-Sunset-74-River",
+    };
   await request("register", account, 403);
   const emailCode = (await lastMail(1)).match(/\b\d{6}\b/)[0];
   await request("register", { ...account, emailCode: "000000" }, 403);
   const first = await request("register", { ...account, emailCode });
+  const stored = db
+    .prepare("SELECT salt,hash,state FROM users WHERE email=?")
+    .get(email);
+  assert.ok(stored.salt.startsWith("s2:") && stored.hash.length === 64);
+  assert.ok(!stored.state.includes(account.password));
+  assert.equal(first.data.role, "learner");
   const second = await request("login", account);
   assert.ok(first.cookie && second.cookie);
   await request("recover", { email });
   const link = new URL((await lastMail(2)).split("\n").at(-1));
   assert.equal(link.origin + link.pathname, APP_URL + "/app");
   const code = link.hash.split("/")[1],
-    password = "new-password";
-  await request("reset", { code, password });
-  await request("reset", { code, password }, 400);
+    password = "Ferry-Canyon-68-White";
+  await request("reset", { code, password, confirmPassword: "mismatch" }, 400);
+  await request(
+    "reset",
+    {
+      code,
+      password: "password123456789!",
+      confirmPassword: "password123456789!",
+    },
+    400,
+  );
+  await request("reset", { code, password, confirmPassword: password });
+  await request("reset", { code, password, confirmPassword: password }, 400);
   for (const account of [first, second])
     assert.equal(
       (await request("me", undefined, 200, account.cookie)).data.email,
@@ -78,7 +99,11 @@ try {
   db.prepare("INSERT INTO google_users VALUES('fixture',?)").run(email);
   await request("recover", { email });
   await request("recover", { email: "unknown@example.org" });
-  await request("reset", { code: outstanding, password }, 400);
+  await request(
+    "reset",
+    { code: outstanding, password, confirmPassword: password },
+    400,
+  );
   await request("login", { email, password }, 401);
   assert.equal(mails.length, 3);
   console.log(

@@ -10,7 +10,7 @@ with sync_playwright() as kit:
  email=uuid.uuid4().hex+'@example.org'
  learner.goto(base+'/#Contact')
  learner.locator('.supportPage').get_by_text('Create account').click()
- for k,v in dict(name='Alexandertesting Anne Verylongname',email=email,password='not-a-real-password').items():learner.locator('dialog input[name='+k+']').fill(v)
+ for k,v in dict(name='Alexandertesting Anne Verylongname',email=email,password='Pebble-Sunset-74-River',confirmPassword='Pebble-Sunset-74-River').items():learner.locator('dialog input[name='+k+']').fill(v)
  learner.locator('dialog form .primary').click()
  learner.locator('.walkButtons').get_by_text('Skip').click()
  learner.wait_for_function("()=>document.title.startsWith('Placement test')")
@@ -22,7 +22,7 @@ with sync_playwright() as kit:
  id=learner.request.get(base+'/api/support').json()[0]['id']
  assert learner.request.post(base+'/api/support',data={'id':id,'reply':'test'}).status==403
  assert staff.request.get(base+'/api/support').status==401
- auth=dict(email='staff@example.org',password='testaccount',invite='testing-local-only')
+ auth=dict(email='staff@example.org',name='Staff',password='Pebble-Sunset-74-River',confirmPassword='Pebble-Sunset-74-River',invite='testing-local-only')
  if not staff.request.post(base+'/api/register',data=auth).ok:assert staff.request.post(base+'/api/login',data=auth).ok
  staff.goto(base+'/#Dashboard')
  staff.locator('.morePages').click()

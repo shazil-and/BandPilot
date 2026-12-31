@@ -1,3 +1,4 @@
+import PasswordFields from "./PasswordFields.jsx";
 import React, { useEffect, useState } from "react";
 import { ArrowRight, Download, Star } from "lucide-react";
 import { skills } from "./content";
@@ -34,17 +35,7 @@ export function Recover({ api, code }) {
           }}
         >
           {code ? (
-            <label>
-              New password
-              <input
-                name="password"
-                type="password"
-                autoComplete="new-password"
-                minLength="8"
-                maxLength="512"
-                required
-              />
-            </label>
+            <PasswordFields reset />
           ) : (
             <label>
               Email

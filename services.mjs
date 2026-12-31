@@ -2,10 +2,11 @@ import { paths } from "./curriculum.js";
 const lessonIds = new Set(
   paths.flatMap((row, i) => row.map((j) => i + "-" + j)),
 );
-import { randomBytes, createHash, scrypt, timingSafeEqual } from "node:crypto";
-import { promisify } from "node:util";
+import { randomBytes, createHash, timingSafeEqual } from "node:crypto";
+import { newSalt, passwordHash } from "./password-hash.mjs";
+import { passwordError } from "./password-policy.mjs";
 const hash = (code) => createHash("sha256").update(code).digest("hex");
-const derive = promisify(scrypt);
+
 export function services({ app, db, run, one, env, stripe, info }) {
   db.exec(`
  CREATE TABLE IF NOT EXISTS resets(email TEXT PRIMARY KEY,digest TEXT,expires INTEGER);
@@ -64,13 +65,10 @@ export function services({ app, db, run, one, env, stripe, info }) {
   });
   app.post("/api/reset", async (q, r) => {
     const { code, password } = q.body;
-    if (
-      typeof code !== "string" ||
-      typeof password !== "string" ||
-      password.length < 8 ||
-      password.length > 512
-    )
-      return r.status(400).json({ error: "Invalid link or short password." });
+    if (typeof code !== "string")
+      return r.status(400).json({ error: "Invalid reset link." });
+    const problem = passwordError(password, q.body.confirmPassword);
+    if (problem) return r.status(400).json({ error: problem });
     const record = one(
       "SELECT * FROM resets WHERE digest=? AND expires>? AND NOT EXISTS (SELECT 1 FROM google_users WHERE email=resets.email)",
       hash(code),
@@ -80,8 +78,8 @@ export function services({ app, db, run, one, env, stripe, info }) {
       return r
         .status(400)
         .json({ error: "This link is invalid or has expired." });
-    const salt = randomBytes(24).toString("hex"),
-      key = await derive(password, salt, 64);
+    const salt = newSalt(),
+      key = await passwordHash(password, salt);
     db.exec("BEGIN IMMEDIATE");
     try {
       if (
@@ -173,7 +171,7 @@ export function services({ app, db, run, one, env, stripe, info }) {
     } else if (
       !timingSafeEqual(
         q.user.hash,
-        await derive(String(q.body.password), salt, 64),
+        await passwordHash(String(q.body.password), salt),
       )
     )
       return r.status(401).json({ error: "Check your password." });
