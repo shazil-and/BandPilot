@@ -11,7 +11,7 @@ WORKDIR /app
 RUN mkdir /data && chown node:node /data
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/dist ./dist
-COPY --from=build --chown=node:node /app/package.json /app/server.mjs /app/ai.mjs /app/admin.mjs /app/accounts.mjs /app/content.js /app/syntax.js /app/wordsets.js /app/curriculum.js /app/library.js /app/services.mjs /app/seo.mjs /app/identity.mjs /app/resources.js /app/walkthroughs.js /app/backup.mjs /app/listening.json ./
+COPY --from=build --chown=node:node /app/marketing.mjs /app/package.json /app/server.mjs /app/ai.mjs /app/admin.mjs /app/accounts.mjs /app/content.js /app/syntax.js /app/wordsets.js /app/curriculum.js /app/library.js /app/services.mjs /app/seo.mjs /app/identity.mjs /app/resources.js /app/walkthroughs.js /app/backup.mjs /app/listening.json ./
 USER node
 VOLUME ["/data"]
 EXPOSE 3000

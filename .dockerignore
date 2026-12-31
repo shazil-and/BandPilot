@@ -11,3 +11,5 @@ bank/generated
 *.log
 *.zip
 *.env
+
+sites/

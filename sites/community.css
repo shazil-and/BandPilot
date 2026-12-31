@@ -1,0 +1,432 @@
+.topLinks,
+.directLinks,
+.idBody,
+.aboutLead,
+.courseStat,
+.adminNav,
+.placementLink,
+.idNumbers small,
+.topLinks button,
+.supportPage .wrap,
+.studentPage .wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.topLinks {
+  position: relative;
+  flex: none;
+  gap: 2px;
+}
+.directLinks {
+  gap: 1px;
+}
+.topLinks button,
+.placementLink,
+.googleEntry {
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 650;
+  padding: 10px;
+  border-radius: 12px;
+  gap: 6px;
+  white-space: nowrap;
+}
+.topLinks svg,
+.placementLink svg,
+.idNumbers svg {
+  width: 17px;
+  height: 17px;
+}
+.topLinks button:hover,
+.topLinks button[aria-current],
+.topLinks button[aria-expanded="true"],
+.placementLink:hover,
+.adminNav button[aria-pressed="true"] {
+  background: #ffeedf;
+  color: #973409;
+}
+.placementLink {
+  margin: 18px auto;
+  color: #464e5c;
+}
+.googleEntry {
+  width: 100%;
+  border: 1px solid #adb2bb;
+  background: white;
+  color: #202124;
+  margin-bottom: 16px;
+}
+.googleEntry:hover {
+  background: #f5f7fa;
+}
+.identityCard {
+  overflow: hidden;
+}
+.idStripe {
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 26px;
+  background:
+    repeating-radial-gradient(
+      ellipse at 70% 180%,
+      transparent 0 24px,
+      #ffffff56 25px 26px,
+      transparent 27px 46px
+    ),
+    linear-gradient(110deg, #ffb36b, #ff754d);
+}
+.idStripe img {
+  width: 48px;
+  transform: rotate(-12deg);
+}
+.idBody {
+  padding: 0 26px 18px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.idBody .profileLine {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 18px 0 0;
+}
+.idBody .profileLine h3 {
+  font-size: 23px;
+  letter-spacing: -0.035em;
+}
+.idBody .profileLine :is(h3, small) {
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-overflow: clip;
+}
+.identityTrack {
+  display: grid;
+  gap: 5px;
+}
+.idNumbers,
+.profileGrid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.idNumbers {
+  padding: 22px 26px;
+  border-top: 1px solid #e6e8ec;
+}
+.idNumbers small {
+  gap: 6px;
+}
+.idNumbers strong {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(16px, 1.5vw, 22px);
+}
+.profileGrid {
+  margin-top: 20px;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: start;
+}
+.courseStat {
+  width: 100%;
+  padding: 14px 0;
+  text-align: left;
+}
+.courseStat > div {
+  flex: 1;
+  min-width: 0;
+}
+.courseStat:hover b {
+  color: #b64510;
+}
+.courseStat progress {
+  width: 100%;
+  height: 8px;
+  accent-color: #ef6626;
+}
+.aboutPage,
+.supportPage {
+  max-width: 816px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.aboutLead {
+  gap: 18px;
+}
+.aboutLead h2 {
+  margin: 0;
+}
+.aboutPage :is(p, dd),
+.supportPage p {
+  line-height: 1.7;
+  color: #424953;
+  white-space: pre-wrap;
+}
+.aboutPage dl > div,
+.supportPage article {
+  padding: 18px 0;
+  border-top: 1px solid #e7e8eb;
+}
+.aboutPage dt {
+  font-size: 18px;
+  font-weight: 750;
+}
+.aboutPage dd {
+  margin: 6px 0 0;
+}
+.adminNav,
+.studentPage .wrap,
+.supportPage .wrap {
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.supportPage :is(label, small, .card) {
+  display: block;
+  margin: 16px 0;
+}
+.supportPage :is(select, textarea) {
+  width: 100%;
+  margin-top: 6px;
+}
+@media (max-width: 800px) {
+  .profileGrid {
+    grid-template-columns: 100%;
+  }
+  .idNumbers {
+    grid-template-columns: 1fr 1fr;
+  }
+  .idBody,
+  .idNumbers {
+    padding-inline: 16px;
+  }
+  .aboutLead {
+    flex-wrap: wrap;
+  }
+}
+.studentPage > .row {
+  margin-bottom: 16px;
+}
+.accountRow b {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+.app header {
+  gap: clamp(12px, 1.1vw, 20px);
+}
+.app header .search {
+  container-type: inline-size;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 44px;
+  padding: 0 14px;
+  gap: 10px;
+  border: 1px solid #dfe2e0;
+  border-radius: 13px;
+  background: #f6f7f6;
+  color: #535c59;
+  font-size: 15px;
+}
+.app header .search:hover {
+  background: #fff;
+  border-color: #b5bcb9;
+}
+.app header .search svg {
+  flex: none;
+  width: 19px;
+  height: 19px;
+}
+.app header .search .searchName {
+  display: block;
+  position: static;
+  clip-path: none;
+  width: auto;
+  height: auto;
+  font-weight: 500;
+}
+.app header .search kbd {
+  display: block;
+  flex: none;
+  border-radius: 6px;
+  padding: 3px 6px;
+}
+@container (width < 285px) {
+  .app header .search kbd {
+    display: none;
+  }
+}
+@container (width < 217px) {
+  .app header .search .searchHint {
+    display: none;
+  }
+}
+@container (width < 74px) {
+  .app header .search .searchName {
+    display: none;
+  }
+}
+.directLinks .menuArrow,
+.compactLinks {
+  display: none;
+}
+.topLinks .morePages {
+  min-height: 40px;
+  padding: 0 9px;
+  border-radius: 10px;
+}
+.morePages svg {
+  transition: transform 0.18s ease;
+  width: 15px;
+}
+.morePages[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.app header :is(.topLinks, .accountAnchor) .topOptions {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 12px);
+  z-index: 30;
+  width: min(278px, calc(100vw - 24px));
+  max-height: calc(100dvh - 92px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+  border: 1px solid #e4e7e5;
+  border-radius: 18px;
+  background: white;
+  box-shadow:
+    0 18px 46px -14px #18261c35,
+    0 2px 6px #252d2510;
+  transform-origin: top right;
+  animation: menuOpen 0.16s ease-out;
+}
+@keyframes menuOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.985);
+  }
+}
+:is(.topOptions, .compactLinks) > button {
+  width: 100%;
+  min-height: 49px;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 12px;
+  padding: 8px 11px 8px 9px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #1e2724;
+  line-height: 1.3;
+}
+:is(.topOptions, .compactLinks) > button svg:first-child {
+  width: 32px;
+  height: 32px;
+  padding: 7px;
+  border-radius: 10px;
+  background: #f1f4f2;
+  color: #45504c;
+}
+.topOptions .menuArrow {
+  margin-left: auto;
+  color: #949c98;
+  width: 16px;
+}
+:is(.topOptions, .compactLinks)
+  > button:is(:hover, :focus-visible, [aria-current]) {
+  background: #fff3eb;
+  color: #a83c0a;
+}
+:is(.topOptions, .compactLinks)
+  > button:is(:hover, :focus-visible, [aria-current])
+  svg:first-child,
+.topOptions .menuSignIn svg:first-child {
+  color: #bc410b;
+  background: #ffe4d2;
+}
+:is(.topOptions, .compactLinks) > button:focus-visible {
+  outline-offset: -2px;
+}
+.topOptions .menuSignIn {
+  margin-top: 5px;
+  background: #fff4ec;
+  color: #a63908;
+}
+@media (max-width: 1439px) {
+  .app header .streak span {
+    display: none;
+  }
+  .directLinks button {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 1339px) and (min-width: 1261px) {
+  .app header .profile :is(.accountName, svg) {
+    display: none;
+  }
+}
+@media (max-width: 1260px) {
+  .directLinks {
+    display: none;
+  }
+  .compactLinks {
+    display: block;
+    border-bottom: 1px solid var(--edge);
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+  }
+}
+@media (max-width: 730px) {
+  .app header {
+    gap: clamp(4px, 1.5vw, 11px);
+    padding-inline: 12px;
+  }
+  .app header .topLinks .topOptions {
+    top: calc(100% + 9px);
+    right: -18px;
+  }
+  .app header .search {
+    height: 40px;
+    padding: 0 10px;
+    gap: 7px;
+    font-size: 14px;
+  }
+  .app header .morePages {
+    font-size: 14px;
+    gap: 3px;
+    padding: 0 6px;
+  }
+}
+@media (max-width: 530px) {
+  .app header .topLinks .topOptions {
+    position: fixed;
+    top: 66px;
+    right: 12px;
+    max-height: calc(100dvh - 78px);
+  }
+  .app header .search {
+    padding: 0 8px;
+    gap: 5px;
+  }
+}
+@media (max-width: 365px) {
+  .app header {
+    gap: 3px;
+    padding-inline: 7px;
+  }
+  .app header .search {
+    justify-content: center;
+    padding: 0 4px;
+  }
+  .app header .morePages {
+    padding: 0 3px;
+  }
+}
+.app header .topLinks button:focus-visible,
+.app header .search:focus-visible {
+  outline: 2px solid #c74a10;
+  outline-offset: -2px;
+}

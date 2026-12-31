@@ -10,3 +10,5 @@ __pycache__/
 .agents/
 *.log
 *.env
+
+.openai/hosting.json

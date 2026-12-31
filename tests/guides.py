@@ -10,7 +10,7 @@ with sync_playwright() as kit:
  page.goto(base+'/ielts')
  page.locator('.grid a').first.click()
  lesson=page.locator('.grid a').first.get_attribute('href')
- for path in ['/privacy','/terms','/ielts','/ielts/reading','/ielts/library',lesson,'/ielts/study-plan','/ielts/vocabulary','/ielts/grammar','/ielts/mock-tests']:
+ for path in ['/about','/contact','/privacy','/terms','/ielts','/ielts/reading','/ielts/library',lesson,'/ielts/study-plan','/ielts/vocabulary','/ielts/grammar','/ielts/mock-tests']:
   page.goto(base+path)
   for w in [320,768,1280]:
    page.set_viewport_size(dict(width=w,height=800))

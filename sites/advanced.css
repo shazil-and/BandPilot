@@ -1,0 +1,186 @@
+@media (min-width: 1051px) {
+  .app.fold aside .navGroup .group {
+    display: none;
+  }
+  .app.fold .navGroup + .navGroup {
+    border-top: 1px solid var(--edge);
+    padding-top: 8px;
+    margin-top: 8px;
+  }
+  .app.fold aside .scroll button,
+  .app.fold aside .foot button {
+    gap: 0;
+    padding: 0;
+    justify-content: center;
+  }
+  .app.fold aside {
+    padding-inline: 10px;
+  }
+  .app.fold aside .scroll {
+    scrollbar-width: none;
+  }
+  .app.fold aside .moreTools {
+    justify-content: center;
+  }
+}
+.app aside .navGroup .group {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.insight,
+.equipment {
+  margin-bottom: 20px;
+}
+.insight .row,
+.reviewFilters {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.evidence,
+.checkGrid,
+.versionGrid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.evidence button {
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  text-align: left;
+  background: var(--bg);
+  min-width: 0;
+}
+.evidence button:hover {
+  border-color: var(--signal);
+}
+.evidence strong {
+  font-size: 32px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.evidence progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--accent);
+  margin-top: auto;
+}
+.insight .wrap {
+  margin-top: 16px;
+}
+.equipment summary,
+.versionBox summary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+.equipment summary {
+  padding: 18px 22px;
+}
+.equipment summary svg:last-child {
+  margin-left: auto;
+}
+.equipment[open] summary svg:last-child {
+  transform: rotate(90deg);
+}
+.checkGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0 20px 20px;
+}
+.checkGrid section,
+.versionBox {
+  border-radius: 12px;
+  padding: 16px;
+  background: var(--bg);
+  min-width: 0;
+}
+.checkGrid audio {
+  width: 100%;
+  max-width: 100%;
+}
+.checkGrid p {
+  font-size: 14px;
+}
+.versionBox {
+  margin: 12px 0;
+  border: 1px solid var(--edge);
+}
+.versionGrid {
+  grid-template-columns: 1fr 1fr;
+  margin: 16px 0;
+}
+.versionGrid pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 210px;
+  overflow: auto;
+  font: inherit;
+  line-height: 1.55;
+}
+.reviewFilters {
+  display: flex;
+  margin-block: 16px;
+}
+.reviewFilters button {
+  font-size: 13px;
+  min-height: 36px;
+  padding: 8px 12px;
+}
+.adminHealth {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 24px;
+}
+.adminHealth span {
+  font-size: 13px;
+  font-weight: 650;
+  border: 1px solid var(--edge);
+  background: var(--card);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+@media (max-width: 1050px) {
+  .checkGrid {
+    grid-template-columns: 1fr;
+  }
+  .evidence {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .versionGrid {
+    grid-template-columns: 1fr;
+  }
+  .evidence button {
+    padding: 12px;
+    gap: 8px;
+  }
+  .insight .primary {
+    padding: 10px 15px;
+  }
+  .equipment summary {
+    padding: 14px;
+  }
+  .checkGrid {
+    padding: 0 12px 12px;
+  }
+  .versionBox {
+    padding: 12px;
+  }
+  .checkGrid .primary,
+  .checkGrid .secondary {
+    font-size: 13px;
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .evidence {
+    grid-template-columns: 1fr;
+  }
+}

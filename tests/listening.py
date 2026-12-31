@@ -29,6 +29,11 @@ with sync_playwright() as kit:
         assert p.locator('main audio').evaluate('a=>a.muted')
         p.get_by_label("Unmute audio",exact=True).click()
         if n==0:
+            p.get_by_label("Pause recording",exact=True).click()
+            p.get_by_label("Resume recording",exact=True).click()
+            p.get_by_label("Stop playback",exact=True).click()
+            assert p.locator('main audio').evaluate('a=>a.paused && a.currentTime===0')
+            play()
             p.locator('.listeningFields input').first.fill('14')
             p.get_by_text('Check answers',exact=True).click()
             p.locator('.correctAnswer').first.wait_for()

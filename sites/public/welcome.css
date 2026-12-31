@@ -1,0 +1,570 @@
+.siteTop,
+.marketing,
+.siteFoot {
+  max-width: 1320px;
+  width: 92%;
+  padding: 0;
+  margin-inline: auto;
+}
+.siteTop {
+  height: 88px;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 24px;
+  border: 0;
+  font-weight: 650;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+.siteTop .siteBrand {
+  font-size: 25px;
+  letter-spacing: -0.065em;
+  gap: 8px;
+  width: auto;
+}
+.siteTop nav,
+.siteTop > div,
+.launchActions,
+.sectionHead {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 38px);
+  margin: 0;
+  font-size: inherit;
+  white-space: nowrap;
+}
+.siteTop nav a:first-child {
+  font: inherit;
+  letter-spacing: inherit;
+  width: auto;
+}
+.siteTop nav a[aria-current] {
+  color: #be3b0c;
+}
+.siteBtn,
+.siteTop a.siteBtn,
+.contactBox button.siteBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font:
+    700 16px/1.2 "DM Sans Variable",
+    sans-serif;
+  background: #1b1c1a;
+  color: #fff;
+  text-decoration: none;
+  padding: 16px 24px;
+  border: 0;
+  border-radius: 13px;
+  cursor: pointer;
+  letter-spacing: -0.02em;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.siteTop a.siteBtn {
+  font-size: 15px;
+  padding: 13px 20px;
+}
+.siteBtn:hover,
+.siteTop a.siteBtn:hover,
+.contactBox button.siteBtn:hover {
+  background: #383a35;
+  transform: translateY(-2px);
+}
+.siteBtn[hidden],
+.siteTop a[hidden] {
+  display: none;
+}
+.launchHero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(109deg, #fff1cf 3%, #ffe6a1 47%, #ffd067 88%);
+  border-radius: 32px;
+  min-height: clamp(438px, 40vw, 548px);
+}
+.launchHero > div {
+  padding: 5% 0 5% 5.6%;
+  width: 53%;
+}
+.launchHero img {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 56%;
+  height: auto;
+  z-index: -1;
+}
+.overline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  letter-spacing: 0.012em;
+  font-weight: 720;
+}
+.overline:before {
+  content: "";
+  display: inline-block;
+  height: 10px;
+  width: 10px;
+  background: #ff5826;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #ff56261b;
+}
+.marketing h1 {
+  font-size: clamp(54px, 6.1vw, 90px);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  font-weight: 800;
+  margin: 22px 0;
+  max-width: none;
+  text-wrap: initial;
+}
+.marketing h1 span {
+  color: #bb380c;
+}
+.launchHero p,
+.publicContact > div:first-child > p:first-of-type {
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.55;
+  color: #40382b;
+  max-width: 410px;
+  margin: 0;
+}
+.launchActions {
+  margin-top: 32px;
+  gap: 26px;
+  font-weight: 700;
+  font-size: 16px;
+}
+.launchActions > a:last-child,
+.sectionHead a,
+.reasons a {
+  font-size: 15px;
+  font-weight: 700;
+  text-underline-offset: 5px;
+}
+.landingBlock {
+  margin: clamp(35px, 4vw, 60px) auto;
+}
+.sectionHead {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.marketing h2 {
+  font-size: clamp(27px, 2.45vw, 37px);
+  margin: 0;
+  letter-spacing: -0.05em;
+}
+.fourSkills,
+.reasons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 23px;
+}
+.fourSkills a,
+.contactBox {
+  background: white;
+  border: 1px solid #e7e7e1;
+  border-radius: 21px;
+  padding: clamp(15px, 1.7vw, 24px);
+  box-shadow: 0 3px 6px #1f231809;
+}
+.fourSkills a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+.fourSkills a:hover {
+  transform: translateY(-3px);
+  border-color: #eba676;
+}
+.fourSkills a > svg {
+  margin-left: auto;
+}
+.fourSkills span {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  color: #a9360d;
+  background: #ffe4cf;
+}
+.fourSkills a:nth-child(2) span {
+  background: #d9eee8;
+  color: #14634c;
+}
+.fourSkills a:nth-child(3) span {
+  background: #fff0b9;
+  color: #774708;
+}
+.fourSkills a:nth-child(4) span {
+  background: #e5e6fb;
+  color: #474a9c;
+}
+.fourSkills strong,
+.fourSkills small {
+  display: block;
+  line-height: 1.45;
+}
+.fourSkills strong {
+  font-size: 19px;
+  letter-spacing: -0.035em;
+}
+.fourSkills small {
+  color: #62635f;
+  margin-top: 2px;
+}
+.benefits {
+  scroll-margin-top: 28px;
+  border-top: 1px solid #e2e3db;
+  padding: 4% 0 1%;
+}
+.reasons {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5%;
+  margin-top: 36px;
+}
+.reasons > div {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+}
+.reasons svg {
+  color: #be3b0c;
+}
+.reasons h3 {
+  margin: 16px 0 0;
+  font-size: 23px;
+}
+.reasons p {
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 12px 0 22px;
+}
+.reasons a {
+  margin-top: auto;
+}
+.siteFoot {
+  border-top: 1px solid #dedfd9;
+  padding-block: 28px;
+  line-height: 2;
+  color: #535551;
+}
+.siteFoot a {
+  margin-left: 12px;
+  white-space: nowrap;
+}
+.story {
+  min-height: 370px;
+}
+.story h1,
+.publicContact h1 {
+  font-size: clamp(46px, 5vw, 74px);
+}
+.story img {
+  width: 46%;
+}
+.publicContact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  padding: 6% 4%;
+  align-items: start;
+}
+.publicContact h2 {
+  margin: 36px 0 16px;
+  font-size: 24px;
+}
+.contactBox {
+  padding: clamp(20px, 3vw, 44px);
+  overflow-wrap: anywhere;
+}
+.contactBox h2 {
+  margin-top: 0;
+}
+.publicContact details {
+  padding-block: 14px;
+  border-bottom: 1px solid #e7e7e1;
+}
+.publicContact summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.contactBox label {
+  display: block;
+  font-size: 15px;
+  font-weight: 650;
+}
+.contactBox :is(select, textarea) {
+  display: block;
+  width: 100%;
+  border: 1px solid #c9cbc4;
+  border-radius: 10px;
+  margin: 8px 0 18px;
+  font-weight: 400;
+  line-height: 1.5;
+  font-family: inherit;
+  font-size: 16px;
+  padding: 12px;
+  background: #fafaf8;
+  resize: vertical;
+}
+@media (max-width: 1040px) {
+  .fourSkills {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .siteTop nav {
+    gap: 14px;
+  }
+  .launchHero > div {
+    width: 58%;
+  }
+  .launchHero img {
+    width: 54%;
+  }
+  .launchHero p {
+    max-width: 88%;
+  }
+  .launchHero {
+    min-height: 415px;
+  }
+  .siteTop {
+    font-size: 15px;
+  }
+  .siteTop > div {
+    gap: 16px;
+  }
+}
+@media (max-width: 850px) {
+  .siteTop {
+    flex-wrap: wrap;
+    gap: 16px;
+    height: auto;
+    padding: 19px 0;
+  }
+  .siteTop nav {
+    order: 3;
+    justify-content: space-between;
+    width: 100%;
+    flex-wrap: nowrap;
+  }
+  .siteTop .siteBrand {
+    width: auto;
+  }
+  .reasons {
+    gap: 20px;
+  }
+  .launchHero img {
+    width: 52%;
+  }
+  .launchHero h1 {
+    font-size: 6.4vw;
+  }
+  .launchActions {
+    gap: 16px;
+  }
+  .publicContact {
+    gap: 4%;
+    padding-inline: 0;
+  }
+}
+@media (max-width: 700px) {
+  .siteTop,
+  .marketing,
+  .siteFoot {
+    width: 92%;
+  }
+  .siteTop .siteBrand {
+    font-size: 21px;
+    gap: 5px;
+  }
+  .siteBrand img {
+    width: 27px;
+    height: 27px;
+  }
+  .siteTop nav {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .siteTop > div {
+    font-size: 14px;
+    gap: 12px;
+  }
+  .siteTop a.siteBtn {
+    font-size: 13px;
+    padding: 11px 12px;
+    border-radius: 10px;
+  }
+  .launchHero {
+    flex-direction: column;
+    align-items: flex-start;
+    border-radius: 22px;
+  }
+  .launchHero > div {
+    width: 100%;
+    padding: 30px 7% 0;
+  }
+  .launchHero img {
+    position: relative;
+    width: 90%;
+    align-self: flex-end;
+    margin-top: -3%;
+  }
+  .launchHero h1 {
+    font-size: clamp(38px, 11vw, 64px);
+    margin: 15px 0;
+  }
+  .overline {
+    font-size: 13px;
+  }
+  .launchHero p {
+    font-size: 16px;
+    max-width: 100%;
+  }
+  .launchActions {
+    margin-top: 20px;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .launchActions .siteBtn {
+    font-size: 14px;
+    padding: 14px 16px;
+  }
+  .launchActions a:last-child {
+    font-size: 14px;
+  }
+  .fourSkills {
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .fourSkills a {
+    padding: 14px;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-radius: 16px;
+  }
+  .fourSkills strong {
+    font-size: 17px;
+  }
+  .fourSkills a > svg {
+    display: none;
+  }
+  .fourSkills span {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+  .fourSkills span svg {
+    width: 22px;
+  }
+  .reasons,
+  .publicContact {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .benefits {
+    padding-top: 28px;
+  }
+  .reasons p {
+    margin-bottom: 12px;
+  }
+  .sectionHead a {
+    font-size: 14px;
+  }
+  .siteFoot a {
+    margin: 0 8px 0 0;
+  }
+  .publicContact {
+    padding: 30px 0;
+  }
+}
+@media (max-width: 370px) {
+  .siteTop .siteBrand {
+    font-size: 18px;
+  }
+  .siteTop a.siteBtn {
+    padding: 9px;
+  }
+  .siteTop nav {
+    font-size: 13px;
+  }
+  .siteTop > div {
+    gap: 8px;
+  }
+  .launchActions {
+    white-space: normal;
+    gap: 10px;
+  }
+  .launchActions .siteBtn {
+    padding: 12px;
+  }
+  .launchActions a:last-child {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .siteBtn,
+  .fourSkills a {
+    transition: none;
+  }
+  .launchHero img {
+    animation: none;
+  }
+}
+.siteTop nav a:last-child,
+.siteTop nav a:first-child,
+.siteTop [data-login] {
+  display: inline-block;
+  background: none;
+  color: inherit;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.siteTop nav a:hover,
+.siteTop [data-login]:hover,
+.siteTop nav a[aria-current] {
+  color: #b8370a;
+}
+.siteTop {
+  justify-content: space-between;
+}
+.siteTop .siteBrand {
+  margin: 0;
+}
+.marketing h1 {
+  letter-spacing: -0.055em;
+  word-spacing: 0.045em;
+}
+.launchHero img {
+  mask-image: linear-gradient(90deg, transparent, #000 9%);
+}
+.siteTop .siteBtn:hover {
+  color: white;
+}
+@media (max-width: 700px) {
+  .launchHero img {
+    mask-image: none;
+    width: 100%;
+    margin-top: -1%;
+  }
+  .siteTop {
+    gap: 13px;
+  }
+  .siteTop .siteBrand {
+    margin-right: auto;
+  }
+}

@@ -1,3 +1,4 @@
+import {Playback,stopSpeech} from "./Playback.jsx"
 import { download } from "./extras.jsx";
 import { applications, workshops } from "./exercises.js";
 import { vocab, grammar } from "./content.js";
@@ -263,7 +264,6 @@ export function LearningSession({
   finish,
   saveItem,
   Recorder,
-  speak,
   check,
   day,
 }) {
@@ -316,7 +316,7 @@ export function LearningSession({
       events.forEach((ev) => window.removeEventListener(ev, touch));
       clearInterval(tick);
       window.removeEventListener("pagehide", persist);
-      window.speechSynthesis?.cancel();
+      stopSpeech();
       persist();
     };
   }, []);
@@ -479,23 +479,7 @@ export function LearningSession({
             <div className="teach">
               <div className="row">
                 <h2>{headline}</h2>
-                <button
-                  aria-label="Listen to explanation"
-                  className="link"
-                  onClick={() =>
-                    speak(
-                      tips[i][j] +
-                        " " +
-                        before +
-                        highlight +
-                        after +
-                        " " +
-                        reason,
-                    )
-                  }
-                >
-                  <Volume2 />
-                </button>
+                <Playback small label="Listen to explanation" text={tips[i][j]+" "+before+highlight+after+" "+reason}/>
               </div>
               <p>{tips[i][j]}</p>
               <blockquote>

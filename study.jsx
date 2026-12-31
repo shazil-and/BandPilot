@@ -1,3 +1,4 @@
+import {Playback,stopSpeech} from "./Playback.jsx"
 import { useDraftFlush } from "./draft-flush.js";
 import { scheduleRule } from "./coach.js";
 import { guides } from "./syntax.js";
@@ -440,7 +441,6 @@ export function Words({
   saveItem,
   initial,
   day,
-  speak,
 }) {
   const [topic, filter] = useState("All topics"),
     [text, search] = useState(""),
@@ -593,9 +593,7 @@ export function Words({
                 </small>
                 <h1>
                   {w}{" "}
-                  <button aria-label="Hear word" onClick={() => speak(w)}>
-                    <Volume2 />
-                  </button>
+                  <Playback small label="Hear word" text={w}/>
                 </h1>
                 {!test && !shown && (
                   <button className="primary bottom" onClick={() => show(true)}>
@@ -609,10 +607,7 @@ export function Words({
                       <b>{m}</b>
                     </p>
                     <p>{e}</p>
-                    <button className="link" onClick={() => speak(e)}>
-                      <Volume2 />
-                      Hear example
-                    </button>
+                    <Playback text={e} label="Hear example"/>
                     <label className="wordSentence">
                       Use it in your own sentence
                       <textarea

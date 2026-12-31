@@ -1,0 +1,60 @@
+.bpOps {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.bpOps .opStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+  gap: 12px;
+}
+.bpOps .opStats article {
+  display: grid;
+  gap: 6px;
+}
+.bpOps .opStats b {
+  font-size: 1.75rem;
+}
+.bpOps .opStats svg {
+  color: #cf4317;
+}
+.bpOps .opRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.bpOps h2 {
+  margin: 0;
+}
+.bpOps .opAccount {
+  border-top: 1px solid var(--edge);
+  padding: 16px 0;
+  margin-top: 12px;
+}
+.bpOps strong {
+  overflow-wrap: anywhere;
+}
+.bpOps small {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin: 4px 0;
+}
+.bpOps form {
+  display: grid;
+  gap: 12px;
+  max-width: 650px;
+}
+.bpOps label.opCheck {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.bpOps .opCheck input {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  accent-color: #dc4616;
+}

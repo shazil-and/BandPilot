@@ -1,3 +1,4 @@
+import {Playback,stopSpeech} from "./Playback.jsx"
 import React, { useState, useEffect } from "react";
 import {
   Headphones,
@@ -272,7 +273,7 @@ export function WordStudio(props) {
     </>
   );
 }
-function Dictionary({ d, save, speak, term = "" }) {
+function Dictionary({ d, save, term = "" }) {
   const [text, type] = useState(term),
     [saved, filter] = useState(false),
     [data, load] = useState(null),
@@ -360,9 +361,7 @@ function Dictionary({ d, save, speak, term = "" }) {
           <h3>{card[0]}</h3>
           <p>{card[1]}</p>
           <p>“{card[2]}”</p>
-          <button className="link" onClick={() => speak(card[2])}>
-            <Volume2 /> Hear example
-          </button>
+          <Playback text={card[2]} label="Hear example"/>
         </div>
       )}
       {saved || !q ? (
@@ -410,12 +409,7 @@ function Dictionary({ d, save, speak, term = "" }) {
                 <div className="row">
                   <h3>{name}</h3>
                   <div className="wrap">
-                    <button
-                      aria-label={"Hear " + name}
-                      onClick={() => speak(name)}
-                    >
-                      <Volume2 />
-                    </button>
+                    <Playback small label={"Hear "+name} text={name}/>
                     <button
                       disabled={pins.length >= 2500 && !pins.includes(key)}
                       aria-label={"Bookmark " + name}

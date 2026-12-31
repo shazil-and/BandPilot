@@ -1,0 +1,196 @@
+.app .speechBar {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: 5px;
+  flex-wrap: wrap;
+  max-width: 100%;
+  font:
+    600 14px/1.35 "DM Sans Variable",
+    sans-serif;
+}
+.app .speechBar button.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  min-width: 36px;
+  justify-content: center;
+  margin: 0;
+  padding: 6px 9px;
+  font-size: 14px;
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: var(--card);
+  transition: background 0.15s;
+}
+.app .speechBar button.link svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.app .speechBar button:hover,
+.app .speechBar[data-phase="playing"] button:first-child {
+  background: #ffe9d9;
+  color: #953408;
+}
+.app .speechBar small {
+  max-width: 215px;
+  font-size: 13px;
+  white-space: normal;
+}
+.app .speechBar button[aria-label="Stop"] svg {
+  fill: currentColor;
+  width: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .speechBar[data-phase="playing"] button:first-child svg {
+    animation: bpPulse 1.35s ease-in-out infinite alternate;
+  }
+  @keyframes bpPulse {
+    to {
+      opacity: 0.46;
+    }
+  }
+}
+.app.tutorPage .workspace {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+}
+.app.tutorPage .workspace > header {
+  flex: none;
+}
+.app.tutorPage main#content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding-block: 16px;
+}
+.tutorPage #content > .heading {
+  display: none;
+}
+.app.tutorPage #content .coach {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: hidden;
+}
+.app.tutorPage .coach .thread {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+}
+.app.tutorPage .thread > * {
+  flex: none;
+  min-width: 0;
+}
+.app.tutorPage .coach .composer {
+  flex: none;
+  margin-bottom: max(12px, env(safe-area-inset-bottom));
+}
+.app.tutorPage .coach .composer input {
+  min-width: 0;
+}
+.app .coachLabel h1 {
+  font-size: 18px;
+  letter-spacing: -0.04em;
+  margin: 0;
+  line-height: 1.3;
+}
+.coachLabel .aiOnline::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #218c63;
+  margin-right: 6px;
+}
+.app .coach .coachNotice {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin: 0 0 16px;
+}
+.app .coach .coachNotice a {
+  color: inherit;
+  text-decoration: underline;
+}
+.app.tutorPage .coachOptions {
+  flex: none;
+}
+.app.tutorPage .coachOptions p {
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.4;
+}
+@media (max-width: 730px) {
+  .app.tutorPage main#content {
+    padding: 8px;
+  }
+  .app.tutorPage .coachOptions {
+    padding: 10px;
+    gap: 6px;
+  }
+  .app.tutorPage .coachOptions p {
+    flex: 1;
+    min-width: 120px;
+  }
+  .app.tutorPage .coach .coachInputs {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .app.tutorPage .coach .coachInputs label {
+    display: block;
+    font-size: 13px;
+  }
+  .app.tutorPage .coach .coachInputs select {
+    margin: 3px 0 0;
+    font-size: 14px;
+    padding: 6px 4px;
+  }
+  .app.tutorPage .thread {
+    padding: 14px;
+  }
+}
+@media (max-height: 530px) {
+  .app.tutorPage .coach .coachOptions {
+    display: none;
+  }
+  .app.tutorPage main#content {
+    padding-block: 3px;
+  }
+  .app.tutorPage .coach .composer {
+    margin-block: 5px;
+  }
+}
+.soundTransport .soundIcon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 4px;
+  border-radius: 50%;
+}
+.soundTransport .soundIcon:disabled {
+  opacity: 0.4;
+}
+.soundTransport .soundSeek {
+  min-width: 0;
+}
+.app .coach .thread:focus-visible {
+  outline-offset: -4px;
+}
+@media (max-width: 530px) {
+  .soundCard .soundTransport {
+    gap: 9px;
+  }
+}

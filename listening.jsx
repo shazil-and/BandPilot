@@ -5,6 +5,7 @@ import {
   ChevronLeft,
   Headphones,
   Pause,
+  Square,
   Play,
   RotateCcw,
   Timer,
@@ -89,12 +90,13 @@ export function Player({ src, title, caption, onListen }) {
               ? "Retry recording"
               : playing
                 ? "Pause recording"
-                : "Play recording"
+                : position > 0 && position < duration ? "Resume recording" : "Play recording"
           }
           onClick={toggle}
         >
           {playing ? <Pause /> : <Play />}
         </button>
+        <button className="soundIcon" type="button" aria-label="Stop playback" title="Stop playback" disabled={!playing && !position} onClick={()=>{el.current.pause();jump(0);run(false)}}><Square size={17} fill="currentColor"/></button>
         <div className="soundSeek">
           <svg
             aria-hidden="true"

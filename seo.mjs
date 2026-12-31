@@ -1,3 +1,4 @@
+import {landing,about,contactPage,publicNav} from "./marketing.mjs";
 import { lessons, tips, skills, vocab, grammar } from "./content.js";
 import { paths, size, stages, minutes } from "./curriculum.js";
 import { guides } from "./walkthroughs.js";
@@ -151,25 +152,13 @@ export function catalog() {
     "/",
     "BandPilot · IELTS lessons and mock tests",
     "Prepare for IELTS Academic or General Training with 96 interactive lessons, 20 timed practice papers and a study plan built around your exam date.",
-    "<h2>Practise all four skills</h2>" +
-      grid(topics) +
-      "<h2>Plan your next session</h2>" +
-      grid([
-        card(hub + "/study-plan", "Set your study goal", "Personal planning"),
-        card(hub + "/mock-tests", "Choose a mock test", "Timed practice"),
-        card(
-          hub + "/library",
-          "Explore free materials",
-          "Books and official guides",
-        ),
-        card(hub, "Browse courses", "All lessons"),
-      ]),
-    null,
-  );
+    landing,null);
+  add("/about","About BandPilot","How BandPilot helps Academic and General Training learners practise IELTS skills, review answers and interpret estimated scores.",about,null);
+  add("/contact","Contact BandPilot","Get help with BandPilot lessons, account access and technical issues. Send a private support request and read replies.",contactPage,null);
   const email = process.env.CONTACT_EMAIL || "";
   const contact = /^[a-z\d._+-]+@[a-z\d.-]+\.[a-z]{2,}$/i.test(email)
     ? '<a href="mailto:' + esc(email) + '">' + esc(email) + "</a>"
-    : '<a href="/app#Contact">Contact the team</a>';
+    : '<a href="/contact">Contact the team</a>';
   const ai =
     process.env.LOCAL_AI === "1"
       ? "the local model on this server"
@@ -297,12 +286,13 @@ export function publicPages(app, origin, production, dev = false) {
         action("Placement test", "Find your starting point") +
         "</section>"
       : content;
-    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}${path === "/" ? "" : " | BandPilot"}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/type/fonts.css"><link rel="stylesheet" href="/guides.css"><meta property="og:site_name" content="BandPilot"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>${path === "/" ? '<script src="/legacy.js"></script>' : ""}</head><body><header><a href="/"><img src="/mark.svg" width="31" height="31" alt="">BandPilot</a><a href="/ielts">Courses</a><a href="/ielts/library">Library</a><a href="/app#About">About</a><a href="/app#Contact">Contact</a><a href="/app">Study dashboard</a></header><main><nav aria-label="Breadcrumb">${trail
+    const marketing=["/","/about","/contact"].includes(path);
+    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}${path === "/" ? "" : " | BandPilot"}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}"><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/type/fonts.css"><link rel="stylesheet" href="/guides.css"><meta property="og:site_name" content="BandPilot"><meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>${path === "/" ? '<script src="/legacy.js"></script>' : ""}<link rel="stylesheet" href="/welcome.css"><script defer src="/welcome.js"></script></head><body>${publicNav(path,"/app#Login")}<main class="${marketing?"marketing":"guidePage"}">${marketing?body:`<nav aria-label="Breadcrumb">${trail
       .slice(0, -1)
       .map((p) => '<a href="' + p + '">' + esc(pages.get(p).title) + "</a> / ")
       .join(
         "",
-      )}${featured ? "IELTS preparation" : esc(title)}</nav>${intro}${body}</main><footer>BandPilot is an independent study platform. Practice results are estimates. <a href="/ielts">All courses</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Study terms</a></footer></body></html>`;
+      )}${featured ? "IELTS preparation" : esc(title)}</nav>${intro}${body}`}</main><footer class="siteFoot">BandPilot is an independent study platform. Practice results are estimates. <a href="/ielts">All courses</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Study terms</a></footer></body></html>`;
     app.get(path, (q, r) => {
       cache(r);
       if (path === "/") r.set("Cache-Control", "no-cache");

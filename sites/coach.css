@@ -1,0 +1,165 @@
+.reviewTray {
+  margin-top: 12px;
+  background: var(--hover);
+  border: 0;
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+.reviewTray summary,
+.reviewTray button,
+.focusStrip,
+.draftCheck summary,
+.skillReview h3,
+.skillReview p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.reviewTray summary {
+  min-height: 32px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.reviewTray summary::-webkit-details-marker,
+.draftCheck summary::-webkit-details-marker {
+  display: none;
+}
+.reviewTray summary b {
+  margin-left: auto;
+  font-size: 13px;
+  border-radius: 12px;
+  background: var(--card);
+  padding: 3px 9px;
+}
+.reviewTray summary svg,
+.focusStrip svg,
+.draftCheck svg,
+.skillReview svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.reviewTray[open] summary svg:last-child {
+  transform: rotate(90deg);
+}
+.reviewTray button {
+  width: 100%;
+  text-align: left;
+  padding: 11px 0;
+  border-top: 1px solid var(--edge);
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+.reviewTray :is(strong, small),
+.focusStrip :is(strong, small) {
+  display: block;
+}
+.reviewTray button:hover {
+  color: var(--accent);
+}
+.focusStrip {
+  background: var(--hover);
+  padding: 14px;
+  border-radius: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.focusStrip > div {
+  flex: 1 1 146px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.focusStrip strong {
+  font-size: 15px;
+  line-height: 1.35;
+  margin-top: 4px;
+}
+.focusStrip button {
+  font-size: 13px;
+  min-height: 36px;
+}
+.focusStrip .secondary {
+  padding: 8px 11px;
+}
+.draftCheck {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--hover);
+}
+.draftCheck summary {
+  font-size: 14px;
+}
+.skillReview {
+  display: grid;
+  gap: 12px;
+  margin: 22px 0;
+}
+.skillReview > div {
+  background: var(--hover);
+  padding: 16px;
+  border-radius: 14px;
+}
+.criterionBar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(48px, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  margin: 14px 0;
+  font-size: 14px;
+}
+.criterionBar progress {
+  width: 100%;
+  accent-color: #27836b;
+}
+.skillReview p {
+  margin: 6px 0;
+  font-size: 14px;
+  line-height: 1.55;
+}
+@media (max-width: 520px) {
+  .focusStrip {
+    padding: 12px;
+  }
+  .focusStrip > div {
+    flex-basis: 75%;
+  }
+  .criterionBar {
+    gap: 8px;
+    font-size: 13px;
+  }
+}
+.versionList {
+  margin-top: 1rem;
+  border-top: 1px solid #e3e8ee;
+  overflow-wrap: anywhere;
+}
+.versionList summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding: 14px 0;
+}
+.versionList > div {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 12px 0;
+  border-top: 1px solid #e3e8ee;
+}
+.versionList small {
+  display: block;
+  margin-top: 4px;
+}
+.authLinks {
+  display: block;
+  text-align: center;
+  margin-top: 12px;
+}
+.authLinks a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -34,7 +34,7 @@ try {
   const titles = new Set(),
     desc = new Set(),
     linked = new Set();
-  assert.equal(paths.length, 109);
+  assert.equal(paths.length, 111);
   assert.ok(paths.includes("/privacy") && paths.includes("/terms"));
   for (const path of paths) {
     const r = await get(path);

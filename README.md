@@ -1,5 +1,9 @@
 # BandPilot
 
+[Live BandPilot](https://bandpilot.shazi-tech-1764.chatgpt.site) · [Hosted edition source](sites/README.md)
+
+The repository root contains the standalone Node application. The sites directory contains the separately built Sites edition.
+
 [Set up Google sign-in, Groq and the admin panel](Launch-checklist.md)
 
 **An independent IELTS study platform for Academic and General Training.** Learners set an exam goal, follow a daily plan, practice individual skills and review timed tests in one place.

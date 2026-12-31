@@ -1,3 +1,4 @@
+import {Playback,stopSpeech} from "./Playback.jsx"
 import { useDraftFlush } from "./draft-flush.js";
 import { overall, lessonFocus, speechCheck } from "./coach.js";
 import { Revision, Focus, DraftCheck, SkillReview } from "./coach.jsx";
@@ -335,14 +336,7 @@ const time = (n) =>
   String(Math.floor(n / 60)).padStart(2, "0") +
   ":" +
   String(n % 60).padStart(2, "0");
-const speak = (s) => {
-  if (window.speechSynthesis) {
-    speechSynthesis.cancel();
-    let u = new SpeechSynthesisUtterance(s);
-    u.lang = "en-GB";
-    speechSynthesis.speak(u);
-  }
-};
+
 const pct = (d, i) => Math.round((countLessons(d, i) * 100) / size);
 function Gauge({ d, go, study = false }) {
   const completed = skills.reduce((n, _, k) => n + countLessons(d, k), 0);
@@ -442,7 +436,7 @@ function App({ me }) {
       ),
     ),
     [page, P] = S(
-      location.hash.slice(1)
+      location.hash === "#Login" ? "Dashboard" : location.hash.slice(1)
         ? currentRoute()
         : me.email
           ? "Dashboard"
@@ -454,7 +448,7 @@ function App({ me }) {
     [tour, step] = S(-1),
     [menu, M] = S(false),
     [fold, F] = S(false),
-    [modal, O] = S(""),
+    [modal, O] = S(location.hash === "#Login" && !me.email ? "Sign in" : ""),
     [toast, T] = S(""),
     [lib, L] = S([]),
     [offset, W] = S(0),
@@ -1024,7 +1018,7 @@ function App({ me }) {
     if (type === "Lesson")
       return (
         <LearningSession
-          {...{ d, go, save, finish, i, j, saveItem, Recorder, speak }}
+          {...{ d, go, save, finish, i, j, saveItem, Recorder }}
           day={day}
           check={checks[i][j]}
         />
@@ -1384,7 +1378,7 @@ function App({ me }) {
           term={b || ""}
           key={page}
           initial={a}
-          {...{ d, save, finish, title, saveItem, day, speak }}
+          {...{ d, save, finish, title, saveItem, day }}
         />
       );
     if (type === "AI Tutor")
@@ -1851,7 +1845,7 @@ function App({ me }) {
         (tour >= 0 ? "tourOn " : "") +
         (fold && tour < 0 ? "fold " : "") +
         (d.dark ? "dark " : "") +
-        (type === "Test" ? "testing" : "")
+        (type === "Test" ? "testing" : type === "AI Tutor" ? "tutorPage" : "")
       }
     >
       <button
@@ -2450,7 +2444,7 @@ function Tutor({ title, user, d, go, save, open, requested }) {
     [busy, B] = S(false);
   const [draft, Pending] = S(""),
     [partial, Partial] = S(""),
-    thread = R(),
+    thread = R(), follow = R(true),
     request = R();
   E(() => () => request.current?.abort(), []);
   function stopReply() {
@@ -2462,10 +2456,11 @@ function Tutor({ title, user, d, go, save, open, requested }) {
   }
   E(() => {
     const el = thread.current;
-    if (el) el.scrollTop = el.scrollHeight;
+    if (el && follow.current) el.scrollTop = el.scrollHeight;
   }, [log, busy, partial]);
   async function send(s) {
     if (!s.trim() || busy) return;
+    follow.current=true;stopSpeech();
     Err("");
     const controller = new AbortController();
     request.current = controller;
@@ -2555,18 +2550,8 @@ function Tutor({ title, user, d, go, save, open, requested }) {
               <GraduationCap />
             </span>
             <div>
-              <h3>
-                {user.ai && (user.guestAI || user.email)
-                  ? "Personal tutor"
-                  : "Lesson guide"}
-              </h3>
-              <small>
-                {user.ai
-                  ? user.localAI
-                    ? "Local AI · Check answers"
-                    : user.provider || "OpenAI"
-                  : "Offline"}
-              </small>
+              <h1>BandPilot AI</h1>
+              {user.ai && (user.guestAI||user.email) ? <small className="aiOnline">Online</small> : <small>Lesson guide</small>}
             </div>
           </div>
           {user.ai && (user.guestAI || user.email) ? (
@@ -2610,7 +2595,7 @@ function Tutor({ title, user, d, go, save, open, requested }) {
               Sign in for AI coaching
             </button>
           ) : (
-            <p>Search lesson tips here. Live tutoring is offline.</p>
+            <button className="link" onClick={() => user.email ? go("Help center") : open("Sign in")}>{user.email ? "Coaching help" : "Sign in for AI coaching"}</button>
           )}
           {log.length > 0 && (
             <button
@@ -2619,7 +2604,7 @@ function Tutor({ title, user, d, go, save, open, requested }) {
               aria-label="Clear conversation"
               disabled={busy}
               onClick={() => {
-                save({ chat: [] });
+                stopSpeech();follow.current=true;save({ chat: [] });
                 L([]);
               }}
             >
@@ -2627,18 +2612,15 @@ function Tutor({ title, user, d, go, save, open, requested }) {
             </button>
           )}
         </div>
-        {user.email && user.ai && !user.localAI && (
-          <small>
-            Messages, recent chat, scores and mistake topics are shared with{" "}
-            {user.provider} for coaching. Leave out personal details.
-          </small>
-        )}
+        <div className="thread" role="region" aria-label="Tutor conversation" tabIndex={0} aria-live="polite" ref={thread}
+          onScroll={e=>{const el=e.currentTarget;follow.current=el.scrollHeight-el.scrollTop-el.clientHeight<48}}>
+          {user.email && user.ai && !user.localAI && <p className="coachNotice">Your questions, recent chat and study progress are shared with our AI provider. Leave out personal details. <a href="/privacy" target="_blank" rel="noopener">Privacy</a></p>}
         {requested && log.length > 0 && (
           <button className="link" onClick={() => go(focus.path)}>
             Return to {focus.title}
           </button>
         )}
-        <div className="thread" aria-live="polite" ref={thread}>
+
           {!log.length && !busy && (
             <div className="starters">
               <Focus
@@ -2672,13 +2654,8 @@ function Tutor({ title, user, d, go, save, open, requested }) {
                   <GraduationCap />
                 </span>
                 <div>
-                  <TutorText value={r} />
-                  <button
-                    className="link"
-                    onClick={() => speak(r.replace(/[*#]/g, ""))}
-                  >
-                    <Volume2 /> Listen
-                  </button>
+                  <TutorText value={r.replace(/\bgroq\b/gi,"BandPilot AI")} />
+                  <Playback text={r.replace(/\bgroq\b/gi,"BandPilot AI").replace(/[*#]/g,"")} language={language}/>
                 </div>
               </div>
             </div>
@@ -2691,7 +2668,7 @@ function Tutor({ title, user, d, go, save, open, requested }) {
                   <span className="coachMark">
                     <GraduationCap />
                   </span>
-                  <TutorText value={partial} />
+                  <TutorText value={partial.replace(/\bgroq\b/gi,"BandPilot AI")} />
                 </div>
               )}
               {user.localAI && !partial && (
@@ -2933,7 +2910,7 @@ const norm = (x) =>
     .replace(/^three$/, "3")
     .replace(/^seven$/, "7")
     .replace(/^five$/, "5");
-function Recorder({ prompt, onRecord, url, onBusy, expired, maxSeconds }) {
+function Recorder({ autoRead=false, prompt, onRecord, url, onBusy, expired, maxSeconds }) {
   const [rec, A] = S(false),
     [error, H] = S(""),
     [waiting, W] = S(false),
@@ -2957,7 +2934,7 @@ function Recorder({ prompt, onRecord, url, onBusy, expired, maxSeconds }) {
     () => () => {
       alive.current = false;
       if (r.current?.state === "recording") r.current.stop();
-      window.speechSynthesis?.cancel();
+      stopSpeech();
     },
     [],
   );
@@ -2969,7 +2946,7 @@ function Recorder({ prompt, onRecord, url, onBusy, expired, maxSeconds }) {
     }
     W(true);
     try {
-      window.speechSynthesis?.cancel();
+      stopSpeech();
       let stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       if (!alive.current) {
         stream.getTracks().forEach((t) => t.stop());
@@ -3000,14 +2977,7 @@ function Recorder({ prompt, onRecord, url, onBusy, expired, maxSeconds }) {
   return (
     <>
       <div className="wrap">
-        <button
-          className="secondary"
-          disabled={rec}
-          onClick={() => speak(prompt)}
-        >
-          <Volume2 />
-          Hear question
-        </button>
+        <Playback text={prompt} label="Hear question" disabled={rec||waiting||expired} auto={autoRead}/>
         <button className="primary" disabled={waiting} onClick={record}>
           {rec ? (
             <>
@@ -3239,9 +3209,7 @@ function Exam({
       i === 2
         ? writing[at === 0 && track === "General Training" ? 2 : at]
         : prompts[at];
-  E(() => {
-    if (i === 3 && deadline && autoRead && !report && !busy) speak(task);
-  }, [deadline, autoRead, at]);
+
   const elapsed = limit - left;
   const phase =
     elapsed < 270
@@ -4007,7 +3975,7 @@ function Exam({
               {user.localAI
                 ? "Review my writing on the BandPilot server"
                 : "Send my writing to " +
-                  user.provider +
+                  "our AI provider" +
                   " for scores and corrections"}
             </label>
           )}
@@ -4021,7 +3989,7 @@ function Exam({
               {user.localAI
                 ? "Review my recordings on the BandPilot server"
                 : user.provider === "Groq"
-                  ? "Send recordings to Groq for transcription and language feedback. No pronunciation or band score."
+                  ? "Send recordings to our AI provider for transcription and language feedback. No pronunciation or band score."
                   : "Send my recordings to OpenAI for practice feedback"}{" "}
               (first 125 seconds per answer)
             </label>
@@ -4082,7 +4050,7 @@ function Exam({
               checked={writingConsent}
               onChange={(e) => WC(e.target.checked)}
             />
-            {user.provider} review
+            BandPilot AI review
           </label>
         )}
         {i === 3 && (user.guestAI || user.email) && user.ai && !consent && (
@@ -4094,7 +4062,7 @@ function Exam({
                   user.localAI
                     ? "Review new recordings on this server?"
                     : "Send new recordings to " +
-                        user.provider +
+                        "our AI provider" +
                         " for feedback?",
                 )
               )
@@ -4455,6 +4423,7 @@ function Exam({
                   ) : (
                     <Recorder
                       key={at}
+                      autoRead={!!(deadline && autoRead && !report)}
                       url={urls[at]}
                       prompt={task}
                       onBusy={Rec}
